@@ -1,0 +1,395 @@
+ERROR:Slither:Impossible to read foundry.toml, please check the file Expecting value: line 1 column 2 (char 1)
+'forge clean' running (wd: /home/sparkout/Hook/contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /home/sparkout/Hook/contracts)
+
+Detector: incorrect-exp
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inv = (3 * denominator) ^ 2 (lib/v4-core/src/libraries/FullMath.sol#82)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation
+
+Detector: incorrect-shift
+BitMath.mostSignificantBit(uint256) (lib/v4-core/src/libraries/BitMath.sol#12-25) contains an incorrect shift operation: r = r | byte(uint256,uint256)(0x1f & 0x8421084210842108cc6318c6db6d54be >> x >> r,0x0706060506020500060203020504000106050205030304010505030400000000) (lib/v4-core/src/libraries/BitMath.sol#22-23)
+BitMath.leastSignificantBit(uint256) (lib/v4-core/src/libraries/BitMath.sol#31-48) contains an incorrect shift operation: r = 0x8040405543005266443200005020610674053026020000107506200176117077 << x * 0xb6db6db6ddddddddd34d34d349249249210842108c6318c639ce739cffffffff >> 250 << 2 >> 252 << 5 (lib/v4-core/src/libraries/BitMath.sol#40-42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-shift-in-assembly
+
+Detector: divide-before-multiply
+CustomRevert.bubbleUpAndRevertWith(address,bytes4,bytes4) (lib/v4-core/src/libraries/CustomRevert.sol#83-119) performs a multiplication on the result of a division:
+	- encodedDataSize_bubbleUpAndRevertWith_asm_0 = returndatasize()() + 31 / 32 * 32 (lib/v4-core/src/libraries/CustomRevert.sol#91)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv = (3 * denominator) ^ 2 (lib/v4-core/src/libraries/FullMath.sol#82)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#86)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#87)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#88)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#89)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#90)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (lib/v4-core/src/libraries/FullMath.sol#62)
+	- inv *= 2 - denominator * inv (lib/v4-core/src/libraries/FullMath.sol#91)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (lib/v4-core/src/libraries/FullMath.sol#67)
+	- result = prod0 * inv (lib/v4-core/src/libraries/FullMath.sol#99)
+TickMath.maxUsableTick(int24) (lib/v4-core/src/libraries/TickMath.sol#39-43) performs a multiplication on the result of a division:
+	- (MAX_TICK / tickSpacing) * tickSpacing (lib/v4-core/src/libraries/TickMath.sol#41)
+TickMath.minUsableTick(int24) (lib/v4-core/src/libraries/TickMath.sol#46-50) performs a multiplication on the result of a division:
+	- (MIN_TICK / tickSpacing) * tickSpacing (lib/v4-core/src/libraries/TickMath.sol#48)
+TickMath.getSqrtPriceAtTick(int24) (lib/v4-core/src/libraries/TickMath.sol#57-114) performs a multiplication on the result of a division:
+	- price = (price * 0x48a170391f7dc42444e8fa2) >> 128 (lib/v4-core/src/libraries/TickMath.sol#100)
+	- price = ~ 0 / price (lib/v4-core/src/libraries/TickMath.sol#104)
+GachaEngine.pityIncrement(uint256,uint128,uint32,bool) (src/libraries/GachaEngine.sol#77-92) performs a multiplication on the result of a division:
+	- units = notionalUsdc / uint256(baseVolumeUnit) (src/libraries/GachaEngine.sol#83)
+	- units = (units * pityMultiplierBps(currentStreak)) / LootJarConstants.BPS (src/libraries/GachaEngine.sol#86)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+
+Detector: incorrect-equality
+LootJarHook._settleRoll(LootJarHook.LootContext,uint16,UserStreak) (src/LootJarHook.sol#905-928) uses a dangerous strict equality:
+	- tier == LootJarConstants.TIER_COMMON (src/LootJarHook.sol#912)
+LootJarHook._settleRoll(LootJarHook.LootContext,uint16,UserStreak) (src/LootJarHook.sol#905-928) uses a dangerous strict equality:
+	- tier == LootJarConstants.TIER_RARE (src/LootJarHook.sol#914)
+LootJarHook._settleRoll(LootJarHook.LootContext,uint16,UserStreak) (src/LootJarHook.sol#905-928) uses a dangerous strict equality:
+	- tier == LootJarConstants.TIER_EPIC (src/LootJarHook.sol#916)
+LootJarHook._updateStreak(UserStreak,bool) (src/LootJarHook.sol#958-984) uses a dangerous strict equality:
+	- currentDay == lastDay (src/LootJarHook.sol#969)
+LootJarHook._updateStreak(UserStreak,bool) (src/LootJarHook.sol#958-984) uses a dangerous strict equality:
+	- currentDay == lastDay + 1 (src/LootJarHook.sol#971)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: tx-origin
+LootJarHook._processLoot(address,PoolId,uint128,uint256,bool,BalanceDelta,bytes) (src/LootJarHook.sol#828-865) uses tx.origin for authorization: sender == tx.origin (src/LootJarHook.sol#860)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+
+Detector: uninitialized-local
+Hooks.afterSwap(IHooks,PoolKey,SwapParams,BalanceDelta,bytes,BeforeSwapDelta).hookDelta (lib/v4-core/src/libraries/Hooks.sol#305) is a local variable never initialized
+LootJarHook._afterSwap(address,PoolKey,SwapParams,BalanceDelta,bytes).collected (src/LootJarHook.sol#587) is a local variable never initialized
+LootJarHook._settleRoll(LootJarHook.LootContext,uint16,UserStreak).payout (src/LootJarHook.sol#910) is a local variable never initialized
+LootJarHook._afterSwap(address,PoolKey,SwapParams,BalanceDelta,bytes).surchargeUsdc (src/LootJarHook.sol#588) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: unused-return
+Hooks.beforeInitialize(IHooks,PoolKey,uint160) (lib/v4-core/src/libraries/Hooks.sol#178-182) ignores return value by self.callHook(abi.encodeCall(IHooks.beforeInitialize,(msg.sender,key,sqrtPriceX96))) (lib/v4-core/src/libraries/Hooks.sol#180)
+Hooks.afterInitialize(IHooks,PoolKey,uint160,int24) (lib/v4-core/src/libraries/Hooks.sol#185-192) ignores return value by self.callHook(abi.encodeCall(IHooks.afterInitialize,(msg.sender,key,sqrtPriceX96,tick))) (lib/v4-core/src/libraries/Hooks.sol#190)
+Hooks.beforeModifyLiquidity(IHooks,PoolKey,ModifyLiquidityParams,bytes) (lib/v4-core/src/libraries/Hooks.sol#195-206) ignores return value by self.callHook(abi.encodeCall(IHooks.beforeAddLiquidity,(msg.sender,key,params,hookData))) (lib/v4-core/src/libraries/Hooks.sol#202)
+Hooks.beforeModifyLiquidity(IHooks,PoolKey,ModifyLiquidityParams,bytes) (lib/v4-core/src/libraries/Hooks.sol#195-206) ignores return value by self.callHook(abi.encodeCall(IHooks.beforeRemoveLiquidity,(msg.sender,key,params,hookData))) (lib/v4-core/src/libraries/Hooks.sol#204)
+Hooks.beforeDonate(IHooks,PoolKey,uint256,uint256,bytes) (lib/v4-core/src/libraries/Hooks.sol#318-325) ignores return value by self.callHook(abi.encodeCall(IHooks.beforeDonate,(msg.sender,key,amount0,amount1,hookData))) (lib/v4-core/src/libraries/Hooks.sol#323)
+Hooks.afterDonate(IHooks,PoolKey,uint256,uint256,bytes) (lib/v4-core/src/libraries/Hooks.sol#328-335) ignores return value by self.callHook(abi.encodeCall(IHooks.afterDonate,(msg.sender,key,amount0,amount1,hookData))) (lib/v4-core/src/libraries/Hooks.sol#333)
+LootJarHook._updateTwap(PoolId) (src/LootJarHook.sol#557-560) ignores return value by (None,postTick,None,None) = poolManager.getSlot0(poolId) (src/LootJarHook.sol#558)
+LootJarHook._questFor(PoolId,bool,int24) (src/LootJarHook.sol#564-571) ignores return value by (None,spotTick,None,None) = poolManager.getSlot0(poolId) (src/LootJarHook.sol#568)
+LootJarHook.donateLpReserve(PoolKey,uint256) (src/LootJarHook.sol#703-722) ignores return value by poolManager.unlock(data) (src/LootJarHook.sol#718)
+LootJarHook.unlockCallback(bytes) (src/LootJarHook.sol#725-747) ignores return value by poolManager.donate(key,amount0,amount1,) (src/LootJarHook.sol#740)
+LootJarHook.twapTick(PoolId) (src/LootJarHook.sol#1026-1029) ignores return value by (None,spotTick,None,None) = poolManager.getSlot0(poolId) (src/LootJarHook.sol#1027)
+PricingLib._convert0To1(IPoolManager,PoolId,uint256) (src/libraries/PricingLib.sol#195-200) ignores return value by (sqrtPriceX96,None,None,None) = manager.getSlot0(poolId) (src/libraries/PricingLib.sol#196)
+PricingLib._convert1To0(IPoolManager,PoolId,uint256) (src/libraries/PricingLib.sol#203-208) ignores return value by (sqrtPriceX96,None,None,None) = manager.getSlot0(poolId) (src/libraries/PricingLib.sol#204)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: missing-zero-check
+TokenJar.setReleaser(address)._releaser (src/tjar/TokenJar.sol#42) lacks a zero-check on :
+		- releaser = _releaser (src/tjar/TokenJar.sol#43)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: incorrect-modifier
+Modifier Hooks.noSelfCall(IHooks) (lib/v4-core/src/libraries/Hooks.sol#171-175) does not always execute _; or revert
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-modifier
+
+Detector: reentrancy-benign
+Reentrancy in LootJarHook._afterSwap(address,PoolKey,SwapParams,BalanceDelta,bytes) (src/LootJarHook.sol#574-602):
+	External calls:
+	- (collected,surchargeUsdc) = _settleSurcharge(key,poolId,params,delta,data.pips,data.notional) (src/LootJarHook.sol#590)
+		- poolManager.take(unspecified,address(tokenJar),requested) (src/LootJarHook.sol#628)
+	State variables written after the call(s):
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- claimableUsdc[user] += paid (src/LootJarHook.sol#943)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- lootVaultUsdc = vault - paid (src/LootJarHook.sol#941)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- nextCommitmentId = commitmentId + 1 (src/LootJarHook.sol#883)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- reservedForClaims += paid (src/LootJarHook.sol#944)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- rollCommitments[commitmentId] = RollCommitment({user:ctx.user,surchargeUsdc:uint96(type()(uint96).max),commitBlock:uint32(block.number),epicThreshold:ctx.threshold,nonce:meta.nonce,claimed:false,questActive:ctx.quest,notionalUsdc:ctx.notional,poolId:ctx.poolId}) (src/LootJarHook.sol#886-896)
+		- rollCommitments[commitmentId] = RollCommitment({user:ctx.user,surchargeUsdc:uint96(ctx.surchargeUsdc),commitBlock:uint32(block.number),epicThreshold:ctx.threshold,nonce:meta.nonce,claimed:false,questActive:ctx.quest,notionalUsdc:ctx.notional,poolId:ctx.poolId}) (src/LootJarHook.sol#886-896)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- meta.nonce += 1 (src/LootJarHook.sol#872)
+		- meta.nonce += 1 (src/LootJarHook.sol#898)
+		- meta.accumulatedXP += 1 (src/LootJarHook.sol#847)
+	- _processLoot(sender,poolId,data.notional,surchargeUsdc,data.quest,delta,hookData) (src/LootJarHook.sol#596)
+		- streak.totalRolls += 1 (src/LootJarHook.sol#989)
+		- streak.lastActiveTimestamp = nowTimestamp (src/LootJarHook.sol#961)
+		- streak.currentStreak = 1 (src/LootJarHook.sol#962)
+		- streak.pityPoints = uint16(PITY_CAP) (src/LootJarHook.sol#952)
+		- streak.pityPoints = uint16(next) (src/LootJarHook.sol#952)
+		- streak.pityPoints = 0 (src/LootJarHook.sol#918)
+		- streak.lastActiveTimestamp = nowTimestamp (src/LootJarHook.sol#970)
+		- streak.pityPoints = 0 (src/LootJarHook.sol#921)
+		- streak.lastActiveTimestamp = nowTimestamp (src/LootJarHook.sol#972)
+		- streak.currentStreak += 1 (src/LootJarHook.sol#975)
+		- streak.currentStreak = 1 (src/LootJarHook.sol#979)
+		- streak.pityPoints = 0 (src/LootJarHook.sol#980)
+		- streak.lastActiveTimestamp = nowTimestamp (src/LootJarHook.sol#981)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: reentrancy-events
+Reentrancy in ExchangeReleaser.release(uint256,Currency[],address,uint256) (src/tjar/ExchangeReleaser.sol#48-69):
+	External calls:
+	- transferred = IERC20Minimal(Currency.unwrap(resource)).transferFrom(msg.sender,resourceRecipient,threshold) (src/tjar/ExchangeReleaser.sol#61-62)
+	- TOKEN_JAR.release(assets,recipient) (src/tjar/ExchangeReleaser.sol#66)
+	Event emitted after the call(s):
+	- Released(_nonce,msg.sender,threshold) (src/tjar/ExchangeReleaser.sol#68)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+LootJarHook.setTargetTick(PoolId,int24) (src/LootJarHook.sol#272-290) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < uint256(cfg.lastRebalanceTime) + uint256(TWAP_PERIOD) (src/LootJarHook.sol#278)
+LootJarHook._questFor(PoolId,bool,int24) (src/LootJarHook.sol#564-571) uses timestamp for comparisons
+	Dangerous comparisons:
+	- averageTick > target (src/LootJarHook.sol#570)
+	- averageTick < target (src/LootJarHook.sol#570)
+LootJarHook._settleRoll(LootJarHook.LootContext,uint16,UserStreak) (src/LootJarHook.sol#905-928) uses timestamp for comparisons
+	Dangerous comparisons:
+	- tier == LootJarConstants.TIER_COMMON (src/LootJarHook.sol#912)
+	- tier == LootJarConstants.TIER_RARE (src/LootJarHook.sol#914)
+	- tier == LootJarConstants.TIER_EPIC (src/LootJarHook.sol#916)
+LootJarHook._updateStreak(UserStreak,bool) (src/LootJarHook.sol#958-984) uses timestamp for comparisons
+	Dangerous comparisons:
+	- currentDay == lastDay (src/LootJarHook.sol#969)
+	- currentDay == lastDay + 1 (src/LootJarHook.sol#971)
+	- streak.currentStreak < type()(uint32).max (src/LootJarHook.sol#973)
+	- currentDay > lastDay + 1 && authenticated (src/LootJarHook.sol#978)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+BitMath.mostSignificantBit(uint256) (lib/v4-core/src/libraries/BitMath.sol#12-25) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/BitMath.sol#15-24)
+BitMath.leastSignificantBit(uint256) (lib/v4-core/src/libraries/BitMath.sol#31-48) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/BitMath.sol#34-47)
+CustomRevert.revertWith(bytes4) (lib/v4-core/src/libraries/CustomRevert.sol#14-19) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#15-18)
+CustomRevert.revertWith(bytes4,address) (lib/v4-core/src/libraries/CustomRevert.sol#22-28) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#23-27)
+CustomRevert.revertWith(bytes4,int24) (lib/v4-core/src/libraries/CustomRevert.sol#31-37) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#32-36)
+CustomRevert.revertWith(bytes4,uint160) (lib/v4-core/src/libraries/CustomRevert.sol#40-46) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#41-45)
+CustomRevert.revertWith(bytes4,int24,int24) (lib/v4-core/src/libraries/CustomRevert.sol#49-57) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#50-56)
+CustomRevert.revertWith(bytes4,uint160,uint160) (lib/v4-core/src/libraries/CustomRevert.sol#60-68) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#61-67)
+CustomRevert.revertWith(bytes4,address,address) (lib/v4-core/src/libraries/CustomRevert.sol#71-79) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#72-78)
+CustomRevert.bubbleUpAndRevertWith(address,bytes4,bytes4) (lib/v4-core/src/libraries/CustomRevert.sol#83-119) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/CustomRevert.sol#89-118)
+FullMath.mulDiv(uint256,uint256,uint256) (lib/v4-core/src/libraries/FullMath.sol#14-102) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#23-26)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#34-36)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#47-49)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#51-54)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#61-63)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#66-68)
+	- INLINE ASM (lib/v4-core/src/libraries/FullMath.sol#72-74)
+Hooks.callHook(IHooks,bytes) (lib/v4-core/src/libraries/Hooks.sol#131-155) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/Hooks.sol#133-135)
+	- INLINE ASM (lib/v4-core/src/libraries/Hooks.sol#140-149)
+LiquidityMath.addDelta(uint128,int128) (lib/v4-core/src/libraries/LiquidityMath.sol#10-19) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/LiquidityMath.sol#11-18)
+ParseBytes.parseSelector(bytes) (lib/v4-core/src/libraries/ParseBytes.sol#9-14) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/ParseBytes.sol#11-13)
+ParseBytes.parseFee(bytes) (lib/v4-core/src/libraries/ParseBytes.sol#16-21) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/ParseBytes.sol#18-20)
+ParseBytes.parseReturnDelta(bytes) (lib/v4-core/src/libraries/ParseBytes.sol#23-28) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/ParseBytes.sol#25-27)
+Position.calculatePositionKey(address,int24,int24,bytes32) (lib/v4-core/src/libraries/Position.sol#48-67) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/Position.sol#54-66)
+StateLibrary.getSlot0(IPoolManager,PoolId) (lib/v4-core/src/libraries/StateLibrary.sol#40-63) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#53-62)
+StateLibrary.getTickInfo(IPoolManager,PoolId,int24) (lib/v4-core/src/libraries/StateLibrary.sol#76-97) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#90-96)
+StateLibrary.getTickLiquidity(IPoolManager,PoolId,int24) (lib/v4-core/src/libraries/StateLibrary.sol#108-120) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#116-119)
+StateLibrary.getTickFeeGrowthOutside(IPoolManager,PoolId,int24) (lib/v4-core/src/libraries/StateLibrary.sol#131-144) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#140-143)
+StateLibrary.getFeeGrowthGlobals(IPoolManager,PoolId) (lib/v4-core/src/libraries/StateLibrary.sol#157-174) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#170-173)
+StateLibrary.getPositionInfo(IPoolManager,PoolId,bytes32) (lib/v4-core/src/libraries/StateLibrary.sol#254-269) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/StateLibrary.sol#264-268)
+TickMath.getSqrtPriceAtTick(int24) (lib/v4-core/src/libraries/TickMath.sol#57-114) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#60-68)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#79-81)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#102-112)
+TickMath.getTickAtSqrtPrice(uint160) (lib/v4-core/src/libraries/TickMath.sol#121-237) uses assembly
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#141-146)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#147-152)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#153-158)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#159-164)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#165-170)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#171-176)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#177-182)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#183-188)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#189-194)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#195-200)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#201-206)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#207-212)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#213-218)
+	- INLINE ASM (lib/v4-core/src/libraries/TickMath.sol#219-223)
+BalanceDeltaLibrary.amount0(BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#61-65) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/BalanceDelta.sol#62-64)
+BalanceDeltaLibrary.amount1(BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#67-71) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/BalanceDelta.sol#68-70)
+BeforeSwapDeltaLibrary.getSpecifiedDelta(BeforeSwapDelta) (lib/v4-core/src/types/BeforeSwapDelta.sol#25-29) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/BeforeSwapDelta.sol#26-28)
+BeforeSwapDeltaLibrary.getUnspecifiedDelta(BeforeSwapDelta) (lib/v4-core/src/types/BeforeSwapDelta.sol#33-37) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/BeforeSwapDelta.sol#34-36)
+CurrencyLibrary.transfer(Currency,address,uint256) (lib/v4-core/src/types/Currency.sol#40-88) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/Currency.sol#46-49)
+	- INLINE ASM (lib/v4-core/src/types/Currency.sol#55-80)
+PoolIdLibrary.toId(PoolKey) (lib/v4-core/src/types/PoolId.sol#11-16) uses assembly
+	- INLINE ASM (lib/v4-core/src/types/PoolId.sol#12-15)
+LootJarHook._tstore(bytes32,uint256) (src/LootJarHook.sol#1104-1108) uses assembly
+	- INLINE ASM (src/LootJarHook.sol#1105-1107)
+LootJarHook._tload(bytes32) (src/LootJarHook.sol#1110-1114) uses assembly
+	- INLINE ASM (src/LootJarHook.sol#1111-1113)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: pragma
+3 different versions of Solidity are used:
+	- Version constraint ^0.8.0 is used by:
+		-^0.8.0 (lib/v4-core/src/interfaces/IExtsload.sol#2)
+		-^0.8.0 (lib/v4-core/src/interfaces/IHooks.sol#2)
+		-^0.8.0 (lib/v4-core/src/interfaces/IProtocolFees.sol#2)
+		-^0.8.0 (lib/v4-core/src/interfaces/callback/IUnlockCallback.sol#2)
+		-^0.8.0 (lib/v4-core/src/interfaces/external/IERC20Minimal.sol#2)
+		-^0.8.0 (lib/v4-core/src/interfaces/external/IERC6909Claims.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/BitMath.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/CustomRevert.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/FixedPoint128.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/FullMath.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/Hooks.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/LPFeeLibrary.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/LiquidityMath.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/ParseBytes.sol#3)
+		-^0.8.0 (lib/v4-core/src/libraries/Position.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/SafeCast.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/StateLibrary.sol#2)
+		-^0.8.0 (lib/v4-core/src/libraries/TickMath.sol#2)
+		-^0.8.0 (lib/v4-core/src/types/BalanceDelta.sol#2)
+		-^0.8.0 (lib/v4-core/src/types/BeforeSwapDelta.sol#2)
+		-^0.8.0 (lib/v4-core/src/types/Currency.sol#2)
+		-^0.8.0 (lib/v4-core/src/types/PoolId.sol#2)
+		-^0.8.0 (lib/v4-core/src/types/PoolKey.sol#2)
+		-^0.8.0 (lib/v4-periphery/src/base/ImmutableState.sol#2)
+		-^0.8.0 (lib/v4-periphery/src/interfaces/IImmutableState.sol#2)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (lib/v4-core/src/interfaces/IExttload.sol#2)
+		-^0.8.24 (lib/v4-core/src/interfaces/IPoolManager.sol#2)
+		-^0.8.24 (lib/v4-core/src/types/PoolOperation.sol#2)
+	- Version constraint ^0.8.26 is used by:
+		-^0.8.26 (src/LootJarHook.sol#2)
+		-^0.8.26 (src/interfaces/IExchangeReleaser.sol#2)
+		-^0.8.26 (src/interfaces/ILootJarHook.sol#2)
+		-^0.8.26 (src/interfaces/ITokenJar.sol#2)
+		-^0.8.26 (src/libraries/AntiJITLib.sol#2)
+		-^0.8.26 (src/libraries/DecayMath.sol#2)
+		-^0.8.26 (src/libraries/GachaEngine.sol#2)
+		-^0.8.26 (src/libraries/LootVaultLib.sol#2)
+		-^0.8.26 (src/libraries/PricingLib.sol#2)
+		-^0.8.26 (src/libraries/TwapOracle.sol#2)
+		-^0.8.26 (src/mocks/MockERC20.sol#2)
+		-^0.8.26 (src/tjar/ExchangeReleaser.sol#2)
+		-^0.8.26 (src/tjar/TokenJar.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: cyclomatic-complexity
+TickMath.getSqrtPriceAtTick(int24) (lib/v4-core/src/libraries/TickMath.sol#57-114) has a high cyclomatic complexity (22).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: dead-code
+add(BalanceDelta,BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#20-32) is never used and should be removed
+eq(BalanceDelta,BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#48-50) is never used and should be removed
+greaterThan(Currency,Currency) (lib/v4-core/src/types/Currency.sol#16-18) is never used and should be removed
+greaterThanOrEqualTo(Currency,Currency) (lib/v4-core/src/types/Currency.sol#24-26) is never used and should be removed
+lessThan(Currency,Currency) (lib/v4-core/src/types/Currency.sol#20-22) is never used and should be removed
+neq(BalanceDelta,BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#52-54) is never used and should be removed
+sub(BalanceDelta,BalanceDelta) (lib/v4-core/src/types/BalanceDelta.sol#34-46) is never used and should be removed
+toBalanceDelta(int128,int128) (lib/v4-core/src/types/BalanceDelta.sol#14-18) is never used and should be removed
+toBeforeSwapDelta(int128,int128) (lib/v4-core/src/types/BeforeSwapDelta.sol#9-16) is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+
+Detector: solc-version
+Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- ^0.8.0 (lib/v4-core/src/interfaces/IExtsload.sol#2)
+	- ^0.8.0 (lib/v4-core/src/interfaces/IHooks.sol#2)
+	- ^0.8.0 (lib/v4-core/src/interfaces/IProtocolFees.sol#2)
+	- ^0.8.0 (lib/v4-core/src/interfaces/callback/IUnlockCallback.sol#2)
+	- ^0.8.0 (lib/v4-core/src/interfaces/external/IERC20Minimal.sol#2)
+	- ^0.8.0 (lib/v4-core/src/interfaces/external/IERC6909Claims.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/BitMath.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/CustomRevert.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/FixedPoint128.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/FullMath.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/Hooks.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/LPFeeLibrary.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/LiquidityMath.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/ParseBytes.sol#3)
+	- ^0.8.0 (lib/v4-core/src/libraries/Position.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/SafeCast.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/StateLibrary.sol#2)
+	- ^0.8.0 (lib/v4-core/src/libraries/TickMath.sol#2)
+	- ^0.8.0 (lib/v4-core/src/types/BalanceDelta.sol#2)
+	- ^0.8.0 (lib/v4-core/src/types/BeforeSwapDelta.sol#2)
+	- ^0.8.0 (lib/v4-core/src/types/Currency.sol#2)
+	- ^0.8.0 (lib/v4-core/src/types/PoolId.sol#2)
+	- ^0.8.0 (lib/v4-core/src/types/PoolKey.sol#2)
+	- ^0.8.0 (lib/v4-periphery/src/base/ImmutableState.sol#2)
+	- ^0.8.0 (lib/v4-periphery/src/interfaces/IImmutableState.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: missing-inheritance
+MockERC20 (src/mocks/MockERC20.sol#6-53) should inherit from IERC20Minimal (src/tjar/ExchangeReleaser.sol#8-10)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+
+Detector: naming-convention
+Function IExchangeReleaser.TOKEN_JAR() (src/interfaces/IExchangeReleaser.sol#11) is not in mixedCase
+Parameter ExchangeReleaser.release(uint256,Currency[],address,uint256)._nonce (src/tjar/ExchangeReleaser.sol#49) is not in mixedCase
+Variable ExchangeReleaser.TOKEN_JAR (src/tjar/ExchangeReleaser.sol#17) is not in mixedCase
+Parameter TokenJar.setReleaser(address)._releaser (src/tjar/TokenJar.sol#42) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: too-many-digits
+BitMath.mostSignificantBit(uint256) (lib/v4-core/src/libraries/BitMath.sol#12-25) uses literals with too many digits:
+	- r = r | byte(uint256,uint256)(0x1f & 0x8421084210842108cc6318c6db6d54be >> x >> r,0x0706060506020500060203020504000106050205030304010505030400000000) (lib/v4-core/src/libraries/BitMath.sol#22-23)
+CustomRevert.bubbleUpAndRevertWith(address,bytes4,bytes4) (lib/v4-core/src/libraries/CustomRevert.sol#83-119) uses literals with too many digits:
+	- mstore(uint256,uint256)(fmp_bubbleUpAndRevertWith_asm_0 + 0x24,revertingFunctionSelector & 0xffffffff00000000000000000000000000000000000000000000000000000000) (lib/v4-core/src/libraries/CustomRevert.sol#98-101)
+CustomRevert.bubbleUpAndRevertWith(address,bytes4,bytes4) (lib/v4-core/src/libraries/CustomRevert.sol#83-119) uses literals with too many digits:
+	- mstore(uint256,uint256)(fmp_bubbleUpAndRevertWith_asm_0 + 0xc4 + encodedDataSize_bubbleUpAndRevertWith_asm_0,additionalContext & 0xffffffff00000000000000000000000000000000000000000000000000000000) (lib/v4-core/src/libraries/CustomRevert.sol#113-116)
+FixedPoint128.slitherConstructorConstantVariables() (lib/v4-core/src/libraries/FixedPoint128.sol#6-8) uses literals with too many digits:
+	- Q128 = 0x100000000000000000000000000000000 (lib/v4-core/src/libraries/FixedPoint128.sol#7)
+LPFeeLibrary.slitherConstructorConstantVariables() (lib/v4-core/src/libraries/LPFeeLibrary.sol#7-79) uses literals with too many digits:
+	- DYNAMIC_FEE_FLAG = 0x800000 (lib/v4-core/src/libraries/LPFeeLibrary.sol#15)
+LPFeeLibrary.slitherConstructorConstantVariables() (lib/v4-core/src/libraries/LPFeeLibrary.sol#7-79) uses literals with too many digits:
+	- OVERRIDE_FEE_FLAG = 0x400000 (lib/v4-core/src/libraries/LPFeeLibrary.sol#19)
+LPFeeLibrary.slitherConstructorConstantVariables() (lib/v4-core/src/libraries/LPFeeLibrary.sol#7-79) uses literals with too many digits:
+	- MAX_LP_FEE = 1000000 (lib/v4-core/src/libraries/LPFeeLibrary.sol#25)
+CurrencyLibrary.transfer(Currency,address,uint256) (lib/v4-core/src/types/Currency.sol#40-88) uses literals with too many digits:
+	- mstore(uint256,uint256)(fmp_transfer_asm_1,0xa9059cbb00000000000000000000000000000000000000000000000000000000) (lib/v4-core/src/types/Currency.sol#60)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+. analyzed (42 contracts with 102 detectors), 105 result(s) found

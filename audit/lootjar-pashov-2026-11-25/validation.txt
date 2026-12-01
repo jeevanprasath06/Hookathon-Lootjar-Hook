@@ -1,0 +1,20 @@
+Validation ledger (2026-11-25)
+
+Checkout: no HEAD; project files untracked. See source-sha256.txt.
+Foundry: forge 1.6.0-v1.7.0; solc 0.8.26; Cancun; optimizer 200; default via_ir true.
+
+Pre-fix default IR forge build --sizes: compiler successful after 867.29 seconds. Hook runtime 24,411 bytes, initcode 25,233 bytes; 165 bytes runtime margin on EIP-170 chains. Raw log: pre-fix-ir-build.log. This build began before the deployment-key fix and is not a final build.
+
+Pre-fix non-IR comparison: FOUNDRY_VIA_IR=false FOUNDRY_OUT=/tmp/lootjar-nonir-out FOUNDRY_CACHE_PATH=/tmp/lootjar-nonir-cache forge test -vv. 132 passed, 0 failed, 3 skipped across 31 suites. Raw log: pre-fix-nonir-test.log. No archive RPC was configured.
+
+Final focused deployment-key regression: FOUNDRY_OUT=/tmp/lootjar-key-out FOUNDRY_CACHE_PATH=/tmp/lootjar-key-cache forge test --match-path test/audit/DeploymentKeySafety.t.sol -vv. 4 passed, 0 failed. The first version used shared process environment and failed intermittently under parallel execution; it was replaced with direct input-based cases. This focused test covers parsing and policy behavior; it does not broadcast or test a live RPC.
+
+Focused Echidna campaign: 5,004 calls, seqLen 20, seed 4232026, 6/6 properties passing, Slither failed, one or more successful shallow actions, per-direction success not established. Final raw log and coverage: contracts/security-reports/FUZZ_GAPS_CAMPAIGN.log and contracts/security-reports/fuzz-gaps-campaign/.
+
+Full default IR test before test-clock repairs: 121 passed, 15 failed, 3 skipped; raw log ir-test-before-clock-fix.log. Targeted traces ir-claim-clock-trace.log and ir-curator-clock-trace.log show stale repeated block/timestamp values following vm.roll/vm.warp. The 15 affected tests were corrected to use vm.getBlockNumber()/vm.getBlockTimestamp().
+
+Full default IR test on the current checkout: forge test -vv; 137 passed, 0 failed, 3 skipped across 33 suites. Raw log: ir-test-final.log. This includes the locally reproduced initialization ordering case.
+
+Final default IR build: forge build --sizes; successful with compiler/lint warnings, 26.24 seconds incremental compile. LootJarHook runtime 24,411 bytes, initcode 25,233 bytes; runtime margin 165 bytes. Raw log: ir-build-final.log. This is local compiled bytecode, not deployed-bytecode verification.
+
+Mainnet archive fork: skipped; MAINNET_RPC_URL unavailable. No deploy, sign or broadcast.

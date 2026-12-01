@@ -1,0 +1,97 @@
+[2026-11-25 19:36:40.51] Compiling `test/echidna/LootJarEchidna.sol`... Done! (30.937698102s)
+Analyzing contract: /home/sparkout/Hook/contracts/test/echidna/LootJarEchidna.sol:LootJarEchidna
+[2026-11-25 19:37:12.02] Running slither on `test/echidna/LootJarEchidna.sol`... WARNING: Running slither failed. Echidna will continue, however fuzzing will likely be less effective.
+
+Done! (4.680751356s)
+Loaded 0 transaction sequences from echidna/corpus/reproducers
+Loaded 35 transaction sequences from echidna/corpus/coverage
+[2026-11-25 19:37:16.97] [Worker 3] New coverage: 25690 instr, 7 contracts, 1 seqs in corpus
+[2026-11-25 19:37:16.98] [Worker 3] Sequence replayed from corpus file 7912507833546668858.txt (1/8)
+[2026-11-25 19:37:16.98] [Worker 0] New coverage: 25703 instr, 7 contracts, 2 seqs in corpus
+[2026-11-25 19:37:16.99] [Worker 0] Sequence replayed from corpus file 7799837565534612356.txt (1/9)
+[2026-11-25 19:37:17.01] [Worker 1] New coverage: 26293 instr, 7 contracts, 3 seqs in corpus
+[2026-11-25 19:37:17.01] [Worker 1] Sequence replayed from corpus file 233172427590191166.txt (1/9)
+[2026-11-25 19:37:17.06] [Worker 2] New coverage: 26315 instr, 7 contracts, 4 seqs in corpus
+[2026-11-25 19:37:17.06] [Worker 2] Sequence replayed from corpus file 2586109205859956830.txt (1/9)
+[2026-11-25 19:37:17.15] [Worker 0] Sequence replayed from corpus file 1933562858307978077.txt (2/9)
+[2026-11-25 19:37:17.16] [Worker 3] New coverage: 26326 instr, 7 contracts, 5 seqs in corpus
+[2026-11-25 19:37:17.17] [Worker 3] Sequence replayed from corpus file 4668396702404360981.txt (2/8)
+[2026-11-25 19:37:17.20] [Worker 1] Sequence replayed from corpus file 5070857497619361951.txt (2/9)
+[2026-11-25 19:37:17.27] [Worker 2] New coverage: 26729 instr, 7 contracts, 6 seqs in corpus
+[2026-11-25 19:37:17.27] [Worker 2] Sequence replayed from corpus file 5562444647324074046.txt (2/9)
+[2026-11-25 19:37:17.30] [Worker 0] Sequence replayed from corpus file 465226722274889127.txt (3/9)
+[2026-11-25 19:37:17.34] [Worker 3] New coverage: 26911 instr, 7 contracts, 7 seqs in corpus
+[2026-11-25 19:37:17.34] [Worker 3] Sequence replayed from corpus file 8135106620594610161.txt (3/8)
+[2026-11-25 19:37:17.38] [Worker 1] New coverage: 26915 instr, 7 contracts, 8 seqs in corpus
+[2026-11-25 19:37:17.38] [Worker 1] Sequence replayed from corpus file 8681179281205359042.txt (3/9)
+[2026-11-25 19:37:17.44] [Worker 2] New coverage: 26915 instr, 7 contracts, 9 seqs in corpus
+[2026-11-25 19:37:17.44] [Worker 2] Sequence replayed from corpus file 3648551519060680076.txt (3/9)
+[2026-11-25 19:37:17.50] [Worker 3] New coverage: 26993 instr, 7 contracts, 10 seqs in corpus
+[2026-11-25 19:37:17.50] [Worker 3] Sequence replayed from corpus file 1250628254958610939.txt (4/8)
+[2026-11-25 19:37:17.51] [Worker 0] Sequence replayed from corpus file 8428885373324760806.txt (4/9)
+[2026-11-25 19:37:17.56] [Worker 2] Sequence replayed from corpus file 8525557930749942668.txt (4/9)
+[2026-11-25 19:37:17.63] [Worker 1] New coverage: 27110 instr, 7 contracts, 11 seqs in corpus
+[2026-11-25 19:37:17.63] [Worker 1] Sequence replayed from corpus file 2642691553575066967.txt (4/9)
+[2026-11-25 19:37:17.70] [Worker 0] New coverage: 27110 instr, 7 contracts, 12 seqs in corpus
+[2026-11-25 19:37:17.70] [Worker 0] Sequence replayed from corpus file 732795749328089749.txt (5/9)
+[2026-11-25 19:37:17.73] [Worker 2] Sequence replayed from corpus file 870048008354768281.txt (5/9)
+[2026-11-25 19:37:17.76] [Worker 3] New coverage: 27110 instr, 7 contracts, 13 seqs in corpus
+[2026-11-25 19:37:17.76] [Worker 3] Sequence replayed from corpus file 7814521950717700376.txt (5/8)
+[2026-11-25 19:37:17.76] [Worker 1] Sequence replayed from corpus file 7441424375027395888.txt (5/9)
+[2026-11-25 19:37:17.80] [Worker 0] Sequence replayed from corpus file 8049161870695293320.txt (6/9)
+[2026-11-25 19:37:17.89] [Worker 1] Sequence replayed from corpus file 7605442823990177621.txt (6/9)
+[2026-11-25 19:37:17.90] [Worker 2] Sequence replayed from corpus file 4787945809050494307.txt (6/9)
+[2026-11-25 19:37:17.90] [Worker 3] Sequence replayed from corpus file 3997105108225481467.txt (6/8)
+[2026-11-25 19:37:17.98] [Worker 0] New coverage: 27216 instr, 7 contracts, 14 seqs in corpus
+[2026-11-25 19:37:17.98] [Worker 0] Sequence replayed from corpus file 9125080673010988290.txt (7/9)
+[2026-11-25 19:37:18.07] [Worker 3] New coverage: 27230 instr, 7 contracts, 15 seqs in corpus
+[2026-11-25 19:37:18.07] [Worker 3] Sequence replayed from corpus file 8488175790864094048.txt (7/8)
+[2026-11-25 19:37:18.09] [Worker 2] New coverage: 27230 instr, 7 contracts, 16 seqs in corpus
+[2026-11-25 19:37:18.10] [Worker 2] Sequence replayed from corpus file 8516378088486074394.txt (7/9)
+[2026-11-25 19:37:18.15] [Worker 0] New coverage: 27239 instr, 7 contracts, 17 seqs in corpus
+[2026-11-25 19:37:18.15] [Worker 0] Sequence replayed from corpus file 1721714631782913633.txt (8/9)
+[2026-11-25 19:37:18.18] [Worker 1] Sequence replayed from corpus file 3789006853482600482.txt (7/9)
+[2026-11-25 19:37:18.28] [Worker 2] Sequence replayed from corpus file 4574623147003534786.txt (8/9)
+[2026-11-25 19:37:18.28] [Worker 3] Sequence replayed from corpus file 5181770939880648754.txt (8/8)
+[2026-11-25 19:37:18.29] [Worker 0] Sequence replayed from corpus file 7675443250850543870.txt (9/9)
+[2026-11-25 19:37:18.34] [Worker 1] New coverage: 27322 instr, 7 contracts, 18 seqs in corpus
+[2026-11-25 19:37:18.34] [Worker 1] Sequence replayed from corpus file 4145640382287603732.txt (8/9)
+[2026-11-25 19:37:18.45] [Worker 2] Sequence replayed from corpus file 1644354426584761815.txt (9/9)
+[2026-11-25 19:37:18.52] [Worker 1] Sequence replayed from corpus file 773601264626799587.txt (9/9)
+[2026-11-25 19:37:18.55] [Worker 0] New coverage: 28233 instr, 7 contracts, 19 seqs in corpus
+[2026-11-25 19:37:18.57]  Saved reproducer to echidna/corpus/coverage/902396367066687236.txt
+[2026-11-25 19:37:18.72] [Worker 3] New coverage: 28514 instr, 7 contracts, 20 seqs in corpus
+[2026-11-25 19:37:18.73]  Saved reproducer to echidna/corpus/coverage/5257513405123643200.txt
+[2026-11-25 19:37:18.78] [Worker 0] New coverage: 28532 instr, 7 contracts, 21 seqs in corpus
+[2026-11-25 19:37:18.79]  Saved reproducer to echidna/corpus/coverage/5014547731319644521.txt
+[2026-11-25 19:37:18.94] [Worker 1] New coverage: 28617 instr, 7 contracts, 22 seqs in corpus
+[2026-11-25 19:37:18.95]  Saved reproducer to echidna/corpus/coverage/2110274363792020940.txt
+[2026-11-25 19:37:19.79] [status] tests: 0/9, fuzzing: 1197/5000, values: [], cov: 28617, corpus: 22, gas/s: 231298916
+[2026-11-25 19:37:22.81] [status] tests: 0/9, fuzzing: 2197/5000, values: [], cov: 28617, corpus: 22, gas/s: 246877863
+[2026-11-25 19:37:25.83] [status] tests: 0/9, fuzzing: 3282/5000, values: [], cov: 28617, corpus: 22, gas/s: 260799027
+[2026-11-25 19:37:28.84] [status] tests: 0/9, fuzzing: 4264/5000, values: [], cov: 28617, corpus: 22, gas/s: 223918199
+[2026-11-25 19:37:30.19] [Worker 3] Test limit reached. Stopping.
+[2026-11-25 19:37:30.88] [Worker 0] Test limit reached. Stopping.
+[2026-11-25 19:37:30.89] [Worker 2] Test limit reached. Stopping.
+[2026-11-25 19:37:31.11] [Worker 1] Test limit reached. Stopping.
+[2026-11-25 19:37:31.11] [status] tests: 0/9, fuzzing: 5064/5000, values: [], cov: 28617, corpus: 22, gas/s: 262744557
+echidna_split_bounds: passing
+echidna_streak_auth: passing
+echidna_reserved_solvent: passing
+echidna_router_clean: passing
+echidna_jit_same_block_blocked: passing
+echidna_pool_authorized: passing
+echidna_tax_basis_advances: passing
+echidna_commit_window_same_block_blocked: passing
+echidna_vault_identity: passing
+
+Unique instructions: 28617
+Unique codehashes: 7
+Corpus size: 22
+Seed: 7786369479763616493
+Total calls: 5064
+
+[2026-11-25 19:37:31.11] Saving test reproducers... Done! (0.000000786s)
+[2026-11-25 19:37:31.11] Saving corpus... Done! (0.000480111s)
+[2026-11-25 19:37:31.11] Saving foundry reproducers... Done! (0.000013929s)
+[2026-11-25 19:37:31.11] Saving coverage... Done! (3.715823313s)

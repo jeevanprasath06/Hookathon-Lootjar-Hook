@@ -1,0 +1,54 @@
+{
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "date": "2026-11-30",
+  "deployer": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "deploymentBlocks": {
+    "tokensStart": 65662027,
+    "doge": 65662488,
+    "protocolStart": 65662873,
+    "protocolComplete": 65662879
+  },
+  "tokens": {
+    "usdc": "0x481a56821788F25ADD24Ed73cB6172dC259Da98d",
+    "weth": "0x16A278975F19E846B8E7ED3dEB8d3Fe07e212090",
+    "pepe": "0x0b3586a7d2e5e8c4df650cCa58a88717D58Cb1a9",
+    "doge": "0x78500B7fCfbA48D09d51dB0060f3AFC8F14b2e10"
+  },
+  "dependencies": {
+    "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+    "positionManager": "0x4b2c77d209d3405f41a037ec6c77f7f5b8e2ca80",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "stateView": "0x571291b572ed32ce6751a2cb2486ebee8defb9b4",
+    "quoter": "0x5e6B8B8AFA7e5CEF6C09dd2A67aBA9FB12C75623",
+    "universalRouter": "0x492e6456d9528771018deb9e87ef7750ef184104"
+  },
+  "contracts": {
+    "tokenJar": "0x4eeAec34417B6B83AA6781F905137355FA75B4a1",
+    "hook": "0x7463adE02d5f4a534191b9101054e783ed7f6AC4",
+    "hookDecayMathHelper": "0xC3be57dAee2998343514A287580F03a223deeee0",
+    "surchargeAccounting": "0x949b0A2c81edB34695C2515Dd9F8c4Dad2f990A4",
+    "exchangeReleaser": "0xA74e63208cc7037BFDc1fbc3023465b35706A31c",
+    "custody": "0x63B8813609b0e236a159436d10bbE385E95D2AA6",
+    "ledger": "0x9297a5DbbEde12f61cd20a89bca7ADf26930D064",
+    "valuator": "0xB108457228E864B713Fb6d1E394437eFaEe73C0C",
+    "judgeJitProbe": "0xDbfd6c28B319c9b9d4E9cb75368457cfE8d93F2E",
+    "standaloneDecayMathHelper": "0x06f0ee3730975Ac230A561f6a1e5c21555E0eB2A"
+  },
+  "configuration": {
+    "hookOwner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+    "tokenJarOwner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+    "defaultMinSwapUsdRaw": 10000000,
+    "tjarThresholdRaw": 500000000,
+    "hookFlags": "0x2AC4",
+    "poolAdmission": "none"
+  },
+  "judgeJitProbeCodeHash": "0x5f84082cc1b44e0eed713239ece6e59bff8d38b11ccd83787e77d30e67005524",
+  "verification": {
+    "explorer": "https://sepolia.basescan.org",
+    "allContractsVerified": true,
+    "compiler": "v0.8.26+commit.8a97fa7a",
+    "optimizerRuns": 1,
+    "evmVersion": "cancun"
+  }
+}

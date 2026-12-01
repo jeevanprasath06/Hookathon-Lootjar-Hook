@@ -1,0 +1,89 @@
+=== Toolchain ===
+foundry
+=== Source (with line counts) ===
+    14 src/DecayMathHelper.sol
+  1408 src/LootJarHook.sol
+   278 src/LootPositionCustody.sol
+   133 src/LpPityLedger.sol
+   111 src/LpPityValuator.sol
+   151 src/access/SimpleMultisig.sol
+    26 src/interfaces/IExchangeReleaser.sol
+   335 src/interfaces/ILootJarHook.sol
+    21 src/interfaces/ITokenJar.sol
+    65 src/libraries/AntiJITLib.sol
+   104 src/libraries/DecayMath.sol
+   114 src/libraries/GachaEngine.sol
+    90 src/libraries/LootVaultLib.sol
+    44 src/libraries/LpPityMath.sol
+   429 src/libraries/PricingLib.sol
+   137 src/libraries/SwapTaxLib.sol
+   181 src/libraries/TwapOracle.sol
+    53 src/mocks/MockERC20.sol
+    70 src/tjar/ExchangeReleaser.sol
+    90 src/tjar/TokenJar.sol
+  3854 total
+=== nSLOC ===
+src/DecayMathHelper.sol: 7
+src/LootJarHook.sol: 954
+src/LootPositionCustody.sol: 234
+src/LpPityLedger.sol: 101
+src/LpPityValuator.sol: 93
+src/access/SimpleMultisig.sol: 114
+src/interfaces/IExchangeReleaser.sol: 11
+src/interfaces/ILootJarHook.sol: 177
+src/interfaces/ITokenJar.sol: 10
+src/libraries/AntiJITLib.sol: 28
+src/libraries/DecayMath.sol: 47
+src/libraries/GachaEngine.sol: 55
+src/libraries/LootVaultLib.sol: 41
+src/libraries/LpPityMath.sol: 24
+src/libraries/PricingLib.sol: 299
+src/libraries/SwapTaxLib.sol: 78
+src/libraries/TwapOracle.sol: 118
+src/mocks/MockERC20.sol: 42
+src/tjar/ExchangeReleaser.sol: 47
+src/tjar/TokenJar.sol: 58
+TOTAL: 2538
+=== NatSpec ===
+20
+=== test_files ===
+70
+=== test_functions ===
+216
+=== stateless_fuzz ===
+4
+=== foundry_invariant ===
+0
+=== echidna ===
+15:1
+=== medusa ===
+0:0
+=== hardhat_fuzz ===
+0
+=== fork ===
+4
+=== certora ===
+0:0
+=== halmos ===
+0:0
+=== hevm ===
+0
+=== docs ===
+README.md
+PARAMETERS.md
+LOOTJAR_SPEC.md
+lootjar_confirmed_project_flow.md
+ECONOMIC_VIABILITY_AND_GAS_ASYMMETRY.md
+BUSINESS_LOGIC_AND_REAL_WORLD_AUDIT_PROTOCOL.md
+AUDIT_FINDINGS_TRIAGE_AND_FILTERING_GUIDE.md
+THREAT_MODEL_CLARIFICATIONS.md
+=== commit ===
+working-tree-20261127
+=== git_unique_authors ===
+0
+=== git_contributors ===
+0
+=== git_source_contributors ===
+0
+=== git_repo_age ===
+0

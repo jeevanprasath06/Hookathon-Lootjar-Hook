@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!contracts/.env.example
+!frontend/.env.example
+
+# Tool indexes / generated graphs
+.gitnexus/
+graphify-out/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Editor / OS
+.DS_Store
+
+# Local security tooling outputs
+contracts/echidna/corpus/
+contracts/echidna/coverage/
+contracts/security-reports/mythril/
+contracts/security-reports/slither/
+
+# Fizz local fuzzing outputs
+contracts/fizz_data/corpus_echidna/
+contracts/fizz_data/coverage_echidna/

@@ -1,0 +1,48 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/audit/InitPriceMath.t.sol:InitPriceMathTest
+[PASS] testRejectsZeroPrice() (gas: 300797)
+[PASS] testUsdcWethSortOrder() (gas: 24908)
+[PASS] testWethUsdcSortOrder() (gas: 17564)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 837.96µs (504.06µs CPU time)
+
+Ran 1 test for test/audit/PriorSpotManipulationPoC.t.sol:PriorSpotManipulationPoC
+[PASS] test_priorSpotManipulationBypassesPreSwapGuard() (gas: 988794)
+Logs:
+  initial-price fair USDC value: 230813
+  manipulated-price marked USDC value: 920483
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.59ms (2.66ms CPU time)
+
+Ran 1 test for test/audit/PostSwapSpotPoC.t.sol:PostSwapSpotPoC
+[PASS] test_postSwapSpotNoLongerInflatesSurchargeValue() (gas: 855952)
+Logs:
+  pre-swap fair USDC value: 10827904
+  post-swap marked USDC value: 0
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.87ms (2.08ms CPU time)
+
+Ran 1 test for test/audit/DepthGateFeeBypassPoC.t.sol:DepthGateFeeBypassPoC
+[PASS] test_belowFloorPoolPaysNoSurcharge() (gas: 578041)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 12.58ms (3.42ms CPU time)
+
+Ran 1 test for test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[PASS] test_requestedNotionalNoLongerExhaustsCurve() (gas: 681343)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 9.93ms (2.82ms CPU time)
+
+Ran 1 test for test/audit/Tier23PricingPoC.t.sol:Tier23PricingPoC
+[PASS] test_wrongSideReturnsZero() (gas: 483976)
+Logs:
+  base notional: 1000000000000000000
+  base collected value: 1000000000000000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.07ms (260.48µs CPU time)
+
+Ran 6 test suites in 17.64ms (42.88ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+No files changed, compilation skipped
+
+Ran 1 test for test/scenarios/Module06PricingScenarios.t.sol:Module06PricingScenarios
+[PASS] test_QuoteSpecifiedTier2SkipsSurcharge() (gas: 2444234)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 22.30ms (7.97ms CPU time)
+
+Ran 1 test suite in 23.38ms (22.30ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

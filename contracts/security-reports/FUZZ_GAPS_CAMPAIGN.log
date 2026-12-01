@@ -1,0 +1,66 @@
+[2026-11-25 15:52:20.55] Compiling `test/echidna/LootJarFuzzGaps.sol`... Done! (65.238932441s)
+Analyzing contract: /home/sparkout/Hook/contracts/test/echidna/LootJarFuzzGaps.sol:LootJarFuzzGaps
+[2026-11-25 15:53:26.52] Running slither on `test/echidna/LootJarFuzzGaps.sol`... WARNING: Running slither failed. Echidna will continue, however fuzzing will likely be less effective.
+
+Done! (6.673285053s)
+Loaded 0 transaction sequences from /tmp/lootjar-fuzz-gaps-qualifying-corpus/reproducers
+Loaded 0 transaction sequences from /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage
+[2026-11-25 15:53:33.56] [Worker 0] New coverage: 25217 instr, 7 contracts, 1 seqs in corpus
+[2026-11-25 15:53:33.56]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/150247733978849830.txt
+[2026-11-25 15:53:33.85] [Worker 0] New coverage: 25228 instr, 7 contracts, 2 seqs in corpus
+[2026-11-25 15:53:33.85]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/7958600788517606560.txt
+[2026-11-25 15:53:34.12] [Worker 0] New coverage: 25233 instr, 7 contracts, 3 seqs in corpus
+[2026-11-25 15:53:34.12]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/7438631743266202973.txt
+[2026-11-25 15:53:35.66] [Worker 0] New coverage: 25344 instr, 7 contracts, 4 seqs in corpus
+[2026-11-25 15:53:35.67]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/6017183510691625880.txt
+[2026-11-25 15:53:36.24] [status] tests: 0/6, fuzzing: 174/5000, values: [], cov: 25344, corpus: 4, gas/s: 63557830
+[2026-11-25 15:53:36.67] [Worker 0] New coverage: 25470 instr, 7 contracts, 5 seqs in corpus
+[2026-11-25 15:53:36.67]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/2943378779597153819.txt
+[2026-11-25 15:53:39.26] [status] tests: 0/6, fuzzing: 302/5000, values: [], cov: 25470, corpus: 5, gas/s: 47409918
+[2026-11-25 15:53:39.45] [Worker 0] New coverage: 25479 instr, 7 contracts, 6 seqs in corpus
+[2026-11-25 15:53:39.45]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/1367793858809251259.txt
+[2026-11-25 15:53:42.27] [status] tests: 0/6, fuzzing: 428/5000, values: [], cov: 25479, corpus: 6, gas/s: 46944455
+[2026-11-25 15:53:45.31] [status] tests: 0/6, fuzzing: 470/5000, values: [], cov: 25479, corpus: 6, gas/s: 14952173
+[2026-11-25 15:53:46.96] [Worker 0] New coverage: 25562 instr, 7 contracts, 7 seqs in corpus
+[2026-11-25 15:53:46.96]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/5577828874276053991.txt
+[2026-11-25 15:53:48.32] [status] tests: 0/6, fuzzing: 638/5000, values: [], cov: 25562, corpus: 7, gas/s: 61853267
+[2026-11-25 15:53:51.32] [status] tests: 0/6, fuzzing: 841/5000, values: [], cov: 25562, corpus: 7, gas/s: 76736378
+[2026-11-25 15:53:54.32] [status] tests: 0/6, fuzzing: 1009/5000, values: [], cov: 25562, corpus: 7, gas/s: 59007445
+[2026-11-25 15:53:57.33] [status] tests: 0/6, fuzzing: 1170/5000, values: [], cov: 25562, corpus: 7, gas/s: 56917203
+[2026-11-25 15:54:00.33] [status] tests: 0/6, fuzzing: 1380/5000, values: [], cov: 25562, corpus: 7, gas/s: 75969687
+[2026-11-25 15:54:03.33] [status] tests: 0/6, fuzzing: 1609/5000, values: [], cov: 25562, corpus: 7, gas/s: 82053397
+[2026-11-25 15:54:04.48] [Worker 0] New coverage: 25574 instr, 7 contracts, 8 seqs in corpus
+[2026-11-25 15:54:04.49]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/8438173899540935577.txt
+[2026-11-25 15:54:06.34] [status] tests: 0/6, fuzzing: 1847/5000, values: [], cov: 25574, corpus: 8, gas/s: 93373268
+[2026-11-25 15:54:09.34] [status] tests: 0/6, fuzzing: 2119/5000, values: [], cov: 25574, corpus: 8, gas/s: 96718081
+[2026-11-25 15:54:12.34] [status] tests: 0/6, fuzzing: 2329/5000, values: [], cov: 25574, corpus: 8, gas/s: 80188202
+[2026-11-25 15:54:15.35] [status] tests: 0/6, fuzzing: 2584/5000, values: [], cov: 25574, corpus: 8, gas/s: 97114387
+[2026-11-25 15:54:18.35] [status] tests: 0/6, fuzzing: 2866/5000, values: [], cov: 25574, corpus: 8, gas/s: 105045951
+[2026-11-25 15:54:21.35] [status] tests: 0/6, fuzzing: 3144/5000, values: [], cov: 25574, corpus: 8, gas/s: 103470503
+[2026-11-25 15:54:21.69] [Worker 0] New coverage: 25577 instr, 7 contracts, 9 seqs in corpus
+[2026-11-25 15:54:21.69]  Saved reproducer to /tmp/lootjar-fuzz-gaps-qualifying-corpus/coverage/6985997278751501952.txt
+[2026-11-25 15:54:24.36] [status] tests: 0/6, fuzzing: 3441/5000, values: [], cov: 25577, corpus: 9, gas/s: 104224680
+[2026-11-25 15:54:27.36] [status] tests: 0/6, fuzzing: 3705/5000, values: [], cov: 25577, corpus: 9, gas/s: 96725125
+[2026-11-25 15:54:30.36] [status] tests: 0/6, fuzzing: 3998/5000, values: [], cov: 25577, corpus: 9, gas/s: 101705171
+[2026-11-25 15:54:33.37] [status] tests: 0/6, fuzzing: 4255/5000, values: [], cov: 25577, corpus: 9, gas/s: 97535133
+[2026-11-25 15:54:36.37] [status] tests: 0/6, fuzzing: 4538/5000, values: [], cov: 25577, corpus: 9, gas/s: 96658322
+[2026-11-25 15:54:39.38] [status] tests: 0/6, fuzzing: 4794/5000, values: [], cov: 25577, corpus: 9, gas/s: 89632303
+[2026-11-25 15:54:41.44] [Worker 0] Test limit reached. Stopping.
+[2026-11-25 15:54:41.44] [status] tests: 0/6, fuzzing: 5004/5000, values: [], cov: 25577, corpus: 9, gas/s: 107953542
+echidna_split_bounds: passing
+echidna_shallow_tax_and_pool_isolation: passing
+echidna_reserved_solvent: passing
+echidna_router_clean: passing
+echidna_pool_authorized: passing
+echidna_vault_identity: passing
+
+Unique instructions: 25577
+Unique codehashes: 7
+Corpus size: 9
+Seed: 4232026
+Total calls: 5004
+
+[2026-11-25 15:54:41.44] Saving test reproducers... Done! (0.000001623s)
+[2026-11-25 15:54:41.44] Saving corpus... Done! (0.000372688s)
+[2026-11-25 15:54:41.44] Saving foundry reproducers... Done! (0.000106597s)
+[2026-11-25 15:54:41.44] Saving coverage... Done! (5.13778947s)

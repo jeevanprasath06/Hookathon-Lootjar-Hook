@@ -1,0 +1,47 @@
+{
+  "chainId": 11155111,
+  "owner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "hook": "0xa0c27b6b0e030a92d06672355d21453b6919aac4",
+  "custody": "0x474f41d14a46e9e2a6f24fc60f49e0b85a50d364",
+  "pools": [
+    {
+      "name": "WETH/USDC",
+      "other": "0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+      "amountOther": "300000000",
+      "sqrtPriceX96": "137227202865029797602485",
+      "targetTick": -265338,
+      "poolKey": [
+        "0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+        "0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+        8388608,
+        60,
+        "0xa0c27b6b0e030a92d06672355d21453b6919aac4"
+      ],
+      "poolId": "0xc1be25f032cef0f95a7856bc902e8aa8e752b0a09642071fbe4133b6c0ec59db",
+      "amountWethMax": "100000000000000000000",
+      "tickLower": -887220,
+      "tickUpper": 887220,
+      "lockBlocks": 1
+    },
+    {
+      "name": "WETH/PEPE",
+      "other": "0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94",
+      "amountOther": "500000000000000000000",
+      "sqrtPriceX96": "177159557114295710296101716160",
+      "targetTick": 16095,
+      "poolKey": [
+        "0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+        "0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94",
+        8388608,
+        60,
+        "0xa0c27b6b0e030a92d06672355d21453b6919aac4"
+      ],
+      "poolId": "0xc5097141f88f6e6a436022c77ab5f16bd5fdc4082c95d8575f88bad66dee853d",
+      "amountWethMax": "100000000000000000000",
+      "tickLower": -887220,
+      "tickUpper": 887220,
+      "lockBlocks": 1
+    }
+  ],
+  "status": "prepared; pending initialization transport decision"
+}

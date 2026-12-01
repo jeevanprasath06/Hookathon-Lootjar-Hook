@@ -1,0 +1,462 @@
+[
+  {
+    "name": "LootJarHook",
+    "sourcePath": "src/LootJarHook.sol",
+    "artifactPath": "out/LootJarHook.sol/LootJarHook.json",
+    "constructor": {
+      "inputs": [
+        {
+          "name": "_poolManager",
+          "type": "contract",
+          "internalType": "IPoolManager"
+        },
+        {
+          "name": "_tokenJar",
+          "type": "contract",
+          "internalType": "ITokenJar"
+        },
+        {
+          "name": "_owner",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_usdc",
+          "type": "address",
+          "internalType": "Currency"
+        },
+        {
+          "name": "_defaultMinSwapUSD",
+          "type": "uint128",
+          "internalType": "uint128"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    "functions": [
+      {
+        "name": "afterSwap",
+        "inputs": [
+          {
+            "name": "sender",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "params",
+            "type": "tuple",
+            "internalType": "SwapParams"
+          },
+          {
+            "name": "delta",
+            "type": "int256",
+            "internalType": "BalanceDelta"
+          },
+          {
+            "name": "hookData",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "authorizePool",
+        "inputs": [
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "curator",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "initialTargetTick",
+            "type": "int24",
+            "internalType": "int24"
+          },
+          {
+            "name": "lockBlocks",
+            "type": "uint32",
+            "internalType": "uint32"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "beforeAddLiquidity",
+        "inputs": [
+          {
+            "name": "sender",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "params",
+            "type": "tuple",
+            "internalType": "ModifyLiquidityParams"
+          },
+          {
+            "name": "",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "beforeInitialize",
+        "inputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "sqrtPriceX96",
+            "type": "uint160",
+            "internalType": "uint160"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "beforeSwap",
+        "inputs": [
+          {
+            "name": "",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "params",
+            "type": "tuple",
+            "internalType": "SwapParams"
+          },
+          {
+            "name": "",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "claimRewards",
+        "inputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "claimRoll",
+        "inputs": [
+          {
+            "name": "commitmentId",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "claimUsdc",
+        "inputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "donateLpReserve",
+        "inputs": [
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          },
+          {
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setPoolLockBlocks",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "lockBlocks",
+            "type": "uint32",
+            "internalType": "uint32"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setPoolMinQualifyingSwap",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "minQualifyingSwap",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setPoolPricing",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "pricingTier",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "baseTokenIndex",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "benchmarkPoolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "baseToken",
+            "type": "address",
+            "internalType": "Currency"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setPoolPricing",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "pricingTier",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "baseTokenIndex",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "benchmarkPoolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setTargetTick",
+        "inputs": [
+          {
+            "name": "poolId",
+            "type": "bytes32",
+            "internalType": "PoolId"
+          },
+          {
+            "name": "newTargetTick",
+            "type": "int24",
+            "internalType": "int24"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setWethUsdcPool",
+        "inputs": [
+          {
+            "name": "key",
+            "type": "tuple",
+            "internalType": "PoolKey"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "syncUsdc",
+        "inputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "unlockCallback",
+        "inputs": [
+          {
+            "name": "data",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      }
+    ],
+    "hasReceive": false,
+    "hasFallback": false
+  },
+  {
+    "name": "ExchangeReleaser",
+    "sourcePath": "src/tjar/ExchangeReleaser.sol",
+    "artifactPath": "out/ExchangeReleaser.sol/ExchangeReleaser.json",
+    "constructor": {
+      "inputs": [
+        {
+          "name": "_tokenJar",
+          "type": "contract",
+          "internalType": "ITokenJar"
+        },
+        {
+          "name": "_resource",
+          "type": "address",
+          "internalType": "Currency"
+        },
+        {
+          "name": "_recipient",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "_threshold",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    "functions": [
+      {
+        "name": "release",
+        "inputs": [
+          {
+            "name": "_nonce",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "assets",
+            "type": "array",
+            "internalType": "Currency[]"
+          },
+          {
+            "name": "recipient",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      }
+    ],
+    "hasReceive": false,
+    "hasFallback": false
+  },
+  {
+    "name": "TokenJar",
+    "sourcePath": "src/tjar/TokenJar.sol",
+    "artifactPath": "out/TokenJar.sol/TokenJar.json",
+    "constructor": {
+      "inputs": [
+        {
+          "name": "_owner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    "functions": [
+      {
+        "name": "release",
+        "inputs": [
+          {
+            "name": "assets",
+            "type": "array",
+            "internalType": "Currency[]"
+          },
+          {
+            "name": "recipient",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "renounceOwnership",
+        "inputs": [],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "setReleaser",
+        "inputs": [
+          {
+            "name": "_releaser",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      },
+      {
+        "name": "transferOwnership",
+        "inputs": [
+          {
+            "name": "newOwner",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "stateMutability": "nonpayable"
+      }
+    ],
+    "hasReceive": false,
+    "hasFallback": false
+  }
+]

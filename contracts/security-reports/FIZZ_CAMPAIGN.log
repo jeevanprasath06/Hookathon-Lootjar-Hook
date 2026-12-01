@@ -1,0 +1,80 @@
+[2026-11-26 14:48:31.97] Compiling `test/fizz/FuzzTester.sol`... Done! (60.931026589s)
+Analyzing contract: /home/sparkout/Hook/contracts/test/fizz/FuzzTester.sol:FuzzTester
+[2026-11-26 14:49:33.43] Running slither on `test/fizz/FuzzTester.sol`... WARNING: Running slither failed. Echidna will continue, however fuzzing will likely be less effective.
+
+Done! (6.659536833s)
+Loaded 0 transaction sequences from fizz_data/corpus_echidna/reproducers
+Loaded 0 transaction sequences from fizz_data/corpus_echidna/coverage
+[2026-11-26 14:49:40.44] [Worker 1] New coverage: 31645 instr, 7 contracts, 1 seqs in corpus
+[2026-11-26 14:49:40.45]  Saved reproducer to fizz_data/corpus_echidna/coverage/5318204552898122735.txt
+[2026-11-26 14:49:40.45] [Worker 2] New coverage: 31659 instr, 7 contracts, 2 seqs in corpus
+[2026-11-26 14:49:40.45]  Saved reproducer to fizz_data/corpus_echidna/coverage/2282915508592216583.txt
+[2026-11-26 14:49:40.51] [Worker 0] New coverage: 31664 instr, 7 contracts, 3 seqs in corpus
+[2026-11-26 14:49:40.52]  Saved reproducer to fizz_data/corpus_echidna/coverage/3761501939221783608.txt
+[2026-11-26 14:49:40.53] [Worker 3] New coverage: 31664 instr, 7 contracts, 4 seqs in corpus
+[2026-11-26 14:49:40.53]  Saved reproducer to fizz_data/corpus_echidna/coverage/4230970178896571818.txt
+[2026-11-26 14:49:40.76] [Worker 0] New coverage: 31725 instr, 7 contracts, 5 seqs in corpus
+[2026-11-26 14:49:40.77]  Saved reproducer to fizz_data/corpus_echidna/coverage/7627753628354507707.txt
+[2026-11-26 14:49:40.89] [Worker 3] New coverage: 31736 instr, 7 contracts, 6 seqs in corpus
+[2026-11-26 14:49:40.91]  Saved reproducer to fizz_data/corpus_echidna/coverage/7703554900286923602.txt
+[2026-11-26 14:49:41.14] [Worker 3] New coverage: 31993 instr, 7 contracts, 7 seqs in corpus
+[2026-11-26 14:49:41.14]  Saved reproducer to fizz_data/corpus_echidna/coverage/3935559219946855581.txt
+[2026-11-26 14:49:41.37] [Worker 0] New coverage: 32078 instr, 7 contracts, 8 seqs in corpus
+[2026-11-26 14:49:41.39]  Saved reproducer to fizz_data/corpus_echidna/coverage/4246658411884697783.txt
+[2026-11-26 14:49:41.54] [Worker 3] New coverage: 32314 instr, 7 contracts, 9 seqs in corpus
+[2026-11-26 14:49:41.54]  Saved reproducer to fizz_data/corpus_echidna/coverage/7183683715453744269.txt
+[2026-11-26 14:49:41.96] [Worker 0] New coverage: 32328 instr, 7 contracts, 10 seqs in corpus
+[2026-11-26 14:49:41.98]  Saved reproducer to fizz_data/corpus_echidna/coverage/288745961044686419.txt
+[2026-11-26 14:49:42.75] [Worker 1] New coverage: 32768 instr, 7 contracts, 11 seqs in corpus
+[2026-11-26 14:49:42.77]  Saved reproducer to fizz_data/corpus_echidna/coverage/2320036661943783855.txt
+[2026-11-26 14:49:43.13] [status] tests: 0/15, fuzzing: 748/5000, values: [], cov: 32771, corpus: 11, gas/s: 287313909
+[2026-11-26 14:49:43.23] [Worker 0] New coverage: 32771 instr, 7 contracts, 12 seqs in corpus
+[2026-11-26 14:49:43.25]  Saved reproducer to fizz_data/corpus_echidna/coverage/7005593703737490631.txt
+[2026-11-26 14:49:43.95] [Worker 1] New coverage: 32798 instr, 7 contracts, 13 seqs in corpus
+[2026-11-26 14:49:43.95]  Saved reproducer to fizz_data/corpus_echidna/coverage/3615690173212585085.txt
+[2026-11-26 14:49:46.14] [status] tests: 0/15, fuzzing: 1500/5000, values: [], cov: 32798, corpus: 13, gas/s: 296443474
+[2026-11-26 14:49:48.03] [Worker 3] New coverage: 32807 instr, 7 contracts, 14 seqs in corpus
+[2026-11-26 14:49:48.05]  Saved reproducer to fizz_data/corpus_echidna/coverage/6814296317563936536.txt
+[2026-11-26 14:49:48.80] [Worker 0] New coverage: 32812 instr, 7 contracts, 15 seqs in corpus
+[2026-11-26 14:49:48.80]  Saved reproducer to fizz_data/corpus_echidna/coverage/2813691659387511020.txt
+[2026-11-26 14:49:48.95] [Worker 3] New coverage: 32814 instr, 7 contracts, 16 seqs in corpus
+[2026-11-26 14:49:48.97]  Saved reproducer to fizz_data/corpus_echidna/coverage/2397257870946216816.txt
+[2026-11-26 14:49:49.15] [status] tests: 0/15, fuzzing: 2360/5000, values: [], cov: 32814, corpus: 16, gas/s: 308144167
+[2026-11-26 14:49:50.71] [Worker 2] New coverage: 32836 instr, 7 contracts, 17 seqs in corpus
+[2026-11-26 14:49:50.72]  Saved reproducer to fizz_data/corpus_echidna/coverage/5254034484786844234.txt
+[2026-11-26 14:49:52.17] [status] tests: 0/15, fuzzing: 3115/5000, values: [], cov: 32836, corpus: 17, gas/s: 288874394
+[2026-11-26 14:49:52.70] [Worker 3] New coverage: 32845 instr, 7 contracts, 18 seqs in corpus
+[2026-11-26 14:49:52.70]  Saved reproducer to fizz_data/corpus_echidna/coverage/5133326994648082847.txt
+[2026-11-26 14:49:55.18] [status] tests: 0/15, fuzzing: 3848/5000, values: [], cov: 32845, corpus: 18, gas/s: 284296515
+[2026-11-26 14:49:58.19] [status] tests: 0/15, fuzzing: 4556/5000, values: [], cov: 32845, corpus: 18, gas/s: 258606994
+[2026-11-26 14:49:59.78] [Worker 0] Test limit reached. Stopping.
+[2026-11-26 14:49:59.92] [Worker 3] Test limit reached. Stopping.
+[2026-11-26 14:49:59.99] [Worker 2] Test limit reached. Stopping.
+[2026-11-26 14:50:00.16] [Worker 1] Test limit reached. Stopping.
+[2026-11-26 14:50:00.16] [status] tests: 0/15, fuzzing: 5040/5000, values: [], cov: 32845, corpus: 18, gas/s: 279491514
+echidna_split_bounds: passing
+echidna_streak_auth: passing
+echidna_shallow_tax_and_pool_isolation: passing
+echidna_reserved_solvent: passing
+echidna_router_clean: passing
+echidna_jit_same_block_blocked: passing
+echidna_pool_config_bounds: passing
+echidna_pool_authorized: passing
+echidna_tax_basis_advances: passing
+echidna_tier2_both_directions_taxed: passing
+echidna_commit_window_same_block_blocked: passing
+echidna_twap_gate: passing
+echidna_jar_releaser_locked: passing
+echidna_pity_cap: passing
+echidna_vault_identity: passing
+
+Unique instructions: 32845
+Unique codehashes: 7
+Corpus size: 18
+Seed: 4546212782932494473
+Total calls: 5040
+
+[2026-11-26 14:50:00.16] Saving test reproducers... Done! (0.000001674s)
+[2026-11-26 14:50:00.16] Saving corpus... Done! (0.000732532s)
+[2026-11-26 14:50:00.16] Saving foundry reproducers... Done! (0.000083584s)
+[2026-11-26 14:50:00.16] Saving coverage... Done! (8.176965485s)

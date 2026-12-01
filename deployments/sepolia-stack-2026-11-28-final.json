@@ -1,0 +1,38 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "date": "2026-11-28",
+  "deployer": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "deploymentBlock": 12229928,
+  "tokens": {
+    "usdc": "0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+    "weth": "0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+    "pepe": "0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94",
+    "doge": "0xbE596A0CCE621e13aC744Ea16CB3939679D7F936"
+  },
+  "dependencies": {
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "positionManager": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "swapRouter": "0x5B74ecfB35730aC8b0a51629590D0C21DE0D2594",
+    "stateView": "0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c",
+    "quoter": "0x61b3f2011a92d183c7dbadbda940a7555ccf9227",
+    "universalRouter": "0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3"
+  },
+  "contracts": {
+    "tokenJar": "0xa17F184FaE2f82272FDcd2A464cc61E0CA62563F",
+    "hook": "0xEF6DC7A942D87681aE68C81EDA297b79B720aAC4",
+    "exchangeReleaser": "0x03df9B63E4d5C0c1A5935B11F6f72bBf1CDB30Fd",
+    "custody": "0x1d95e85f0b755a7AA25f697c38a120F133E5CcBd",
+    "ledger": "0x6206F863d273E507c5eF983c61aBcD98E5bB474B",
+    "valuator": "0x2378b9376519C03B42435cE6C842ead691B29A58",
+    "judgeJitProbe": "0x8820D4E5200E62aB17603D1Ac5467Bf20D52F59d",
+    "decayMathHelper": "0x6c7d7E5Ca76bF4B967DAA562DfC00026ef2FF4A5"
+  },
+  "probeCodeHash": "0xbb61b7a8401b66c11477b479207ebdd89d73a0d5c003628051ca367f5e71d79b",
+  "poolKeys": {
+    "wethUsdcPoolId": "0x24d8fc7d814c81289f57cff65d37618ce9f4f045a4a37bafb1e0ffcb766acae0",
+    "wethPepePoolId": "0x9451d447e0e8356c88bba9e7cc0e82a19900e583f88664ee4954f4e79a827863",
+    "pepeDogePoolId": "0x8479fb97c11f80e55ef04fb925df4ed570b0228f9faba04f1268ff7f4df2c1e0"
+  }
+}

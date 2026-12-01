@@ -1,0 +1,20 @@
+.git/
+.gitnexus/
+.claude/
+.opencode/
+graphify-out/
+AGENTS.md
+CLAUDE.md
+.env
+Incubator_Hook.code-workspace
+
+# Vendored dependencies
+contracts/lib/
+
+# Build artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+node_modules/
+frontend/node_modules/
+frontend/dist/

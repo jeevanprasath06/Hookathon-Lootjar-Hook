@@ -1,0 +1,2684 @@
+Compiling 141 files with Solc 0.8.26
+Solc 0.8.26 finished in 50.48s
+Compiler run successful!
+
+Ran 4 tests for test/exploits/IntegerExploits.t.sol:IntegerExploits
+[PASS] test_DecayMathExtremes() (gas: 101174)
+[PASS] test_GachaMathExtremes() (gas: 24093)
+[PASS] test_PayoutAndSplitExtremes() (gas: 34167)
+[PASS] test_SplitMaxUintDoesNotOverflow() (gas: 1095)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 25.58ms (1.69ms CPU time)
+
+Ran 2 tests for test/audit/DepthGateFeeBypassPoC.t.sol:DepthGateFeeBypassPoC
+[PASS] test_belowFloorPoolPaysSurchargeInUsdcWhenTokenSpecified() (gas: 621081)
+[PASS] test_belowFloorPoolPaysSurchargeWithoutReward() (gas: 626928)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 29.81ms (3.81ms CPU time)
+
+Ran 4 tests for test/LootPricing.t.sol:LootPricingTest
+[PASS] test_ClassifyDirectAndDisqualified() (gas: 16080)
+[PASS] test_DirectUsdcPoolQualifies() (gas: 389786)
+[PASS] test_ShallowDirectUsdcPoolPaysTaxButYieldsNoReward() (gas: 616999)
+[PASS] test_UnanchoredExoticPoolYieldsZeroNotional() (gas: 609567)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 15.40ms (5.17ms CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkMultiHop.t.sol:MainnetForkMultiHopTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 3.05ms (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkRealTokens.t.sol:MainnetForkRealTokensTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 903.34µs (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkSmoke.t.sol:MainnetForkSmokeTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 890.89µs (0.00ns CPU time)
+
+Ran 3 tests for test/exploits/AccessControlExploits.t.sol:AccessControlExploits
+[PASS] test_AdminEntryPointsRejectEveryUnauthorizedCaller() (gas: 2986454)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+
+[PASS] test_HookCallbacksRejectEveryNonPoolManager() (gas: 5224031)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+
+[PASS] test_OwnerAndCuratorRolesCannotBeSelfGranted() (gas: 384132)
+Logs:
+  scenario: 1
+  scenario: 1
+  scenario: 2
+  scenario: 2
+  scenario: 3
+  scenario: 3
+  scenario: 4
+  scenario: 4
+  scenario: 5
+  scenario: 5
+  scenario: 6
+  scenario: 6
+  scenario: 7
+  scenario: 7
+  scenario: 8
+  scenario: 8
+  scenario: 9
+  scenario: 9
+  scenario: 10
+  scenario: 10
+  scenario: 11
+  scenario: 11
+  scenario: 12
+  scenario: 12
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 76.73ms (49.98ms CPU time)
+
+Ran 11 tests for test/AntiJIT.t.sol:AntiJITTest
+[PASS] test_AuthorizePoolOnlyOwner() (gas: 18146)
+[PASS] test_AuthorizePoolRejectsInvalidLock() (gas: 21936)
+[PASS] test_AuthorizePoolStoresExplicitStableLock() (gas: 400098)
+[PASS] test_CallbacksRejectNonPoolManager() (gas: 31622)
+[PASS] test_CuratorCooldownAndSlewBound() (gas: 32244)
+[PASS] test_LibraryExposesExactError() (gas: 28915)
+[PASS] test_ReauthorizePreservesStoredLock() (gas: 33773)
+[PASS] test_SameBlockRemoveRevertsNextBlockSucceeds() (gas: 242524)
+[PASS] test_SetPoolLockBlocksCap() (gas: 27063)
+[PASS] test_StablePairLockLength() (gas: 252846)
+[PASS] test_TopUpResetsLockTimer() (gas: 279997)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 10.16ms (4.86ms CPU time)
+
+Ran 4 tests for test/scenarios/Module00CoreScenarios.t.sol:Module00CoreScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 2579928)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+
+[PASS] test_NegativeScenarioMatrix() (gas: 2645049)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+
+[PASS] test_PositiveScenarioMatrix() (gas: 1824384)
+Logs:
+  scenario: 0
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 82.20ms (67.35ms CPU time)
+
+Ran 12 tests for test/Gacha.t.sol:GachaTest
+[PASS] testFuzz_ThresholdBounds(uint16,uint32,bool) (runs: 256, μ: 1569, ~: 1579)
+[PASS] test_AuthenticatedExpiredStreakWipes() (gas: 854656)
+[PASS] test_CommitClaimIsPermissionlessAndCreditsUser() (gas: 515423)
+[PASS] test_CommitmentExpiresAfter256Blocks() (gas: 390424)
+[PASS] test_EpicThresholdClampedAt7990() (gas: 2879)
+[PASS] test_PayoutCapsAndZeroSurcharge() (gas: 2603)
+[PASS] test_PityAdjustedEpicMultiplierPreservesHouseEdge() (gas: 232724)
+[PASS] test_PityIsVolumeWeightedAndGateResistant() (gas: 2400)
+[PASS] test_QualifyingSwapCommitsRoll() (gas: 402961)
+[PASS] test_RareTierNeverSwallowed() (gas: 1824)
+[PASS] test_SplitIsExactly70_30() (gas: 703)
+[PASS] test_UnauthenticatedSwapCannotWipeStreak() (gas: 787944)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 198.12ms (191.44ms CPU time)
+
+Ran 7 tests for test/exploits/AntiJitHookExploits.t.sol:AntiJitHookExploits
+[PASS] test_DifferentSaltCannotBypassLockOnExistingPosition() (gas: 1888937)
+Logs:
+  scenario: 1
+  scenario: 1
+  scenario: 2
+  scenario: 2
+  scenario: 3
+  scenario: 3
+  scenario: 4
+  scenario: 4
+  scenario: 5
+  scenario: 5
+  scenario: 6
+  scenario: 6
+  scenario: 7
+  scenario: 7
+  scenario: 8
+  scenario: 8
+  scenario: 9
+  scenario: 9
+  scenario: 10
+  scenario: 10
+
+[PASS] test_DonateLpReserveInvalidKeyMatrix() (gas: 745013)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+[PASS] test_PositionKeyIsCollisionResistant() (gas: 983058)
+[PASS] test_SameBlockJitMatrix() (gas: 34490645)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+
+[PASS] test_StablePairLockBoundary() (gas: 1879196)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+[PASS] test_TopUpResetsLockAndBlocksRemoval() (gas: 2179882)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+[PASS] test_UnlockCallbackRejectsEveryNonManager() (gas: 80159)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 331.48ms (326.88ms CPU time)
+
+Ran 4 tests for test/scenarios/Module03TjarScenarios.t.sol:Module03TjarScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 23747692)
+[PASS] test_NegativeScenarioMatrix() (gas: 4760885)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+
+[PASS] test_PositiveScenarioMatrix() (gas: 38002337)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 490.12ms (463.77ms CPU time)
+
+Ran 4 tests for test/exploits/GachaExploits.t.sol:GachaExploits
+[PASS] test_CommitmentTimingAndReplayAttacks() (gas: 3665576)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 8
+  scenario: 8
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 20
+  scenario: 20
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 32
+  scenario: 32
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 44
+  scenario: 44
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 56
+  scenario: 56
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 68
+  scenario: 68
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 80
+  scenario: 80
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 92
+  scenario: 92
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 104
+  scenario: 104
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 116
+  scenario: 116
+
+[PASS] test_CommittedThresholdCannotBeChangedByLaterActivity() (gas: 3918003)
+[PASS] test_PityFarmingNeverBreaksVaultSolvency() (gas: 4481798)
+[PASS] test_ThirdPartyClaimAlwaysCreditsTheOriginalUser() (gas: 2250419)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 272.14ms (256.62ms CPU time)
+
+Ran 3 tests for test/audit/InitPriceMath.t.sol:InitPriceMathTest
+[PASS] testRejectsZeroPrice() (gas: 300797)
+[PASS] testUsdcWethSortOrder() (gas: 24908)
+[PASS] testWethUsdcSortOrder() (gas: 17564)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 937.56µs (701.64µs CPU time)
+
+Ran 4 tests for test/scenarios/Module04CurationScenarios.t.sol:Module04CurationScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 1808448)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 150
+
+[PASS] test_NegativeScenarioMatrix() (gas: 2264307)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+  scenario: 201
+  scenario: 202
+  scenario: 203
+  scenario: 204
+  scenario: 205
+  scenario: 206
+  scenario: 207
+  scenario: 208
+  scenario: 209
+  scenario: 210
+  scenario: 211
+  scenario: 212
+  scenario: 213
+  scenario: 214
+  scenario: 215
+  scenario: 216
+  scenario: 217
+  scenario: 218
+  scenario: 219
+  scenario: 220
+  scenario: 221
+  scenario: 222
+  scenario: 223
+  scenario: 224
+  scenario: 225
+  scenario: 226
+  scenario: 227
+  scenario: 228
+  scenario: 229
+  scenario: 230
+  scenario: 231
+  scenario: 232
+  scenario: 233
+  scenario: 234
+  scenario: 235
+  scenario: 236
+  scenario: 237
+  scenario: 238
+  scenario: 239
+  scenario: 240
+  scenario: 241
+  scenario: 242
+  scenario: 243
+  scenario: 244
+  scenario: 245
+  scenario: 246
+  scenario: 247
+  scenario: 248
+  scenario: 249
+  scenario: 250
+  scenario: 251
+  scenario: 252
+  scenario: 253
+  scenario: 254
+  scenario: 255
+  scenario: 256
+  scenario: 257
+  scenario: 258
+  scenario: 259
+  scenario: 260
+  scenario: 261
+  scenario: 262
+  scenario: 263
+  scenario: 264
+  scenario: 265
+  scenario: 266
+  scenario: 267
+  scenario: 268
+  scenario: 269
+  scenario: 270
+  scenario: 271
+  scenario: 272
+  scenario: 273
+  scenario: 274
+  scenario: 275
+  scenario: 276
+  scenario: 277
+  scenario: 278
+  scenario: 279
+  scenario: 280
+  scenario: 281
+  scenario: 282
+  scenario: 283
+  scenario: 284
+  scenario: 285
+  scenario: 286
+  scenario: 287
+  scenario: 288
+  scenario: 289
+  scenario: 290
+  scenario: 291
+  scenario: 292
+  scenario: 293
+  scenario: 294
+  scenario: 295
+  scenario: 296
+  scenario: 297
+  scenario: 298
+  scenario: 299
+  scenario: 300
+
+[PASS] test_PositiveScenarioMatrix() (gas: 1421960)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 141.49ms (127.36ms CPU time)
+
+Ran 4 tests for test/scenarios/Module01DecayScenarios.t.sol:Module01DecayScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 1339244)
+[PASS] test_NegativeScenarioMatrix() (gas: 140133)
+[PASS] test_PositiveScenarioMatrix() (gas: 40152866)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 570.83ms (562.46ms CPU time)
+
+Ran 4 tests for test/exploits/TjarExploits.t.sol:TjarExploits
+[PASS] test_JarOwnershipAndReleaserAccess() (gas: 317437)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+
+[PASS] test_ReleaseShapesCannotDoubleSpend() (gas: 2215440)
+Logs:
+  scenario: 4
+  scenario: 8
+  scenario: 12
+  scenario: 16
+  scenario: 20
+  scenario: 24
+  scenario: 28
+  scenario: 32
+  scenario: 36
+  scenario: 40
+
+[PASS] test_ReleaserConstructorRejectsInvalidConfiguration() (gas: 369676)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+[PASS] test_ReleaserNonceAndTransferGuards() (gas: 705706)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 17.49ms (12.10ms CPU time)
+
+Ran 4 tests for test/TopOfBlockDecay.t.sol:TopOfBlockDecayTest
+[PASS] test_BlockVolumeAccumulatesAndResets() (gas: 622907)
+[PASS] test_DecayCurveRates() (gas: 26115)
+[PASS] test_DustSwapDoesNotRoll() (gas: 252449)
+[PASS] test_SplitTradesPayAtLeastAggregate() (gas: 1537383)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 27.30ms (19.60ms CPU time)
+
+Ran 2 tests for test/exploits/ReentrancyExploits.t.sol:ReentrancyExploits
+[PASS] test_MaliciousSurchargeTokenCannotReenter() (gas: 64893514)
+[PASS] test_ReentrancyGuardIsActiveDuringClaimAndSync() (gas: 408231)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 91.40ms (85.59ms CPU time)
+
+Ran 1 test for test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[PASS] test_requestedNotionalNoLongerExhaustsCurve() (gas: 687873)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.08ms (2.84ms CPU time)
+
+Ran 1 test for test/audit/Tier23PricingPoC.t.sol:Tier23PricingPoC
+[PASS] test_wrongSideReturnsZero() (gas: 484139)
+Logs:
+  base notional: 1000000000000000000
+  base collected value: 1000000000000000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.69ms (270.98µs CPU time)
+
+Ran 8 tests for test/Tjar.t.sol:TjarTest
+[PASS] test_DonateLpReserveCompoundsToLps() (gas: 211756)
+[PASS] test_ExchangeReleaserGuards() (gas: 463725)
+[PASS] test_ExchangeReleaserSweepsJarAndFundsVault() (gas: 847955)
+[PASS] test_GachaPayoutCreditsAndClaims() (gas: 3542157)
+[PASS] test_SurchargeSweepDoesNotNestedUnlock() (gas: 387921)
+[PASS] test_SyncUsdcSplits70_30() (gas: 127239)
+[PASS] test_TokenJarOwnershipAndReleaseGuards() (gas: 69027)
+[PASS] test_VaultAccountingInvariant() (gas: 2276071)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 35.50ms (30.23ms CPU time)
+
+Ran 1 test for test/audit/PostSwapSpotPoC.t.sol:PostSwapSpotPoC
+[PASS] test_postSwapSpotNoLongerInflatesSurchargeValue() (gas: 857746)
+Logs:
+  pre-swap fair USDC value: 10827904
+  post-swap marked USDC value: 0
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.67ms (2.38ms CPU time)
+
+Ran 1 test for test/audit/PriorSpotManipulationPoC.t.sol:PriorSpotManipulationPoC
+[PASS] test_priorSpotManipulationBypassesPreSwapGuard() (gas: 992101)
+Logs:
+  initial-price fair USDC value: 230813
+  manipulated-price marked USDC value: 920483
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.98ms (2.89ms CPU time)
+
+Ran 7 tests for test/exploits/PricingTwapExploits.t.sol:PricingTwapExploits
+[PASS] test_ExtremeNotionalIsBounded() (gas: 60899)
+[PASS] test_InvalidPricingConfigurationRejected() (gas: 84306)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+
+[PASS] test_PostWarmupQuestUsesSeededTwap() (gas: 428702)
+[PASS] test_ShallowPoolCannotFarmRewards() (gas: 219437)
+[PASS] test_TwapAfterWarmupResistsSingleBlockSpotManipulation() (gas: 618035)
+[PASS] test_TwapSeedUsesInitialTickNotTarget() (gas: 163122)
+[PASS] test_WarmupGateDisablesQuests() (gas: 20512)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 12.17ms (6.08ms CPU time)
+
+Ran 8 tests for test/RarePaths.t.sol:RarePathsTest
+[PASS] test_DoubleClaimReverts() (gas: 401301)
+[PASS] test_ExactOutputUsdcTakesSurchargeOnWethInput() (gas: 392452)
+[PASS] test_ExactOutputWethTakesSurchargeOnUsdcInput() (gas: 402198)
+[PASS] test_SurchargeSkippedWhenPoolManagerBalanceIsUnderReported() (gas: 1355850)
+[PASS] test_TwapQuestDirectionUsesAverageTick() (gas: 672302)
+[PASS] test_TwapQuestGatedDuringFirst30Minutes() (gas: 391786)
+[PASS] test_TwapViewTracksPostSwapTick() (gas: 390765)
+[PASS] test_UnauthorizedPoolCallbacksRevert() (gas: 53416)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 29.56ms (23.99ms CPU time)
+
+Ran 4 tests for test/scenarios/Module05GachaScenarios.t.sol:Module05GachaScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 510790)
+[PASS] test_NegativeScenarioMatrix() (gas: 26619374)
+Logs:
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+
+[PASS] test_PositiveScenarioMatrix() (gas: 542824)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 320.32ms (316.38ms CPU time)
+
+Ran 3 tests for test/exploits/VaultAccountingExploits.t.sol:VaultAccountingExploits
+[PASS] test_DirectUsdcDonationCannotBeWithdrawnByDonor() (gas: 146577)
+Logs:
+  scenario: 2
+
+[PASS] test_OneWeiRoundingCannotCreateValue() (gas: 1057884)
+[PASS] test_SyncDonationAndClaimAttackMatrix() (gas: 10057337)
+Logs:
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 13
+  scenario: 14
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 23
+  scenario: 24
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 105.65ms (29.99ms CPU time)
+
+Ran 10 tests for test/TwapOracle.t.sol:TwapOracleTest
+[PASS] testFuzz_AverageWithinTickBounds(int24,int24,uint16) (runs: 256, μ: 500510, ~: 388061)
+[PASS] test_ConstantTickTwap() (gas: 869894)
+[PASS] test_NoHistoryReturnsFallback() (gas: 8157)
+[PASS] test_RingBufferWrap() (gas: 950156)
+[PASS] test_SameBlockSameTickNoop() (gas: 53753)
+[PASS] test_SeedAndFullWindowGating() (gas: 62123)
+[PASS] test_ShortHistoryUsesOldest() (gas: 55429)
+[PASS] test_StepChangeAverage() (gas: 871943)
+[PASS] test_TargetBetweenObservations() (gas: 551799)
+[PASS] test_WriteIntervalCoalescesSameMinute() (gas: 87214)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 255.41ms (268.82ms CPU time)
+
+Ran 8 tests for test/scenarios/Module06PricingScenarios.t.sol:Module06PricingScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 861873)
+[PASS] test_NegativeScenarioMatrix() (gas: 822646)
+[PASS] test_PositiveScenarioMatrix() (gas: 944177)
+[PASS] test_QuoteSpecifiedTier2DeepBenchmarkValuesCollectedBase() (gas: 699915)
+[PASS] test_QuoteSpecifiedTier2PaysSurchargeInBaseToken() (gas: 2495347)
+[PASS] test_QuoteSpecifiedTier3PaysSurchargeInBaseToken() (gas: 1013537)
+[PASS] test_ScenarioCoverageMinimums() (gas: 390)
+[PASS] test_Tier2AndTier3Routes() (gas: 227140)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 151.95ms (53.67ms CPU time)
+
+Ran 4 tests for test/scenarios/Module02AntiJITScenarios.t.sol:Module02AntiJITScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 23114842)
+Logs:
+  scenario: 1
+  scenario: 1
+  scenario: 2
+  scenario: 2
+  scenario: 3
+  scenario: 3
+  scenario: 4
+  scenario: 4
+  scenario: 5
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 16
+  scenario: 17
+  scenario: 17
+  scenario: 18
+  scenario: 18
+  scenario: 19
+  scenario: 19
+  scenario: 20
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 31
+  scenario: 32
+  scenario: 32
+  scenario: 33
+  scenario: 33
+  scenario: 34
+  scenario: 34
+  scenario: 35
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 46
+  scenario: 47
+  scenario: 47
+  scenario: 48
+  scenario: 48
+  scenario: 49
+  scenario: 49
+  scenario: 50
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 61
+  scenario: 62
+  scenario: 62
+  scenario: 63
+  scenario: 63
+  scenario: 64
+  scenario: 64
+  scenario: 65
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 76
+  scenario: 77
+  scenario: 77
+  scenario: 78
+  scenario: 78
+  scenario: 79
+  scenario: 79
+  scenario: 80
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 91
+  scenario: 92
+  scenario: 92
+  scenario: 93
+  scenario: 93
+  scenario: 94
+  scenario: 94
+  scenario: 95
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 106
+  scenario: 107
+  scenario: 107
+  scenario: 108
+  scenario: 108
+  scenario: 109
+  scenario: 109
+  scenario: 110
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 121
+  scenario: 122
+  scenario: 122
+  scenario: 123
+  scenario: 123
+  scenario: 124
+  scenario: 124
+  scenario: 125
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 136
+  scenario: 137
+  scenario: 137
+  scenario: 138
+  scenario: 138
+  scenario: 139
+  scenario: 139
+  scenario: 140
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+
+[PASS] test_NegativeScenarioMatrix() (gas: 34495779)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+  scenario: 121
+  scenario: 122
+  scenario: 123
+  scenario: 124
+  scenario: 125
+  scenario: 126
+  scenario: 127
+  scenario: 128
+  scenario: 129
+  scenario: 130
+  scenario: 131
+  scenario: 132
+  scenario: 133
+  scenario: 134
+  scenario: 135
+  scenario: 136
+  scenario: 137
+  scenario: 138
+  scenario: 139
+  scenario: 140
+  scenario: 141
+  scenario: 142
+  scenario: 143
+  scenario: 144
+  scenario: 145
+  scenario: 146
+  scenario: 147
+  scenario: 148
+  scenario: 149
+  scenario: 150
+  scenario: 151
+  scenario: 152
+  scenario: 153
+  scenario: 154
+  scenario: 155
+  scenario: 156
+  scenario: 157
+  scenario: 158
+  scenario: 159
+  scenario: 160
+  scenario: 161
+  scenario: 162
+  scenario: 163
+  scenario: 164
+  scenario: 165
+  scenario: 166
+  scenario: 167
+  scenario: 168
+  scenario: 169
+  scenario: 170
+  scenario: 171
+  scenario: 172
+  scenario: 173
+  scenario: 174
+  scenario: 175
+  scenario: 176
+  scenario: 177
+  scenario: 178
+  scenario: 179
+  scenario: 180
+  scenario: 181
+  scenario: 182
+  scenario: 183
+  scenario: 184
+  scenario: 185
+  scenario: 186
+  scenario: 187
+  scenario: 188
+  scenario: 189
+  scenario: 190
+  scenario: 191
+  scenario: 192
+  scenario: 193
+  scenario: 194
+  scenario: 195
+  scenario: 196
+  scenario: 197
+  scenario: 198
+  scenario: 199
+  scenario: 200
+
+[PASS] test_PositiveScenarioMatrix() (gas: 19036723)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+  scenario: 41
+  scenario: 42
+  scenario: 43
+  scenario: 44
+  scenario: 45
+  scenario: 46
+  scenario: 47
+  scenario: 48
+  scenario: 49
+  scenario: 50
+  scenario: 51
+  scenario: 52
+  scenario: 53
+  scenario: 54
+  scenario: 55
+  scenario: 56
+  scenario: 57
+  scenario: 58
+  scenario: 59
+  scenario: 60
+  scenario: 61
+  scenario: 62
+  scenario: 63
+  scenario: 64
+  scenario: 65
+  scenario: 66
+  scenario: 67
+  scenario: 68
+  scenario: 69
+  scenario: 70
+  scenario: 71
+  scenario: 72
+  scenario: 73
+  scenario: 74
+  scenario: 75
+  scenario: 76
+  scenario: 77
+  scenario: 78
+  scenario: 79
+  scenario: 80
+  scenario: 81
+  scenario: 82
+  scenario: 83
+  scenario: 84
+  scenario: 85
+  scenario: 86
+  scenario: 87
+  scenario: 88
+  scenario: 89
+  scenario: 90
+  scenario: 91
+  scenario: 92
+  scenario: 93
+  scenario: 94
+  scenario: 95
+  scenario: 96
+  scenario: 97
+  scenario: 98
+  scenario: 99
+  scenario: 100
+  scenario: 101
+  scenario: 102
+  scenario: 103
+  scenario: 104
+  scenario: 105
+  scenario: 106
+  scenario: 107
+  scenario: 108
+  scenario: 109
+  scenario: 110
+  scenario: 111
+  scenario: 112
+  scenario: 113
+  scenario: 114
+  scenario: 115
+  scenario: 116
+  scenario: 117
+  scenario: 118
+  scenario: 119
+  scenario: 120
+
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 590.40ms (618.22ms CPU time)
+
+Ran 31 test suites in 1.03s (3.92s CPU time): 132 tests passed, 0 failed, 3 skipped (135 total tests)

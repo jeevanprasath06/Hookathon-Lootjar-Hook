@@ -1,0 +1,59 @@
+{
+  "chainId": 84532,
+  "date": "2026-12-01",
+  "kind": "mock-token-demo",
+  "note": "Testnet mock assets have no independent market price; user explicitly approved demo pool initialization.",
+  "sourceStack": "deployments/base-sepolia-stack-2026-12-01.json",
+  "previousStack": "0x7463adE02d5f4a534191b9101054e783ed7f6AC4",
+  "owner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "txHash": "0xa8583d322d308e476619f2f3d606efa2010316f1925604437f8d94d4a3945f6a",
+  "blockNumber": 65970410,
+  "gasUsed": "2588431",
+  "pools": [
+    {
+      "symbol": "WETH/USDC",
+      "poolId": "0x1b4ed6213ffd55cc51c306960d8a95abf9d7ddb3ca309c78a8fca06fdfc3fed9",
+      "tick": -265338,
+      "liquidity": "51961472265542090",
+      "initializedPrice": "137227202865029797602485",
+      "rateWad": "10000000000000000",
+      "key": [
+        "0x16A278975F19E846B8E7ED3dEB8d3Fe07e212090",
+        "0x481a56821788F25ADD24Ed73cB6172dC259Da98d",
+        8388608,
+        60,
+        "0xc66ec1eb32cfff116c5ce1805ed870f66d89aac4"
+      ]
+    },
+    {
+      "symbol": "USDC/PEPE",
+      "poolId": "0xdc1565ebfcd42e0b3719edf995feb3fac313a62a721de078bfd0487928d0b61e",
+      "tick": -345406,
+      "liquidity": "3162274497890719162",
+      "initializedPrice": "2505414483750479311864",
+      "rateWad": "10000000000000000",
+      "key": [
+        "0x0b3586a7d2e5e8c4df650cCa58a88717D58Cb1a9",
+        "0x481a56821788F25ADD24Ed73cB6172dC259Da98d",
+        8388608,
+        60,
+        "0xc66ec1eb32cfff116c5ce1805ed870f66d89aac4"
+      ]
+    },
+    {
+      "symbol": "USDC/DOGE",
+      "poolId": "0xad6b9135b81a34bce307523db86eba40935e44c17a69eaa787bffb25544139cb",
+      "tick": 299351,
+      "liquidity": "316227449789071916",
+      "initializedPrice": "250541448375047931186413801569606323",
+      "rateWad": "10000000000000000",
+      "key": [
+        "0x481a56821788F25ADD24Ed73cB6172dC259Da98d",
+        "0x78500B7fCfbA48D09d51dB0060f3AFC8F14b2e10",
+        8388608,
+        60,
+        "0xc66ec1eb32cfff116c5ce1805ed870f66d89aac4"
+      ]
+    }
+  ]
+}

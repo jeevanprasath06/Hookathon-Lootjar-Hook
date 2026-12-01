@@ -1,0 +1,18 @@
+#solidity-auditor-memory v1
+lootjarhook|beforeinitialize|initialization-race	FINDING	1	6	Authorized-empty pool can be initialized by anyone at an arbitrary price	20261125
+tokenjar|renounceownership|locked-releaser	FINDING	1	1	Renouncing TokenJar ownership before setting a releaser permanently bricks releases	20261125
+lootjarhook|owner|immutable-owner	FINDING	1	3	Immutable hook owner has no rotation or timelock path	20261125
+lootjarhook|setpoolpricing|route-composition	LEAD	1	4	Tier 2/3 route composition is not validated	20261125
+lootjarhook|setpoollockblocks|stable-lock	LEAD	1	2	Stable-pair lock can be lowered to one block	20261125
+lootjarhook|_usdcdepth|virtual-depth	LEAD	1	2	_usdcDepth is a virtual reserve, not actual USDC depth	20261125
+lootjarhook|_settlesurcharge|surcharge-skipped	LEAD	1	2	SurchargeSkipped cannot skip tax on a standard router path	20261125
+lootvaultlib|legendarypayout|claim-time-vault	LEAD	1	2	Legendary payout uses claim-time vault	20261125
+lootjarhook|beforeinitialize|uint32-block	LEAD	1	1	uint32 block/timestamp narrowing	20261125
+deployall|run|owner-mismatch	LEAD	1	1	DeployAll cannot complete when configured owners differ from the broadcaster	20261125
+script|03deployreleaser|wiring	LEAD	1	1	Irreversible releaser wiring is not verified	20261125
+lootjarhook|donatelpreserve|authorized-gate	LEAD	1	2	donateLpReserve missing authorized gate is a NIT	20261125
+lootjarhook|setwethusdcpool|route-replacement	LEAD	1	2	Tier 3 route replacement is an owner config risk	20261125
+lootjarhook|claimroll|claim-order-pity	LEAD	1	2	Claim-order pity note	20261125
+lootjarhook|afterswap|tax-basis-variance	LEAD	1	1	Tax-basis variance is a documented approximation	20261125
+twaporacle|consult|interpolation	LEAD	1	1	TWAP minute interpolation can bias a quest	20261125
+lootjarhook|tier23|cash-basis	LEAD	1	2	Tier 2/3 quote-token cash basis is documented design	20261125

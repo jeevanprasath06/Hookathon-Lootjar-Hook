@@ -1,0 +1,8 @@
+name	LootJar
+mode	default
+files	src/LootJarHook.sol src/libraries/AntiJITLib.sol src/libraries/DecayMath.sol src/libraries/GachaEngine.sol src/libraries/LootVaultLib.sol src/libraries/PricingLib.sol src/libraries/SwapTaxLib.sol src/libraries/TwapOracle.sol src/tjar/ExchangeReleaser.sol src/tjar/TokenJar.sol script/01_DeployTJAR.s.sol script/02_DeployHook.s.sol script/03_DeployReleaser.s.sol script/04_InitializePools.s.sol script/DeployAll.s.sol
+passes_planned	3
+mem_before	0
+mem_after	11
+mem_after	17
+mem_sha	50b506dc46e257a4e3a7711744d37f15a8c4a9d73a86be119554d3c753597af9

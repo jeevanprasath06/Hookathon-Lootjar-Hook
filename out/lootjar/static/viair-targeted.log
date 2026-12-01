@@ -1,0 +1,211 @@
+Compiling 114 files with Solc 0.8.26
+Solc 0.8.26 finished in 227.38s
+Compiler run successful!
+
+Ran 3 tests for test/audit/InitPriceMath.t.sol:InitPriceMathTest
+[PASS] testRejectsZeroPrice() (gas: 237729)
+[PASS] testUsdcWethSortOrder() (gas: 13340)
+[PASS] testWethUsdcSortOrder() (gas: 10139)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 444.80µs (282.33µs CPU time)
+
+Ran 4 tests for test/LootPricing.t.sol:LootPricingTest
+[PASS] test_ClassifyDirectAndDisqualified() (gas: 16188)
+[PASS] test_DirectUsdcPoolQualifies() (gas: 378902)
+[PASS] test_ShallowDirectUsdcPoolYieldsZeroNotional() (gas: 563272)
+[PASS] test_UnanchoredExoticPoolYieldsZeroNotional() (gas: 565944)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 9.96ms (4.81ms CPU time)
+
+Ran 1 test for test/audit/Tier23PricingPoC.t.sol:Tier23PricingPoC
+[PASS] test_wrongSideReturnsZero() (gas: 479720)
+Logs:
+  base notional: 1000000000000000000
+  base collected value: 1000000000000000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.30ms (197.79µs CPU time)
+
+Ran 7 tests for test/exploits/PricingTwapExploits.t.sol:PricingTwapExploits
+[PASS] test_ExtremeNotionalIsBounded() (gas: 57384)
+[PASS] test_InvalidPricingConfigurationRejected() (gas: 98938)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+
+[PASS] test_PostWarmupQuestUsesSeededTwap() (gas: 417213)
+[PASS] test_ShallowPoolCannotFarmRewards() (gas: 208111)
+[PASS] test_TwapAfterWarmupResistsSingleBlockSpotManipulation() (gas: 591875)
+[PASS] test_TwapSeedUsesInitialTickNotTarget() (gas: 161838)
+[PASS] test_WarmupGateDisablesQuests() (gas: 23366)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 22.13ms (14.02ms CPU time)
+
+Ran 8 tests for test/Tjar.t.sol:TjarTest
+[PASS] test_DonateLpReserveCompoundsToLps() (gas: 215288)
+[PASS] test_ExchangeReleaserGuards() (gas: 445793)
+[PASS] test_ExchangeReleaserSweepsJarAndFundsVault() (gas: 819543)
+[FAIL: ClaimTooSoon()] test_GachaPayoutCreditsAndClaims() (gas: 501080)
+[PASS] test_SurchargeSweepDoesNotNestedUnlock() (gas: 375447)
+[PASS] test_SyncUsdcSplits70_30() (gas: 134756)
+[PASS] test_TokenJarOwnershipAndReleaseGuards() (gas: 70414)
+[FAIL: ClaimTooSoon()] test_VaultAccountingInvariant() (gas: 495109)
+Suite result: FAILED. 6 passed; 2 failed; 0 skipped; finished in 16.47ms (4.69ms CPU time)
+
+Ran 1 test for test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[FAIL: requested amount was recorded instead of executed amount: 31000002 >= 30000000] test_requestedNotionalNoLongerExhaustsCurve() (gas: 488073)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 6.21ms (1.52ms CPU time)
+
+Ran 1 test for test/audit/PostSwapSpotPoC.t.sol:PostSwapSpotPoC
+[PASS] test_postSwapSpotNoLongerInflatesSurchargeValue() (gas: 835903)
+Logs:
+  pre-swap fair USDC value: 10827904
+  post-swap marked USDC value: 0
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.03ms (1.89ms CPU time)
+
+Ran 4 tests for test/exploits/TjarExploits.t.sol:TjarExploits
+[PASS] test_JarOwnershipAndReleaserAccess() (gas: 326236)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+  scenario: 21
+  scenario: 22
+  scenario: 23
+  scenario: 24
+  scenario: 25
+  scenario: 26
+  scenario: 27
+  scenario: 28
+  scenario: 29
+  scenario: 30
+  scenario: 31
+  scenario: 32
+  scenario: 33
+  scenario: 34
+  scenario: 35
+  scenario: 36
+  scenario: 37
+  scenario: 38
+  scenario: 39
+  scenario: 40
+
+[PASS] test_ReleaseShapesCannotDoubleSpend() (gas: 2205861)
+Logs:
+  scenario: 4
+  scenario: 8
+  scenario: 12
+  scenario: 16
+  scenario: 20
+  scenario: 24
+  scenario: 28
+  scenario: 32
+  scenario: 36
+  scenario: 40
+
+[PASS] test_ReleaserConstructorRejectsInvalidConfiguration() (gas: 367584)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+
+[PASS] test_ReleaserNonceAndTransferGuards() (gas: 682669)
+Logs:
+  scenario: 1
+  scenario: 2
+  scenario: 3
+  scenario: 4
+  scenario: 5
+  scenario: 6
+  scenario: 7
+  scenario: 8
+  scenario: 9
+  scenario: 10
+  scenario: 11
+  scenario: 12
+  scenario: 13
+  scenario: 14
+  scenario: 15
+  scenario: 16
+  scenario: 17
+  scenario: 18
+  scenario: 19
+  scenario: 20
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 11.20ms (6.98ms CPU time)
+
+Ran 5 tests for test/scenarios/Module06PricingScenarios.t.sol:Module06PricingScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 824482)
+[PASS] test_NegativeScenarioMatrix() (gas: 803378)
+[PASS] test_PositiveScenarioMatrix() (gas: 890504)
+[PASS] test_ScenarioCoverageMinimums() (gas: 306)
+[PASS] test_Tier2AndTier3Routes() (gas: 227930)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 29.90ms (17.65ms CPU time)
+
+Ran 12 tests for test/Gacha.t.sol:GachaTest
+[PASS] testFuzz_ThresholdBounds(uint16,uint32,bool) (runs: 256, μ: 1753, ~: 1757)
+[FAIL: ClaimTooSoon()] test_AuthenticatedExpiredStreakWipes() (gas: 382285)
+[FAIL: ClaimTooSoon()] test_CommitClaimIsPermissionlessAndCreditsUser() (gas: 497815)
+[PASS] test_CommitmentExpiresAfter256Blocks() (gas: 379610)
+[PASS] test_EpicThresholdClampedAt7990() (gas: 2661)
+[PASS] test_PayoutCapsAndZeroSurcharge() (gas: 1343)
+[PASS] test_PityAdjustedEpicMultiplierPreservesHouseEdge() (gas: 178873)
+[PASS] test_PityIsVolumeWeightedAndGateResistant() (gas: 1033)
+[FAIL: ClaimTooSoon()] test_QualifyingSwapCommitsRoll() (gas: 387096)
+[PASS] test_RareTierNeverSwallowed() (gas: 1100)
+[PASS] test_SplitIsExactly70_30() (gas: 488)
+[FAIL: ClaimTooSoon()] test_UnauthenticatedSwapCannotWipeStreak() (gas: 381971)
+Suite result: FAILED. 8 passed; 4 failed; 0 skipped; finished in 69.66ms (70.35ms CPU time)
+
+Ran 10 test suites in 70.79ms (179.30ms CPU time): 39 tests passed, 7 failed, 0 skipped (46 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/Gacha.t.sol:GachaTest
+[FAIL: ClaimTooSoon()] test_AuthenticatedExpiredStreakWipes() (gas: 382285)
+[FAIL: ClaimTooSoon()] test_CommitClaimIsPermissionlessAndCreditsUser() (gas: 497815)
+[FAIL: ClaimTooSoon()] test_QualifyingSwapCommitsRoll() (gas: 387096)
+[FAIL: ClaimTooSoon()] test_UnauthenticatedSwapCannotWipeStreak() (gas: 381971)
+
+Encountered 2 failing tests in test/Tjar.t.sol:TjarTest
+[FAIL: ClaimTooSoon()] test_GachaPayoutCreditsAndClaims() (gas: 501080)
+[FAIL: ClaimTooSoon()] test_VaultAccountingInvariant() (gas: 495109)
+
+Encountered 1 failing test in test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[FAIL: requested amount was recorded instead of executed amount: 31000002 >= 30000000] test_requestedNotionalNoLongerExhaustsCurve() (gas: 488073)
+
+Encountered a total of 7 failing tests, 39 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 7 failed tests
+viair targeted exit: 1

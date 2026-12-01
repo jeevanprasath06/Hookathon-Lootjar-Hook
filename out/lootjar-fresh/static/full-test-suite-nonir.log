@@ -1,0 +1,233 @@
+Compiling 138 files with Solc 0.8.26
+Solc 0.8.26 finished in 33.64s
+Compiler run successful!
+
+Ran 4 tests for test/exploits/IntegerExploits.t.sol:IntegerExploits
+[PASS] test_DecayMathExtremes() (gas: 101174)
+[PASS] test_GachaMathExtremes() (gas: 24093)
+[PASS] test_PayoutAndSplitExtremes() (gas: 34167)
+[PASS] test_SplitMaxUintDoesNotOverflow() (gas: 1095)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 13.42ms (4.47ms CPU time)
+
+Ran 2 tests for test/audit/DepthGateFeeBypassPoC.t.sol:DepthGateFeeBypassPoC
+[PASS] test_belowFloorPoolPaysSurchargeInUsdcWhenTokenSpecified() (gas: 621081)
+[PASS] test_belowFloorPoolPaysSurchargeWithoutReward() (gas: 626928)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 16.83ms (6.20ms CPU time)
+
+Ran 4 tests for test/LootPricing.t.sol:LootPricingTest
+[PASS] test_ClassifyDirectAndDisqualified() (gas: 16080)
+[PASS] test_DirectUsdcPoolQualifies() (gas: 389786)
+[PASS] test_ShallowDirectUsdcPoolPaysTaxButYieldsNoReward() (gas: 616999)
+[PASS] test_UnanchoredExoticPoolYieldsZeroNotional() (gas: 609567)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 15.60ms (5.29ms CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkMultiHop.t.sol:MainnetForkMultiHopTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 797.50µs (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkRealTokens.t.sol:MainnetForkRealTokensTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 786.17µs (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkSmoke.t.sol:MainnetForkSmokeTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 1.07ms (0.00ns CPU time)
+
+Ran 3 tests for test/exploits/AccessControlExploits.t.sol:AccessControlExploits
+[PASS] test_AdminEntryPointsRejectEveryUnauthorizedCaller() (gas: 2986454)
+[PASS] test_HookCallbacksRejectEveryNonPoolManager() (gas: 5224031)
+[PASS] test_OwnerAndCuratorRolesCannotBeSelfGranted() (gas: 384132)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 44.50ms (38.11ms CPU time)
+
+Ran 11 tests for test/AntiJIT.t.sol:AntiJITTest
+[PASS] test_AuthorizePoolOnlyOwner() (gas: 18146)
+[PASS] test_AuthorizePoolRejectsInvalidLock() (gas: 21936)
+[PASS] test_AuthorizePoolStoresExplicitStableLock() (gas: 400098)
+[PASS] test_CallbacksRejectNonPoolManager() (gas: 31622)
+[PASS] test_CuratorCooldownAndSlewBound() (gas: 32244)
+[PASS] test_LibraryExposesExactError() (gas: 28915)
+[PASS] test_ReauthorizePreservesStoredLock() (gas: 33773)
+[PASS] test_SameBlockRemoveRevertsNextBlockSucceeds() (gas: 242524)
+[PASS] test_SetPoolLockBlocksCap() (gas: 27063)
+[PASS] test_StablePairLockLength() (gas: 252846)
+[PASS] test_TopUpResetsLockTimer() (gas: 279997)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 10.19ms (5.53ms CPU time)
+
+Ran 4 tests for test/scenarios/Module00CoreScenarios.t.sol:Module00CoreScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 2579928)
+[PASS] test_NegativeScenarioMatrix() (gas: 2645049)
+[PASS] test_PositiveScenarioMatrix() (gas: 1824384)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 29.46ms (24.70ms CPU time)
+
+Ran 12 tests for test/Gacha.t.sol:GachaTest
+[PASS] testFuzz_ThresholdBounds(uint16,uint32,bool) (runs: 256, μ: 1569, ~: 1579)
+[PASS] test_AuthenticatedExpiredStreakWipes() (gas: 854656)
+[PASS] test_CommitClaimIsPermissionlessAndCreditsUser() (gas: 515423)
+[PASS] test_CommitmentExpiresAfter256Blocks() (gas: 390424)
+[PASS] test_EpicThresholdClampedAt7990() (gas: 2879)
+[PASS] test_PayoutCapsAndZeroSurcharge() (gas: 2603)
+[PASS] test_PityAdjustedEpicMultiplierPreservesHouseEdge() (gas: 232724)
+[PASS] test_PityIsVolumeWeightedAndGateResistant() (gas: 2400)
+[PASS] test_QualifyingSwapCommitsRoll() (gas: 402961)
+[PASS] test_RareTierNeverSwallowed() (gas: 1824)
+[PASS] test_SplitIsExactly70_30() (gas: 703)
+[PASS] test_UnauthenticatedSwapCannotWipeStreak() (gas: 787944)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 155.00ms (143.54ms CPU time)
+
+Ran 4 tests for test/scenarios/Module03TjarScenarios.t.sol:Module03TjarScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 23747692)
+[PASS] test_NegativeScenarioMatrix() (gas: 4760885)
+[PASS] test_PositiveScenarioMatrix() (gas: 38002337)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 207.54ms (200.34ms CPU time)
+
+Ran 7 tests for test/exploits/AntiJitHookExploits.t.sol:AntiJitHookExploits
+[PASS] test_DifferentSaltCannotBypassLockOnExistingPosition() (gas: 1888937)
+[PASS] test_DonateLpReserveInvalidKeyMatrix() (gas: 745013)
+[PASS] test_PositionKeyIsCollisionResistant() (gas: 983058)
+[PASS] test_SameBlockJitMatrix() (gas: 34490645)
+[PASS] test_StablePairLockBoundary() (gas: 1879196)
+[PASS] test_TopUpResetsLockAndBlocksRemoval() (gas: 2179882)
+[PASS] test_UnlockCallbackRejectsEveryNonManager() (gas: 80159)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 195.70ms (191.04ms CPU time)
+
+Ran 4 tests for test/scenarios/Module04CurationScenarios.t.sol:Module04CurationScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 1808448)
+[PASS] test_NegativeScenarioMatrix() (gas: 2264307)
+[PASS] test_PositiveScenarioMatrix() (gas: 1421960)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 48.67ms (43.75ms CPU time)
+
+Ran 4 tests for test/exploits/GachaExploits.t.sol:GachaExploits
+[PASS] test_CommitmentTimingAndReplayAttacks() (gas: 3665576)
+[PASS] test_CommittedThresholdCannotBeChangedByLaterActivity() (gas: 3918003)
+[PASS] test_PityFarmingNeverBreaksVaultSolvency() (gas: 4481798)
+[PASS] test_ThirdPartyClaimAlwaysCreditsTheOriginalUser() (gas: 2250419)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 93.71ms (88.85ms CPU time)
+
+Ran 3 tests for test/audit/InitPriceMath.t.sol:InitPriceMathTest
+[PASS] testRejectsZeroPrice() (gas: 300797)
+[PASS] testUsdcWethSortOrder() (gas: 24908)
+[PASS] testWethUsdcSortOrder() (gas: 17564)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 530.99µs (369.33µs CPU time)
+
+Ran 1 test for test/audit/PostSwapSpotPoC.t.sol:PostSwapSpotPoC
+[PASS] test_postSwapSpotNoLongerInflatesSurchargeValue() (gas: 857746)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.70ms (3.97ms CPU time)
+
+Ran 7 tests for test/exploits/PricingTwapExploits.t.sol:PricingTwapExploits
+[PASS] test_ExtremeNotionalIsBounded() (gas: 60899)
+[PASS] test_InvalidPricingConfigurationRejected() (gas: 84306)
+[PASS] test_PostWarmupQuestUsesSeededTwap() (gas: 428702)
+[PASS] test_ShallowPoolCannotFarmRewards() (gas: 219437)
+[PASS] test_TwapAfterWarmupResistsSingleBlockSpotManipulation() (gas: 618035)
+[PASS] test_TwapSeedUsesInitialTickNotTarget() (gas: 163122)
+[PASS] test_WarmupGateDisablesQuests() (gas: 20512)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 12.69ms (6.20ms CPU time)
+
+Ran 1 test for test/audit/PriorSpotManipulationPoC.t.sol:PriorSpotManipulationPoC
+[PASS] test_priorSpotManipulationBypassesPreSwapGuard() (gas: 992101)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.91ms (2.74ms CPU time)
+
+Ran 8 tests for test/RarePaths.t.sol:RarePathsTest
+[PASS] test_DoubleClaimReverts() (gas: 401301)
+[PASS] test_ExactOutputUsdcTakesSurchargeOnWethInput() (gas: 392452)
+[PASS] test_ExactOutputWethTakesSurchargeOnUsdcInput() (gas: 402198)
+[PASS] test_SurchargeSkippedWhenPoolManagerBalanceIsUnderReported() (gas: 1355850)
+[PASS] test_TwapQuestDirectionUsesAverageTick() (gas: 672302)
+[PASS] test_TwapQuestGatedDuringFirst30Minutes() (gas: 391786)
+[PASS] test_TwapViewTracksPostSwapTick() (gas: 390765)
+[PASS] test_UnauthorizedPoolCallbacksRevert() (gas: 53416)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 17.99ms (10.11ms CPU time)
+
+Ran 2 tests for test/exploits/ReentrancyExploits.t.sol:ReentrancyExploits
+[PASS] test_MaliciousSurchargeTokenCannotReenter() (gas: 64893514)
+[PASS] test_ReentrancyGuardIsActiveDuringClaimAndSync() (gas: 408231)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 94.61ms (90.00ms CPU time)
+
+Ran 1 test for test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[PASS] test_requestedNotionalNoLongerExhaustsCurve() (gas: 687873)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.77ms (4.15ms CPU time)
+
+Ran 1 test for test/audit/Tier23PricingPoC.t.sol:Tier23PricingPoC
+[PASS] test_wrongSideReturnsZero() (gas: 484139)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.21ms (2.47ms CPU time)
+
+Ran 4 tests for test/scenarios/Module01DecayScenarios.t.sol:Module01DecayScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 1339244)
+[PASS] test_NegativeScenarioMatrix() (gas: 140133)
+[PASS] test_PositiveScenarioMatrix() (gas: 40152866)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 319.91ms (314.59ms CPU time)
+
+Ran 4 tests for test/scenarios/Module05GachaScenarios.t.sol:Module05GachaScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 510790)
+[PASS] test_NegativeScenarioMatrix() (gas: 26619374)
+[PASS] test_PositiveScenarioMatrix() (gas: 542824)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 137.70ms (132.96ms CPU time)
+
+Ran 8 tests for test/Tjar.t.sol:TjarTest
+[PASS] test_DonateLpReserveCompoundsToLps() (gas: 211756)
+[PASS] test_ExchangeReleaserGuards() (gas: 463725)
+[PASS] test_ExchangeReleaserSweepsJarAndFundsVault() (gas: 847955)
+[PASS] test_GachaPayoutCreditsAndClaims() (gas: 3542157)
+[PASS] test_SurchargeSweepDoesNotNestedUnlock() (gas: 387921)
+[PASS] test_SyncUsdcSplits70_30() (gas: 127239)
+[PASS] test_TokenJarOwnershipAndReleaseGuards() (gas: 69027)
+[PASS] test_VaultAccountingInvariant() (gas: 2276071)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 41.44ms (36.76ms CPU time)
+
+Ran 4 tests for test/exploits/TjarExploits.t.sol:TjarExploits
+[PASS] test_JarOwnershipAndReleaserAccess() (gas: 317437)
+[PASS] test_ReleaseShapesCannotDoubleSpend() (gas: 2215440)
+[PASS] test_ReleaserConstructorRejectsInvalidConfiguration() (gas: 369676)
+[PASS] test_ReleaserNonceAndTransferGuards() (gas: 705706)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 14.81ms (9.36ms CPU time)
+
+Ran 8 tests for test/scenarios/Module06PricingScenarios.t.sol:Module06PricingScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 861873)
+[PASS] test_NegativeScenarioMatrix() (gas: 822646)
+[PASS] test_PositiveScenarioMatrix() (gas: 944177)
+[PASS] test_QuoteSpecifiedTier2DeepBenchmarkValuesCollectedBase() (gas: 699915)
+[PASS] test_QuoteSpecifiedTier2PaysSurchargeInBaseToken() (gas: 2495347)
+[PASS] test_QuoteSpecifiedTier3PaysSurchargeInBaseToken() (gas: 1013537)
+[PASS] test_ScenarioCoverageMinimums() (gas: 390)
+[PASS] test_Tier2AndTier3Routes() (gas: 227140)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 54.35ms (39.68ms CPU time)
+
+Ran 4 tests for test/TopOfBlockDecay.t.sol:TopOfBlockDecayTest
+[PASS] test_BlockVolumeAccumulatesAndResets() (gas: 622907)
+[PASS] test_DecayCurveRates() (gas: 26115)
+[PASS] test_DustSwapDoesNotRoll() (gas: 252449)
+[PASS] test_SplitTradesPayAtLeastAggregate() (gas: 1537383)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 25.96ms (18.60ms CPU time)
+
+Ran 3 tests for test/exploits/VaultAccountingExploits.t.sol:VaultAccountingExploits
+[PASS] test_DirectUsdcDonationCannotBeWithdrawnByDonor() (gas: 146577)
+[PASS] test_OneWeiRoundingCannotCreateValue() (gas: 1057884)
+[PASS] test_SyncDonationAndClaimAttackMatrix() (gas: 10057337)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 31.52ms (26.81ms CPU time)
+
+Ran 10 tests for test/TwapOracle.t.sol:TwapOracleTest
+[PASS] testFuzz_AverageWithinTickBounds(int24,int24,uint16) (runs: 256, μ: 476093, ~: 374411)
+[PASS] test_ConstantTickTwap() (gas: 869894)
+[PASS] test_NoHistoryReturnsFallback() (gas: 8157)
+[PASS] test_RingBufferWrap() (gas: 950156)
+[PASS] test_SameBlockSameTickNoop() (gas: 53753)
+[PASS] test_SeedAndFullWindowGating() (gas: 62123)
+[PASS] test_ShortHistoryUsesOldest() (gas: 55429)
+[PASS] test_StepChangeAverage() (gas: 871943)
+[PASS] test_TargetBetweenObservations() (gas: 551799)
+[PASS] test_WriteIntervalCoalescesSameMinute() (gas: 87214)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 122.50ms (126.63ms CPU time)
+
+Ran 4 tests for test/scenarios/Module02AntiJITScenarios.t.sol:Module02AntiJITScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 23114842)
+[PASS] test_NegativeScenarioMatrix() (gas: 34495779)
+[PASS] test_PositiveScenarioMatrix() (gas: 19036723)
+[PASS] test_ScenarioCoverageMinimums() (gas: 412)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 266.75ms (391.88ms CPU time)
+
+Ran 31 test suites in 586.03ms (2.01s CPU time): 132 tests passed, 0 failed, 3 skipped (135 total tests)

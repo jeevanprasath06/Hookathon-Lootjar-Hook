@@ -1,0 +1,119 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "date": "2026-11-27",
+  "owner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "tokens": {
+    "usdc": "0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+    "weth": "0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+    "pepe": "0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94"
+  },
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "positionManager": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+  "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+  "contracts": {
+    "tokenJar": "0x82c7e4b1730075e29725adbedbdb3057da89cf1e",
+    "hook": "0xa0c27b6b0e030a92d06672355d21453b6919aac4",
+    "decayMathHelper": "0xE1AB39BB50916A0F81069115Adb90a6f2A5ec3b3",
+    "exchangeReleaser": "0x5506f6565337128192dbb96603d5b1d99c6adf25",
+    "custody": "0x474f41d14a46e9e2a6f24fc60f49e0b85a50d364",
+    "ledger": "0xf10fa2a9835d46a6fac881dedfcaed0df3b95d03",
+    "valuator": "0x0db03509e8d74e662c32c790beedd65d9d623b0b"
+  },
+  "custodyDeploymentBlock": 12221557,
+  "plannedPoolId": "0xc1be25f032cef0f95a7856bc902e8aa8e752b0a09642071fbe4133b6c0ec59db",
+  "poolStatus": "both pools authorized, initialized and seeded",
+  "lpPityRateWad": "0",
+  "transactions": [
+    {
+      "contract": "TokenJar",
+      "action": "CREATE",
+      "hash": "0xe676f7e83dd20f1630771fb553a2807555bed30596d2672a07efa48c6b6ce53f",
+      "block": 12221536
+    },
+    {
+      "contract": "LootJarHook",
+      "action": "CREATE2",
+      "hash": "0xec7b4488a47a09c53cc4a2b93fdb44fc8190d6b47b0c5466dcbbbeadd72d7efe",
+      "block": 12221545
+    },
+    {
+      "contract": "ExchangeReleaser",
+      "action": "CREATE",
+      "hash": "0xb1002eacb9006f31fcadccaaee4d4dc9a8c8b8fc12902629e22982e84178b276",
+      "block": 12221549
+    },
+    {
+      "contract": "LootJarHook",
+      "action": "CALL",
+      "hash": "0xf5c27fe255228e781fac32ce869e0b79ac6d427ceef1ad41979962e7d5366ce1",
+      "block": 12221550
+    },
+    {
+      "contract": "LootPositionCustody",
+      "action": "CREATE",
+      "hash": "0xb1b9a750afc33e14ca5853e4ed1450f656b31c2f58f87f21cd7438d2aedb6361",
+      "block": 12221557
+    },
+    {
+      "contract": "LpPityLedger",
+      "action": "CREATE",
+      "hash": "0x7189b25d182005bd1fce6eb73abfb30276c40666264bb3db3bb3c1fda82f5a7d",
+      "block": 12221558
+    },
+    {
+      "contract": "LpPityValuator",
+      "action": "CREATE",
+      "hash": "0xaef9acca038c17784c909e593c31a5fbad863f410a74cdbef23d9c3d9d169ed9",
+      "block": 12221559
+    },
+    {
+      "contract": "LootPositionCustody",
+      "action": "CALL",
+      "hash": "0xe4e94db930cda1f42549e3f50b5c2169e8eb4763c2ca16aab549ffd4e0dc06ed",
+      "block": 12221560
+    },
+    {
+      "contract": "LootJarHook",
+      "action": "CALL",
+      "hash": "0x511fe2c895b278cd19625c84fde560395072cf95d26043ce9de915361cb08bc7",
+      "block": 12221561
+    }
+  ],
+  "failedTransactions": [
+    {
+      "contract": "TokenJar",
+      "hash": "0x3bb2a8e076583d2fdf0fc282b0e415c332bccfc17f5b03fcde4a4207e3cd7ad3",
+      "reason": "out of gas; no contract created"
+    }
+  ],
+  "pools": [
+    {
+      "name": "WETH/USDC",
+      "poolId": "0xc1be25f032cef0f95a7856bc902e8aa8e752b0a09642071fbe4133b6c0ec59db",
+      "tokenId": "42518",
+      "liquidity": "173204907551806",
+      "sqrtPriceX96": "137227202865029797602485",
+      "transactionHash": "0xb978b50c2d677b777decc170cfe7d27995c9b8181b84ac18f4d82ec86cd8a648",
+      "verifiedPrice": 3,
+      "actualDeposit": {
+        "0x2e031771a9925ae61dc2b32c39887ed3cda47d83": "99999899999999438548",
+        "0xfa4ace8beeeaade73cf68a1005f5f7a8ff04340c": "299999700"
+      }
+    },
+    {
+      "name": "WETH/PEPE",
+      "poolId": "0xc5097141f88f6e6a436022c77ab5f16bd5fdc4082c95d8575f88bad66dee853d",
+      "tokenId": "42519",
+      "liquidity": "223606574143181219667",
+      "sqrtPriceX96": "177159557114295710296101716160",
+      "transactionHash": "0x130171bf02e9d73b945ad7c48a996dc864dd750450ad9bbdc1a9d22e66297e77",
+      "verifiedPrice": 5.000000000000001,
+      "actualDeposit": {
+        "0x2e031771a9925ae61dc2b32c39887ed3cda47d83": "99999899999999999991",
+        "0x95350dbd5768a19bc1eb06dead2b7f65cea1aa94": "499999500000000000000"
+      }
+    }
+  ],
+  "poolInitializationPolicy": "User authorized consecutive public transactions for these test pools."
+}

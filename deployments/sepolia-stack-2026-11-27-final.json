@@ -1,0 +1,135 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "date": "2026-11-27",
+  "deployer": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "deploymentBlock": 12223524,
+  "tokens": {
+    "usdc": "0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+    "weth": "0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+    "pepe": "0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94"
+  },
+  "dependencies": {
+    "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+    "positionManager": "0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "create2Deployer": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+  },
+  "contracts": {
+    "tokenJar": "0xD8BEb6325f918959790AFA078943638ABe5B948a",
+    "hook": "0x1c8F8B5B985AA0fF16b5a2139e4DD85F4287AaC4",
+    "exchangeReleaser": "0x96cd24990950441bF97CF90A959a4a0e2d4806d5",
+    "custody": "0x2F15449eA3d51663A357cA6aAD17Fef5E962C88d",
+    "ledger": "0x374aB6E00568520F4adF22FAb45EB54c1EcBeBEa",
+    "valuator": "0xda347A11C6D410D91443C4CD5DD71fDBAcC95F1A",
+    "judgeJitProbe": "0xFB353951F9fBd94703E10c216c460be2c57CEAeA",
+    "decayMathHelper": "0xCcD63753294E7ed7ce324F2e11EBe02DDb334863"
+  },
+  "probeCodeHash": "0xbb61b7a8401b66c11477b479207ebdd89d73a0d5c003628051ca367f5e71d79b",
+  "poolKeys": {
+    "wethUsdcPoolId": "0x5cef25ae6976e35ab0e613bd1b5f3d2501973eb32617b04498d84dbbfe233ea1",
+    "wethPepePoolId": "0x0bdae5ab19e673e7ef6f7bbb93c2c4fe49f030b07fb223daef6b004a9b351a0c"
+  },
+  "integrations": {
+    "hookPityCustody": "0x2F15449eA3d51663A357cA6aAD17Fef5E962C88d",
+    "custodyHook": "0x1c8F8B5B985AA0fF16b5a2139e4DD85F4287AaC4",
+    "custodyLedger": "0x374aB6E00568520F4adF22FAb45EB54c1EcBeBEa",
+    "custodyValuator": "0xda347A11C6D410D91443C4CD5DD71fDBAcC95F1A",
+    "jarReleaser": "0x96cd24990950441bF97CF90A959a4a0e2d4806d5",
+    "jarReleaserLocked": true,
+    "releaserTokenJar": "0xD8BEb6325f918959790AFA078943638ABe5B948a",
+    "releaserRecipient": "0x1c8F8B5B985AA0fF16b5a2139e4DD85F4287AaC4",
+    "probeCustody": "0x2F15449eA3d51663A357cA6aAD17Fef5E962C88d",
+    "probeHook": "0x1c8F8B5B985AA0fF16b5a2139e4DD85F4287AaC4",
+    "valuatorHook": "0x1c8F8B5B985AA0fF16b5a2139e4DD85F4287AaC4"
+  },
+  "transactions": [
+    {
+      "contract": "TokenJar",
+      "action": "CREATE",
+      "address": "0xd8beb6325f918959790afa078943638abe5b948a",
+      "hash": "0xc3621c79a3fd06eb7171982d9b3a12311fc37b36cc3b475215dd7418ac796ef3"
+    },
+    {
+      "contract": "LootJarHook",
+      "action": "CREATE2",
+      "address": "0x1c8f8b5b985aa0ff16b5a2139e4dd85f4287aac4",
+      "hash": "0xfd14c866f54a6d1d358621cebe5810f98012228e6d3adfb8d513c41cb5789ce6"
+    },
+    {
+      "contract": "ExchangeReleaser",
+      "action": "CREATE",
+      "address": "0x96cd24990950441bf97cf90a959a4a0e2d4806d5",
+      "hash": "0x8b15b279c675960e1f1626510cd49bc7596d1c3ff5051be1634f3debc660d835"
+    },
+    {
+      "contract": "TokenJar",
+      "action": "CALL (setReleaser)",
+      "address": "0xd8beb6325f918959790afa078943638abe5b948a",
+      "hash": "0xd9be411c06f0f76b9264d965413b162dc089029fac78c30a0223472e4ae7c643"
+    },
+    {
+      "contract": "LootPositionCustody",
+      "action": "CREATE",
+      "address": "0x2f15449ea3d51663a357ca6aad17fef5e962c88d",
+      "hash": "0x609a3bccb6766b0cb6b8349bb6978b1d4b5d52b732dcc3e7b2a4a68ea3a33cf0"
+    },
+    {
+      "contract": "LpPityLedger",
+      "action": "CREATE",
+      "address": "0x374ab6e00568520f4adf22fab45eb54c1ecbebea",
+      "hash": "0x89040c0cdf9490ca5900d1a8712e1515e183ccf3eb74ca3933b78b4a2324b44a"
+    },
+    {
+      "contract": "LpPityValuator",
+      "action": "CREATE",
+      "address": "0xda347a11c6d410d91443c4cd5dd71fdbacc95f1a",
+      "hash": "0xc30dc59f632c59a60ff995a79f74eea826cc4a2475cb429c9a5d9b6be71c403f"
+    },
+    {
+      "contract": "LootPositionCustody",
+      "action": "CALL (configure)",
+      "address": "0x2f15449ea3d51663a357ca6aad17fef5e962c88d",
+      "hash": "0x44d69a59660d23540b707379a10888c7c9d4c095dc0f28d7a3df99eb0c3874f1"
+    },
+    {
+      "contract": "LootJarHook",
+      "action": "CALL (setPityCustody)",
+      "address": "0x1c8f8b5b985aa0ff16b5a2139e4dd85f4287aac4",
+      "hash": "0x098fb616bfbc1f7477410956d31c11bed23fa2ea5115a81927ecc602f9159a3a"
+    },
+    {
+      "contract": "JudgeJitProbe",
+      "action": "CREATE",
+      "address": "0xfb353951f9fbd94703e10c216c460be2c57ceaea",
+      "hash": "0x6c1afc4248959cee8fe3801d6840a63c46d99d0b92b13329842e9c7cb6c53cd0"
+    },
+    {
+      "contract": "DecayMathHelper",
+      "action": "CREATE",
+      "address": "0xccd63753294e7ed7ce324f2e11ebe02ddb334863",
+      "hash": "0x06f217317adeb5ea1d2eca1ed631ec85cbe7b7788451392a0ecc73a7fb98d831"
+    }
+  ],
+  "pools": [
+    {
+      "name": "WETH/USDC",
+      "poolId": "0x5cef25ae6976e35ab0e613bd1b5f3d2501973eb32617b04498d84dbbfe233ea1",
+      "tokenId": "42538",
+      "liquidity": "173204907551806",
+      "sqrtPriceX96": "137227202865029797602485",
+      "transactionHash": "0x8e24c70d4b1247750bef3a3666f960ae9c34a6ecf4100d06128c6be164242ace"
+    },
+    {
+      "name": "WETH/PEPE",
+      "poolId": "0x0bdae5ab19e673e7ef6f7bbb93c2c4fe49f030b07fb223daef6b004a9b351a0c",
+      "tokenId": "42539",
+      "liquidity": "223606574143181219667",
+      "sqrtPriceX96": "177159557114295710296101716160",
+      "transactionHash": "0xe9b1af945dbe6845445d240ee264fa18f2ea66ff335810de012114909797e349"
+    }
+  ],
+  "poolStatus": "both pools authorized, initialized and seeded",
+  "lpPityRateWad": "10000000000000000",
+  "canonicalWethUsdcKeySet": true
+}

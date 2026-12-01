@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1331" height="490" viewBox="0 0 533 196" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 6" refX="8" refY="3"
+      markerWidth="4" markerHeight="3" orient="auto">
+      <path d="M0.5,0.5 L7,3 L0.5,5.5" fill="none" stroke="#94A3B8"
+        stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <filter id="shadow" x="-6%" y="-8%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="0.5" stdDeviation="0.8"
+        flood-color="#000" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect width="533" height="196" fill="#F8F9FB" rx="3"/>
+  <text x="266" y="11" text-anchor="middle" font-size="6" font-weight="700" fill="#1E293B">LootJar Architecture</text>
+  <rect x="191" y="16" width="150" height="10" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="196" y="18.5" width="5" height="5" rx="2.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <text x="204" y="22.5" font-size="3.5" fill="#1E293B">Actor</text>
+  <rect x="236" y="18.5" width="5" height="5" rx="1.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="237" y="19.5" width="0.8" height="3" rx="0.4" fill="#3B82F6"/>
+  <text x="244" y="22.5" font-size="3.5" fill="#1E293B">Protocol</text>
+  <rect x="284" y="18.5" width="5" height="5" rx="1.5" fill="#fff" stroke="#E2E5EA" stroke-width="0.4"/>
+  <rect x="285" y="19.5" width="0.8" height="3" rx="0.4" fill="#F59E0B"/>
+  <text x="292" y="22.5" font-size="3.5" fill="#1E293B">External</text>
+  <path d="M124.3,46.0 C124.3,70.0 164.3,70.0 164.3,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M221.8,46.0 C221.8,70.0 271.5,70.0 271.5,94.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M86.0,106.0 C186.2,134.0 319.7,134.0 419.9,114.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M397.9,106.0 C404.5,126.0 413.3,126.0 419.9,114.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M200.7,112.0 C266.4,130.0 354.1,130.0 419.9,114.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M419.9,112.0 C354.1,134.0 266.4,134.0 200.7,114.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M456.3,114.0 C456.3,135.0 377.4,135.0 377.4,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M271.5,114.0 C271.5,135.0 377.4,135.0 377.4,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M319.9,112.0 C349.9,134.0 389.9,134.0 419.9,114.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M456.3,114.0 C456.3,135.0 290.2,135.0 290.2,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M456.3,114.0 C456.3,135.0 468.6,135.0 468.6,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M164.3,114.0 C164.3,135.0 290.2,135.0 290.2,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <path d="M164.3,114.0 C164.3,135.0 144.4,135.0 144.4,156.0" fill="none" stroke="#94A3B8" stroke-width="0.5" marker-end="url(#ah)"/>
+  <g filter="url(#shadow)">
+    <rect x="96.3" y="32.0" width="56.0" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="124.3" y="40.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Swapper</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="192.6" y="32.0" width="58.4" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="221.8" y="40.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Searcher</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="30.0" y="94.0" width="56.0" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="58.0" y="102.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Owner</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="341.9" y="94.0" width="56.0" height="14" rx="7" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <text x="369.9" y="102.8" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Curator</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="419.9" y="94.0" width="72.8" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="422.9" y="97.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="456.3" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">LootJarHook</text>
+    <text x="456.3" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">v4 hook</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="127.9" y="94.0" width="72.8" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="130.9" y="97.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="164.3" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">PoolManager</text>
+    <text x="164.3" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">Uniswap v4</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="223.1" y="94.0" width="96.8" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="226.1" y="97.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="271.5" y="103.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">ExchangeReleaser</text>
+    <text x="271.5" y="108.5" text-anchor="middle" font-size="3.5" fill="#64748B">Posted price</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="342.2" y="156.0" width="70.4" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="345.2" y="159.0" width="1.4" height="14" rx="0.6" fill="#3B82F6"/>
+    <text x="377.4" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">TokenJar</text>
+    <text x="377.4" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">Surcharge sink</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="260.2" y="156.0" width="60.0" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="263.2" y="159.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="290.2" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">USDC</text>
+    <text x="290.2" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">Canonical</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="114.4" y="156.0" width="60.0" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="117.4" y="159.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="144.4" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">WETH</text>
+    <text x="144.4" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">Canonical</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="434.6" y="156.0" width="68.0" height="20" rx="3" fill="#fff" stroke="#E2E5EA" stroke-width="0.5"/>
+    <rect x="437.6" y="159.0" width="1.4" height="14" rx="0.6" fill="#F59E0B"/>
+    <text x="468.6" y="165.5" text-anchor="middle" font-size="4.8" font-weight="600" fill="#1E293B">Benchmarks</text>
+    <text x="468.6" y="170.5" text-anchor="middle" font-size="3.5" fill="#64748B">Tier 2/3</text>
+  </g>
+  <rect x="136.3" y="65.0" width="16.0" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="144.3" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">swaps</text>
+  <rect x="235.0" y="65.0" width="23.2" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="246.6" y="70.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">releases</text>
+  <rect x="239.0" y="133.0" width="28.0" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="253.0" y="138.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">configures</text>
+  <rect x="393.7" y="125.0" width="30.4" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="408.9" y="130.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">target tick</text>
+  <rect x="297.5" y="129.0" width="25.6" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="310.3" y="134.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">callbacks</text>
+  <rect x="297.5" y="137.0" width="25.6" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="310.3" y="142.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">take/init</text>
+  <rect x="404.1" y="134.0" width="25.6" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="416.9" y="139.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">surcharge</text>
+  <rect x="315.3" y="122.0" width="18.4" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="324.5" y="127.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">sweeps</text>
+  <rect x="351.1" y="133.0" width="37.6" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="369.9" y="138.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">threshold USDC</text>
+  <rect x="358.1" y="126.0" width="30.4" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="373.3" y="131.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">vault flows</text>
+  <rect x="443.7" y="130.0" width="37.6" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="462.5" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">Tier 2/3 price</text>
+  <rect x="216.8" y="126.0" width="20.8" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="227.2" y="131.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">settles</text>
+  <rect x="143.9" y="130.0" width="20.8" height="6.0" rx="1" fill="#F8F9FB"/>
+  <text x="154.3" y="135.0" font-size="4" fill="#1E293B" font-weight="500" text-anchor="middle">settles</text>
+</svg>

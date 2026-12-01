@@ -1,0 +1,93 @@
+{
+  "chainId": 11155111,
+  "transactions": [
+    {
+      "label": "WETH/USDC authorize",
+      "hash": "0x6e0d53748ee4e54fb8c335ab8ecb4c2debc812b3677f2d72f4cfa82983615555",
+      "status": 1,
+      "block": 12221644
+    },
+    {
+      "label": "WETH/USDC initialize",
+      "hash": "0xb4930ba1a5ce165052aaf5944dfea7ebea13c0f58e71a793e499609709e8d427",
+      "status": 1,
+      "block": 12221645
+    },
+    {
+      "label": "WETH/USDC approve 0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+      "hash": "0xb3eca9021914ac192235d09665205502b523b4e28718c472e86baf51faefac6e",
+      "status": 1,
+      "block": 12221646
+    },
+    {
+      "label": "WETH/USDC approve 0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+      "hash": "0x1e328753e3dfaf0f8b7a090419cffdb3e090db8c2102f7bce462b84f78b0037f",
+      "status": 1,
+      "block": 12221647
+    },
+    {
+      "label": "WETH/USDC seed",
+      "hash": "0xb978b50c2d677b777decc170cfe7d27995c9b8181b84ac18f4d82ec86cd8a648",
+      "status": 1,
+      "block": 12221648
+    },
+    {
+      "label": "WETH/PEPE authorize",
+      "hash": "0x40681b25bcf9c474d144c582116213a78ca21064cbfab75890fae82d9064448b",
+      "status": 1,
+      "block": 12221649
+    },
+    {
+      "label": "WETH/PEPE initialize",
+      "hash": "0x3ce2ce4785c095869f6dbf132470d8b0995c6d3dd3fccceb84dc4a3adea7ec98",
+      "status": 1,
+      "block": 12221650
+    },
+    {
+      "label": "WETH/PEPE approve 0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+      "hash": "0xab017d016cdee0b7b94e75f56adac6363e73c25e9498517f190a008c09b061e0",
+      "status": 1,
+      "block": 12221651
+    },
+    {
+      "label": "WETH/PEPE approve 0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94",
+      "hash": "0x4ddd6952abcc91bf3a4fb3909487a8f1b185c6c7188042c1b645206a6ef19249",
+      "status": 1,
+      "block": 12221652
+    },
+    {
+      "label": "WETH/PEPE seed",
+      "hash": "0x130171bf02e9d73b945ad7c48a996dc864dd750450ad9bbdc1a9d22e66297e77",
+      "status": 1,
+      "block": 12221653
+    }
+  ],
+  "pools": [
+    {
+      "name": "WETH/USDC",
+      "poolId": "0xc1be25f032cef0f95a7856bc902e8aa8e752b0a09642071fbe4133b6c0ec59db",
+      "tokenId": "42518",
+      "liquidity": "173204907551806",
+      "sqrtPriceX96": "137227202865029797602485",
+      "transactionHash": "0xb978b50c2d677b777decc170cfe7d27995c9b8181b84ac18f4d82ec86cd8a648",
+      "verifiedPrice": 3,
+      "actualDeposit": {
+        "0x2e031771a9925ae61dc2b32c39887ed3cda47d83": "99999899999999438548",
+        "0xfa4ace8beeeaade73cf68a1005f5f7a8ff04340c": "299999700"
+      }
+    },
+    {
+      "name": "WETH/PEPE",
+      "poolId": "0xc5097141f88f6e6a436022c77ab5f16bd5fdc4082c95d8575f88bad66dee853d",
+      "tokenId": "42519",
+      "liquidity": "223606574143181219667",
+      "sqrtPriceX96": "177159557114295710296101716160",
+      "transactionHash": "0x130171bf02e9d73b945ad7c48a996dc864dd750450ad9bbdc1a9d22e66297e77",
+      "verifiedPrice": 5.000000000000001,
+      "actualDeposit": {
+        "0x2e031771a9925ae61dc2b32c39887ed3cda47d83": "99999899999999999991",
+        "0x95350dbd5768a19bc1eb06dead2b7f65cea1aa94": "499999500000000000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "chainId": 11155111,
+  "owner": "0x61C2897ceF370fba33D8aA7270861f949D7fA5dc",
+  "mints": [
+    {
+      "token": "weth",
+      "amount": "188365825555850534970",
+      "hash": "0xa33f03638a6a800a9be449a36c7bcad1547d78baa94c0cb836579fa3898bf4fd",
+      "block": 12221633,
+      "balance": "200000000000000000000"
+    },
+    {
+      "token": "pepe",
+      "amount": "499999500000000000000",
+      "hash": "0xe662aa0fa88dc5fcab11ce3d8398bcf4235c8d71e5bdf63a6c51fcaf8a5c2b30",
+      "block": 12221634,
+      "balance": "500000000000000000000"
+    }
+  ]
+}

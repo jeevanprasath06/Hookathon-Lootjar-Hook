@@ -1,0 +1,9 @@
+{
+  "chainId": 11155111,
+  "address": "0x81e03468fC69aD0ac232315D6Bc76d33B5674f23",
+  "codeHash": "0x4115c0f22bfcd5d788f26a90c8822d4cc714d58b0c37223ab7d1ab66441cf6fd",
+  "custody": "0x474f41d14a46e9e2a6f24fc60f49e0b85a50d364",
+  "hook": "0xa0c27b6b0e030a92d06672355d21453b6919aac4",
+  "hash": "0x183a0b93c8fc455da5a883399b48ebf01f9e372e7be238de0066bd91ea6d93e8",
+  "block": 12222734
+}

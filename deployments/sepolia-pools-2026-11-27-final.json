@@ -1,0 +1,128 @@
+{
+  "chainId": 11155111,
+  "transactions": [
+    {
+      "label": "Mint PEPE for seeding",
+      "hash": "0x5da5cc42bf484ffc872e3346a14857a6532a3cf1d2f133c3be927ed1c7d2aaa8",
+      "status": 1,
+      "block": 12223664,
+      "gasUsed": "42408"
+    },
+    {
+      "label": "WETH/USDC authorizePool",
+      "hash": "0xbe35d6e7bcce5db2ed88aa817afa0e929fd52b4d35db3b3cf294d505a760116c",
+      "status": 1,
+      "block": 12223665,
+      "gasUsed": "246351"
+    },
+    {
+      "label": "WETH/USDC manager.initialize",
+      "hash": "0xa2ea147361d9ffebc68de91beb94e3029bcd8a5205c32ce86eb7fc0de666a32c",
+      "status": 1,
+      "block": 12223666,
+      "gasUsed": "366063"
+    },
+    {
+      "label": "WETH/USDC ledger.setRate",
+      "hash": "0x44171f62a48be75d6b09173c3fc1ebbcb57b802402a575efcde1b16dd2be0189",
+      "status": 1,
+      "block": 12223667,
+      "gasUsed": "127853"
+    },
+    {
+      "label": "WETH/USDC approve allowance 0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+      "hash": "0x960cc7f2bc16f2ff0432c4654b09a9afaf5703a971065786822d5219c5367a2e",
+      "status": 1,
+      "block": 12223668,
+      "gasUsed": "127869"
+    },
+    {
+      "label": "WETH/USDC approve allowance 0xfa4ACe8BeEEAade73Cf68a1005F5f7a8fF04340C",
+      "hash": "0x4d1bf64c2a12c1757943a1f794728aec6b9c27844205aa7921cd827fb5ce154e",
+      "status": 1,
+      "block": 12223669,
+      "gasUsed": "127821"
+    },
+    {
+      "label": "WETH/USDC custody.openPosition",
+      "hash": "0x8e24c70d4b1247750bef3a3666f960ae9c34a6ecf4100d06128c6be164242ace",
+      "status": 1,
+      "block": 12223670,
+      "gasUsed": "2738570"
+    },
+    {
+      "label": "WETH/PEPE authorizePool",
+      "hash": "0x2f233aa7e9ec4f3a5d214164d585ac9b99d9d4c51c8d600705746bd6c24261a8",
+      "status": 1,
+      "block": 12223671,
+      "gasUsed": "243633"
+    },
+    {
+      "label": "WETH/PEPE manager.initialize",
+      "hash": "0x72c41fd48fb54db5f046fdd9c148fe8e6d066deb7696ea2308eea9cecf97a4e8",
+      "status": 1,
+      "block": 12223672,
+      "gasUsed": "366363"
+    },
+    {
+      "label": "Set canonical WETH/USDC pool",
+      "hash": "0xbcdb916e25055b147c9bc55251e10c7a0dc2592b361019f95e05707ee6c4faef",
+      "status": 1,
+      "block": 12223685,
+      "gasUsed": "461121"
+    },
+    {
+      "label": "WETH/PEPE setPoolPricing",
+      "hash": "0x09d3229eb6e97853e9d10f141388efbcda5bfdd80e4058cf9571ba469a5943bb",
+      "status": 1,
+      "block": 12223687,
+      "gasUsed": "270251"
+    },
+    {
+      "label": "WETH/PEPE ledger.setRate",
+      "hash": "0x402c2f3ae9f2510bf779d76f63ae52c5ad625f0f676fc1d955b0396f842b4f72",
+      "status": 1,
+      "block": 12223688,
+      "gasUsed": "127841"
+    },
+    {
+      "label": "WETH/PEPE approve allowance 0x2E031771A9925aE61DC2b32c39887Ed3CDa47d83",
+      "hash": "0x19dbde7e68c9e3645e079dc73b61f04b648e4926aee24ca65f0491adf9cf9468",
+      "status": 1,
+      "block": 12223689,
+      "gasUsed": "127869"
+    },
+    {
+      "label": "WETH/PEPE approve allowance 0x95350dbD5768a19BC1EB06dead2b7f65cEa1Aa94",
+      "hash": "0x153f11db873e6d1a7d5290514f4e8316ddafd68b3efbfe21cdec7479516003a6",
+      "status": 1,
+      "block": 12223690,
+      "gasUsed": "127869"
+    },
+    {
+      "label": "WETH/PEPE custody.openPosition",
+      "hash": "0xe9b1af945dbe6845445d240ee264fa18f2ea66ff335810de012114909797e349",
+      "status": 1,
+      "block": 12223691,
+      "gasUsed": "2261878"
+    }
+  ],
+  "pools": [
+    {
+      "name": "WETH/USDC",
+      "poolId": "0x5cef25ae6976e35ab0e613bd1b5f3d2501973eb32617b04498d84dbbfe233ea1",
+      "tokenId": "42538",
+      "liquidity": "173204907551806",
+      "sqrtPriceX96": "137227202865029797602485",
+      "transactionHash": "0x8e24c70d4b1247750bef3a3666f960ae9c34a6ecf4100d06128c6be164242ace"
+    },
+    {
+      "name": "WETH/PEPE",
+      "poolId": "0x0bdae5ab19e673e7ef6f7bbb93c2c4fe49f030b07fb223daef6b004a9b351a0c",
+      "tokenId": "42539",
+      "liquidity": "223606574143181219667",
+      "sqrtPriceX96": "177159557114295710296101716160",
+      "transactionHash": "0xe9b1af945dbe6845445d240ee264fa18f2ea66ff335810de012114909797e349"
+    }
+  ]
+}

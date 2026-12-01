@@ -1,0 +1,560 @@
+Warning: `--ir-minimum` enables `viaIR` with minimum optimization, which can result in inaccurate source mappings.
+Only use this flag as a workaround if you are experiencing "stack too deep" errors.
+Note that `viaIR` is production ready since Solidity 0.8.13 and above.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 174 files with Solc 0.8.26
+Solc 0.8.26 finished in 314.03s
+Compiler run successful with warnings:
+Warning (8760): This declaration has the same name as another declaration.
+   --> test/fizz/utils/MockERC20.sol:107:56:
+    |
+107 |     constructor(address recipient, uint256 mintAmount, string memory name, string memory symbol, uint8 decimals) {
+    |                                                        ^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> test/fizz/utils/MockERC20.sol:59:5:
+   |
+59 |     function name() external view override returns (string memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> test/fizz/utils/MockERC20.sol:107:76:
+    |
+107 |     constructor(address recipient, uint256 mintAmount, string memory name, string memory symbol, uint8 decimals) {
+    |                                                                            ^^^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> test/fizz/utils/MockERC20.sol:63:5:
+   |
+63 |     function symbol() external view override returns (string memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (8760): This declaration has the same name as another declaration.
+   --> test/fizz/utils/MockERC20.sol:107:98:
+    |
+107 |     constructor(address recipient, uint256 mintAmount, string memory name, string memory symbol, uint8 decimals) {
+    |                                                                                                  ^^^^^^^^^^^^^^
+Note: The other declaration is here:
+  --> test/fizz/utils/MockERC20.sol:67:5:
+   |
+67 |     function decimals() external view override returns (uint8) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (1699): "selfdestruct" has been deprecated. Note that, starting from the Cancun hard fork, the underlying opcode no longer deletes the code and data associated with an account and only transfers its Ether to the beneficiary, unless executed in the same transaction in which the contract was created (see EIP-6780). Any use in newly deployed contracts is strongly discouraged even if the new behavior is taken into account. Future changes to the EVM might further reduce the functionality of the opcode.
+ --> test/fizz/Actor.sol:9:13:
+  |
+9 |             selfdestruct(dst)
+  |             ^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:26:26:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |                          ^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:26:45:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |                                             ^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:26:60:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |                                                            ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:26:76:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |                                                                            ^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:26:89:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:36:31:
+   |
+36 |     function onERC721Received(address operator, address from, uint256 tokenId, bytes calldata data)
+   |                               ^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:36:49:
+   |
+36 |     function onERC721Received(address operator, address from, uint256 tokenId, bytes calldata data)
+   |                                                 ^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:36:63:
+   |
+36 |     function onERC721Received(address operator, address from, uint256 tokenId, bytes calldata data)
+   |                                                               ^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:36:80:
+   |
+36 |     function onERC721Received(address operator, address from, uint256 tokenId, bytes calldata data)
+   |                                                                                ^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:45:32:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |                                ^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:45:50:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |                                                  ^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:45:64:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |                                                                ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:45:76:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |                                                                            ^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:45:91:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |                                                                                           ^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:53:9:
+   |
+53 |         address operator,
+   |         ^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:54:9:
+   |
+54 |         address from,
+   |         ^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:55:9:
+   |
+55 |         uint256[] calldata ids,
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:56:9:
+   |
+56 |         uint256[] calldata values,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/fizz/Actor.sol:57:9:
+   |
+57 |         bytes calldata data
+   |         ^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/mainnet/MainnetForkSmoke.t.sol:165:9:
+    |
+165 |         uint256 swapBlock = block.number;
+    |         ^^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> script/BaseScript.sol:17:5:
+   |
+17 |     function _deploymentKey(string memory pkStr, uint256 chainId) internal view returns (uint256) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/audit/DeploymentKeySafety.t.sol:30:5:
+   |
+30 |     function test_LocalDefaultRemainsAvailable() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/audit/DeploymentKeySafety.t.sol:34:5:
+   |
+34 |     function test_ExplicitKeyAcceptedOutsideLocalChain() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/fizz/Actor.sol:26:5:
+   |
+26 |     function onFlashLoan(address initiator, address token, uint256 amount, uint256 fee, bytes calldata data)
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/fizz/Actor.sol:36:5:
+   |
+36 |     function onERC721Received(address operator, address from, uint256 tokenId, bytes calldata data)
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/fizz/Actor.sol:45:5:
+   |
+45 |     function onERC1155Received(address operator, address from, uint256 id, uint256 value, bytes calldata data)
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/fizz/Actor.sol:52:5:
+   |
+52 |     function onERC1155BatchReceived(
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Analysing contracts...
+Running tests...
+
+Ran 8 tests for test/RarePaths.t.sol:RarePathsTest
+[PASS] test_DoubleClaimReverts() (gas: 645843)
+[PASS] test_ExactOutputUsdcTakesSurchargeOnWethInput() (gas: 622900)
+[PASS] test_ExactOutputWethTakesSurchargeOnUsdcInput() (gas: 648907)
+[PASS] test_SurchargeSkippedWhenPoolManagerBalanceIsUnderReported() (gas: 2140012)
+[PASS] test_TwapQuestDirectionUsesAverageTick() (gas: 1178680)
+[PASS] test_TwapQuestGatedDuringFirst30Minutes() (gas: 629699)
+[PASS] test_TwapViewTracksPostSwapTick() (gas: 622104)
+[PASS] test_UnauthorizedPoolCallbacksRevert() (gas: 77670)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 137.93ms (92.43ms CPU time)
+
+Ran 3 tests for test/exploits/AccessControlExploits.t.sol:AccessControlExploits
+[PASS] test_AdminEntryPointsRejectEveryUnauthorizedCaller() (gas: 7331467)
+[PASS] test_HookCallbacksRejectEveryNonPoolManager() (gas: 7347597)
+[PASS] test_OwnerAndCuratorRolesCannotBeSelfGranted() (gas: 862516)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 224.22ms (178.12ms CPU time)
+
+Ran 11 tests for test/AntiJIT.t.sol:AntiJITTest
+[PASS] test_AuthorizePoolOnlyOwner() (gas: 23670)
+[PASS] test_AuthorizePoolRejectsInvalidLock() (gas: 35867)
+[PASS] test_AuthorizePoolStoresExplicitStableLock() (gas: 691726)
+[PASS] test_CallbacksRejectNonPoolManager() (gas: 47555)
+[PASS] test_CuratorCooldownAndSlewBound() (gas: 53068)
+[PASS] test_LibraryExposesExactError() (gas: 34544)
+[PASS] test_ReauthorizePreservesStoredLock() (gas: 55890)
+[PASS] test_SameBlockRemoveRevertsNextBlockSucceeds() (gas: 481495)
+[PASS] test_SetPoolLockBlocksCap() (gas: 39548)
+[PASS] test_StablePairLockLength() (gas: 495114)
+[PASS] test_TopUpResetsLockTimer() (gas: 543792)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 53.79ms (39.28ms CPU time)
+
+Ran 4 tests for test/exploits/GachaExploits.t.sol:GachaExploits
+[PASS] test_CommitmentTimingAndReplayAttacks() (gas: 7714215)
+[PASS] test_CommittedThresholdCannotBeChangedByLaterActivity() (gas: 8487692)
+[PASS] test_PityFarmingNeverBreaksVaultSolvency() (gas: 9689678)
+[PASS] test_ThirdPartyClaimAlwaysCreditsTheOriginalUser() (gas: 4750921)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 510.51ms (466.81ms CPU time)
+
+Ran 3 tests for test/audit/InitPriceMath.t.sol:InitPriceMathTest
+[PASS] testRejectsZeroPrice() (gas: 586945)
+[PASS] testUsdcWethSortOrder() (gas: 60445)
+[PASS] testWethUsdcSortOrder() (gas: 42288)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.73ms (1.37ms CPU time)
+
+Ran 4 tests for test/exploits/IntegerExploits.t.sol:IntegerExploits
+[PASS] test_DecayMathExtremes() (gas: 321375)
+[PASS] test_GachaMathExtremes() (gas: 107008)
+[PASS] test_PayoutAndSplitExtremes() (gas: 112009)
+[PASS] test_SplitMaxUintDoesNotOverflow() (gas: 4548)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 35.88ms (21.47ms CPU time)
+
+Ran 4 tests for test/LootPricing.t.sol:LootPricingTest
+[PASS] test_ClassifyDirectAndDisqualified() (gas: 23537)
+[PASS] test_DirectUsdcPoolQualifies() (gas: 618188)
+[PASS] test_ShallowDirectUsdcPoolPaysTaxButYieldsNoReward() (gas: 1004727)
+[PASS] test_UnanchoredExoticPoolYieldsZeroNotional() (gas: 1817617)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 97.05ms (55.03ms CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkMultiHop.t.sol:MainnetForkMultiHopTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 4.56ms (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkRealTokens.t.sol:MainnetForkRealTokensTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 3.77ms (0.00ns CPU time)
+
+Ran 1 test for test/mainnet/MainnetForkSmoke.t.sol:MainnetForkSmokeTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 2.71ms (0.00ns CPU time)
+
+Ran 2 tests for test/exploits/ReentrancyExploits.t.sol:ReentrancyExploits
+[PASS] test_MaliciousSurchargeTokenCannotReenter() (gas: 112828235)
+[PASS] test_ReentrancyGuardIsActiveDuringClaimAndSync() (gas: 656694)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 527.36ms (506.37ms CPU time)
+
+Ran 1 test for test/audit/RequestedNotionalPoC.t.sol:RequestedNotionalPoC
+[PASS] test_requestedNotionalNoLongerExhaustsCurve() (gas: 1363483)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 33.37ms (18.86ms CPU time)
+
+Ran 1 test for test/audit/Tier23PricingPoC.t.sol:Tier23PricingPoC
+[PASS] test_wrongSideReturnsZero() (gas: 820377)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.97ms (3.82ms CPU time)
+
+Ran 4 tests for test/scenarios/Module00CoreScenarios.t.sol:Module00CoreScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 4008019)
+[PASS] test_NegativeScenarioMatrix() (gas: 2746637)
+[PASS] test_PositiveScenarioMatrix() (gas: 3680159)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1554)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 199.83ms (171.72ms CPU time)
+
+Ran 8 tests for test/Tjar.t.sol:TjarTest
+[PASS] test_DonateLpReserveCompoundsToLps() (gas: 277968)
+[PASS] test_ExchangeReleaserGuards() (gas: 748012)
+[PASS] test_ExchangeReleaserSweepsJarAndFundsVault() (gas: 1381152)
+[PASS] test_GachaPayoutCreditsAndClaims() (gas: 7557033)
+[PASS] test_SurchargeSweepDoesNotNestedUnlock() (gas: 612993)
+[PASS] test_SyncUsdcSplits70_30() (gas: 157604)
+[PASS] test_TokenJarOwnershipAndReleaseGuards() (gas: 99734)
+[PASS] test_VaultAccountingInvariant() (gas: 4724495)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 190.56ms (173.92ms CPU time)
+
+Ran 4 tests for test/exploits/TjarExploits.t.sol:TjarExploits
+[PASS] test_JarOwnershipAndReleaserAccess() (gas: 461701)
+[PASS] test_ReleaseShapesCannotDoubleSpend() (gas: 2939178)
+[PASS] test_ReleaserConstructorRejectsInvalidConfiguration() (gas: 425442)
+[PASS] test_ReleaserNonceAndTransferGuards() (gas: 1056241)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 53.41ms (36.99ms CPU time)
+
+Ran 4 tests for test/TopOfBlockDecay.t.sol:TopOfBlockDecayTest
+[PASS] test_BlockVolumeAccumulatesAndResets() (gas: 1291178)
+[PASS] test_DecayCurveRates() (gas: 75181)
+[PASS] test_DustSwapDoesNotRoll() (gas: 467422)
+[PASS] test_SplitTradesPayAtLeastAggregate() (gas: 4586329)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 96.61ms (82.03ms CPU time)
+
+Ran 7 tests for test/exploits/AntiJitHookExploits.t.sol:AntiJitHookExploits
+[PASS] test_DifferentSaltCannotBypassLockOnExistingPosition() (gas: 3652639)
+[PASS] test_DonateLpReserveInvalidKeyMatrix() (gas: 357941)
+[PASS] test_PositionKeyIsCollisionResistant() (gas: 4208673)
+[PASS] test_SameBlockJitMatrix() (gas: 58426210)
+[PASS] test_StablePairLockBoundary() (gas: 4342319)
+[PASS] test_TopUpResetsLockAndBlocksRemoval() (gas: 4864867)
+[PASS] test_UnlockCallbackRejectsEveryNonManager() (gas: 124866)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.19s (1.18s CPU time)
+
+Ran 5 tests for test/security/ContractFixes.t.sol:ContractFixesTest
+[PASS] test_C01_C03_MultisigAtomicAuthorizeInitializeSeed() (gas: 4051423)
+[PASS] test_C02_RenounceBlockedUntilReleaserLocked() (gas: 819098)
+[PASS] test_C03_MultisigRejectsInvalidConfiguration() (gas: 193787)
+[PASS] test_C04_Tier2RouteValidation() (gas: 887574)
+[PASS] test_C12_DonationRequiresAuthorizedPool() (gas: 162314)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 87.16ms (54.24ms CPU time)
+
+Ran 4 tests for test/audit/DeploymentKeySafety.t.sol:DeploymentKeySafetyTest
+[PASS] test_ExplicitKeyAcceptedOutsideLocalChain() (gas: 13766)
+[PASS] test_LocalDefaultRemainsAvailable() (gas: 8494)
+[PASS] test_MissingKeyRejectedOutsideLocalChain() (gas: 11562)
+[PASS] test_PublicAnvilKeyRejectedOutsideLocalChain() (gas: 14627)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.13ms (812.75µs CPU time)
+
+Ran 2 tests for test/audit/DepthGateFeeBypassPoC.t.sol:DepthGateFeeBypassPoC
+[PASS] test_belowFloorPoolPaysSurchargeInUsdcWhenTokenSpecified() (gas: 1012123)
+[PASS] test_belowFloorPoolPaysSurchargeWithoutReward() (gas: 1031966)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 100.64ms (51.35ms CPU time)
+
+Ran 1 test for test/fizz/FoundryTester.sol:FoundryTester
+[PASS] test_sequence() (gas: 289)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.01ms (135.52µs CPU time)
+
+Ran 12 tests for test/Gacha.t.sol:GachaTest
+[PASS] testFuzz_ThresholdBounds(uint16,uint32,bool) (runs: 256, μ: 6412, ~: 6568)
+[PASS] test_AuthenticatedExpiredStreakWipes() (gas: 1627191)
+[PASS] test_CommitClaimIsPermissionlessAndCreditsUser() (gas: 773656)
+[PASS] test_CommitmentExpiresAfter256Blocks() (gas: 618172)
+[PASS] test_EpicThresholdClampedAt7990() (gas: 15463)
+[PASS] test_PayoutCapsAndZeroSurcharge() (gas: 9299)
+[PASS] test_PityAdjustedEpicMultiplierPreservesHouseEdge() (gas: 852502)
+[PASS] test_PityIsVolumeWeightedAndGateResistant() (gas: 10464)
+[PASS] test_QualifyingSwapCommitsRoll() (gas: 658964)
+[PASS] test_RareTierNeverSwallowed() (gas: 9931)
+[PASS] test_SplitIsExactly70_30() (gas: 2081)
+[PASS] test_UnauthenticatedSwapCannotWipeStreak() (gas: 1296891)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 575.51ms (533.83ms CPU time)
+
+Ran 10 tests for test/TwapOracle.t.sol:TwapOracleTest
+[PASS] testFuzz_AverageWithinTickBounds(int24,int24,uint16) (runs: 256, μ: 679998, ~: 551438)
+[PASS] test_ConstantTickTwap() (gas: 1147430)
+[PASS] test_NoHistoryReturnsFallback() (gas: 10390)
+[PASS] test_RingBufferWrap() (gas: 1327825)
+[PASS] test_SameBlockSameTickNoop() (gas: 63864)
+[PASS] test_SeedAndFullWindowGating() (gas: 88192)
+[PASS] test_ShortHistoryUsesOldest() (gas: 71068)
+[PASS] test_StepChangeAverage() (gas: 1150074)
+[PASS] test_TargetBetweenObservations() (gas: 740360)
+[PASS] test_WriteIntervalCoalescesSameMinute() (gas: 114320)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 1.22s (1.22s CPU time)
+
+Ran 3 tests for test/exploits/VaultAccountingExploits.t.sol:VaultAccountingExploits
+[PASS] test_DirectUsdcDonationCannotBeWithdrawnByDonor() (gas: 180093)
+[PASS] test_OneWeiRoundingCannotCreateValue() (gas: 2352364)
+[PASS] test_SyncDonationAndClaimAttackMatrix() (gas: 13178527)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 170.06ms (150.20ms CPU time)
+
+Ran 1 test for test/audit/PostSwapSpotPoC.t.sol:PostSwapSpotPoC
+[PASS] test_postSwapSpotNoLongerInflatesSurchargeValue() (gas: 1515496)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 36.25ms (17.39ms CPU time)
+
+Ran 7 tests for test/exploits/PricingTwapExploits.t.sol:PricingTwapExploits
+[PASS] test_ExtremeNotionalIsBounded() (gas: 164124)
+[PASS] test_InvalidPricingConfigurationRejected() (gas: 193048)
+[PASS] test_PostWarmupQuestUsesSeededTwap() (gas: 676487)
+[PASS] test_ShallowPoolCannotFarmRewards() (gas: 613379)
+[PASS] test_TwapAfterWarmupResistsSingleBlockSpotManipulation() (gas: 1110427)
+[PASS] test_TwapSeedUsesInitialTickNotTarget() (gas: 241187)
+[PASS] test_WarmupGateDisablesQuests() (gas: 35835)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 74.57ms (53.86ms CPU time)
+
+Ran 1 test for test/audit/PriorSpotManipulationPoC.t.sol:PriorSpotManipulationPoC
+[PASS] test_priorSpotManipulationBypassesPreSwapGuard() (gas: 1734282)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 37.32ms (20.25ms CPU time)
+
+Ran 8 tests for test/scenarios/Module06PricingScenarios.t.sol:Module06PricingScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 2617753)
+[PASS] test_NegativeScenarioMatrix() (gas: 2451264)
+[PASS] test_PositiveScenarioMatrix() (gas: 2829023)
+[PASS] test_QuoteSpecifiedTier2DeepBenchmarkValuesCollectedBase() (gas: 1090221)
+[PASS] test_QuoteSpecifiedTier2PaysSurchargeInBaseToken() (gas: 9883585)
+[PASS] test_QuoteSpecifiedTier3PaysSurchargeInBaseToken() (gas: 3015309)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1384)
+[PASS] test_Tier2AndTier3Routes() (gas: 309813)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 428.78ms (346.94ms CPU time)
+
+Ran 2 tests for test/audit/PoolInitializationRace.t.sol:PoolInitializationRaceTest
+[PASS] test_NonOwnerCannotInitializeAuthorizedEmptyPool() (gas: 257427)
+[PASS] test_OwnerCanInitializeAfterAuthorization() (gas: 217250)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 25.35ms (9.73ms CPU time)
+
+Ran 4 tests for test/scenarios/Module04CurationScenarios.t.sol:Module04CurationScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 3690103)
+[PASS] test_NegativeScenarioMatrix() (gas: 4505306)
+[PASS] test_PositiveScenarioMatrix() (gas: 2884161)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1554)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 179.50ms (163.93ms CPU time)
+
+Ran 4 tests for test/scenarios/Module01DecayScenarios.t.sol:Module01DecayScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 4089751)
+[PASS] test_NegativeScenarioMatrix() (gas: 427441)
+[PASS] test_PositiveScenarioMatrix() (gas: 120780205)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1554)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.96s (1.94s CPU time)
+
+Ran 4 tests for test/scenarios/Module02AntiJITScenarios.t.sol:Module02AntiJITScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 51825742)
+[PASS] test_NegativeScenarioMatrix() (gas: 58426280)
+[PASS] test_PositiveScenarioMatrix() (gas: 45556523)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1554)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.88s (2.84s CPU time)
+
+Ran 4 tests for test/scenarios/Module03TjarScenarios.t.sol:Module03TjarScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 37057806)
+[PASS] test_NegativeScenarioMatrix() (gas: 3210216)
+[PASS] test_PositiveScenarioMatrix() (gas: 53124708)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1449)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 356.18ms (652.98ms CPU time)
+
+Ran 4 tests for test/scenarios/Module05GachaScenarios.t.sol:Module05GachaScenarios
+[PASS] test_EdgeScenarioMatrix() (gas: 2048922)
+[PASS] test_NegativeScenarioMatrix() (gas: 57565071)
+[PASS] test_PositiveScenarioMatrix() (gas: 2139988)
+[PASS] test_ScenarioCoverageMinimums() (gas: 1341)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 655.27ms (663.29ms CPU time)
+
+Ran 35 test suites in 3.39s (12.19s CPU time): 144 tests passed, 0 failed, 3 skipped (147 total tests)
+
+╭---------------------------------------+--------------------+--------------------+------------------+------------------╮
+| File                                  | % Lines            | % Statements       | % Branches       | % Funcs          |
++=======================================================================================================================+
+| script/00_DeployMocks.s.sol           | 0.00% (0/15)       | 0.00% (0/19)       | 100.00% (0/0)    | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/01_DeployTJAR.s.sol            | 0.00% (0/10)       | 0.00% (0/13)       | 100.00% (0/0)    | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/02_DeployHook.s.sol            | 0.00% (0/22)       | 0.00% (0/30)       | 0.00% (0/4)      | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/03_DeployReleaser.s.sol        | 0.00% (0/14)       | 0.00% (0/20)       | 100.00% (0/0)    | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/04_InitializePools.s.sol       | 0.00% (0/29)       | 0.00% (0/45)       | 0.00% (0/4)      | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/BaseScript.sol                 | 66.67% (8/12)      | 77.78% (14/18)     | 80.00% (4/5)     | 50.00% (1/2)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/DeployAll.s.sol                | 0.00% (0/82)       | 0.00% (0/107)      | 0.00% (0/14)     | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| script/ScriptPricing.sol              | 100.00% (21/21)    | 95.65% (22/23)     | 26.67% (4/15)    | 100.00% (2/2)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/LootJarHook.sol                   | 90.62% (396/437)   | 88.68% (509/574)   | 64.22% (70/109)  | 88.71% (55/62)   |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/access/SimpleMultisig.sol         | 82.14% (46/56)     | 78.26% (54/69)     | 26.67% (4/15)    | 72.73% (8/11)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/AntiJITLib.sol          | 100.00% (8/8)      | 100.00% (9/9)      | 100.00% (1/1)    | 100.00% (3/3)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/DecayMath.sol           | 100.00% (31/31)    | 100.00% (52/52)    | 100.00% (8/8)    | 100.00% (4/4)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/GachaEngine.sol         | 97.14% (34/35)     | 93.18% (41/44)     | 82.35% (14/17)   | 100.00% (6/6)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/LootVaultLib.sol        | 100.00% (25/25)    | 100.00% (34/34)    | 100.00% (2/2)    | 100.00% (7/7)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/PricingLib.sol          | 73.23% (93/127)    | 64.68% (130/201)   | 41.67% (20/48)   | 85.00% (17/20)   |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/SwapTaxLib.sol          | 85.29% (29/34)     | 85.19% (46/54)     | 66.67% (8/12)    | 100.00% (4/4)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/libraries/TwapOracle.sol          | 97.18% (69/71)     | 94.62% (88/93)     | 80.00% (16/20)   | 100.00% (7/7)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/mocks/MockERC20.sol               | 100.00% (25/25)    | 100.00% (20/20)    | 100.00% (1/1)    | 100.00% (5/5)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/tjar/ExchangeReleaser.sol         | 100.00% (16/16)    | 95.45% (21/22)     | 75.00% (3/4)     | 100.00% (2/2)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| src/tjar/TokenJar.sol                 | 100.00% (30/30)    | 94.12% (32/34)     | 77.78% (7/9)     | 100.00% (6/6)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/LootJarTestBase.sol              | 76.19% (64/84)     | 77.03% (57/74)     | 0.00% (0/8)      | 95.00% (19/20)   |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/TwapOracle.t.sol                 | 100.00% (10/10)    | 100.00% (7/7)      | 100.00% (0/0)    | 100.00% (5/5)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/audit/DeploymentKeySafety.t.sol  | 100.00% (2/2)      | 100.00% (2/2)      | 100.00% (0/0)    | 100.00% (1/1)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/audit/InitPriceMath.t.sol        | 100.00% (2/2)      | 100.00% (2/2)      | 100.00% (0/0)    | 100.00% (1/1)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/echidna/LootJarEchidna.sol       | 0.00% (0/186)      | 0.00% (0/227)      | 0.00% (0/35)     | 0.00% (0/40)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/echidna/LootJarFuzzGaps.sol      | 0.00% (0/125)      | 0.00% (0/175)      | 0.00% (0/31)     | 0.00% (0/12)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/exploits/ExploitScenarioBase.sol | 100.00% (68/68)    | 100.00% (89/89)    | 50.00% (18/36)   | 100.00% (9/9)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/Actor.sol                   | 0.00% (0/12)       | 0.00% (0/7)        | 100.00% (0/0)    | 0.00% (0/6)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/Base.sol                    | 25.00% (10/40)     | 25.64% (10/39)     | 25.00% (1/4)     | 20.00% (2/10)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/Snapshots.sol               | 0.00% (0/6)        | 0.00% (0/3)        | 100.00% (0/0)    | 0.00% (0/3)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/handlers/Handlers.sol       | 0.00% (0/2)        | 0.00% (0/1)        | 100.00% (0/0)    | 0.00% (0/1)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/Clamp.sol             | 0.00% (0/106)      | 0.00% (0/142)      | 0.00% (0/17)     | 0.00% (0/10)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/DecimalPrinter.sol    | 0.00% (0/33)       | 0.00% (0/40)       | 0.00% (0/3)      | 0.00% (0/5)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/Deployer.sol          | 0.00% (0/5)        | 0.00% (0/4)        | 0.00% (0/2)      | 0.00% (0/2)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/EnumerableSet.sol     | 0.00% (0/71)       | 0.00% (0/66)       | 0.00% (0/5)      | 0.00% (0/24)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/Logger.sol            | 0.00% (0/246)      | 0.00% (0/123)      | 100.00% (0/0)    | 0.00% (0/123)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/Math.sol              | 0.00% (0/21)       | 0.00% (0/29)       | 0.00% (0/2)      | 0.00% (0/7)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/MockERC20.sol         | 0.00% (0/71)       | 0.00% (0/57)       | 0.00% (0/9)      | 0.00% (0/21)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/PropertiesAsserts.sol | 0.00% (0/88)       | 0.00% (0/111)      | 0.00% (0/13)     | 0.00% (0/13)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/fizz/utils/StringUtils.sol       | 0.00% (0/31)       | 0.00% (0/34)       | 0.00% (0/4)      | 0.00% (0/4)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/mainnet/MultiHopRouter.sol       | 0.00% (0/32)       | 0.00% (0/42)       | 0.00% (0/7)      | 0.00% (0/4)      |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/mocks/MaliciousToken.sol         | 90.77% (59/65)     | 91.67% (55/60)     | 89.47% (17/19)   | 100.00% (9/9)    |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/mocks/SpoofToken.sol             | 80.65% (25/31)     | 80.77% (21/26)     | 50.00% (1/2)     | 85.71% (6/7)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/scenarios/ScenarioBase.sol       | 61.40% (35/57)     | 51.16% (22/43)     | 0.00% (0/5)      | 93.75% (15/16)   |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| test/security/MythrilMathHarness.sol  | 0.00% (0/34)       | 0.00% (0/34)       | 100.00% (0/0)    | 0.00% (0/17)     |
+|---------------------------------------+--------------------+--------------------+------------------+------------------|
+| Total                                 | 43.75% (1106/2528) | 45.82% (1337/2918) | 40.61% (199/490) | 37.52% (194/517) |
+╰---------------------------------------+--------------------+--------------------+------------------+------------------╯
