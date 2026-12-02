@@ -2,7 +2,60 @@
 
 > For the user-deployed Sepolia stack and verified connections, see [DEPLOYED_SEPOLIA.md](../docs/DEPLOYED_SEPOLIA.md). The deployment commands below describe a separate deployment procedure.
 
-Uniswap v4 hook implementation for LootJar.
+LootJar is a multi-engine Uniswap v4 hook that turns value normally lost to transaction ordering
+into a shared pool for users and long-term liquidity. It combines a volume-decaying top-of-block
+surcharge, position-level anti-JIT locks, active-liquidity quests, and consumer rewards in one
+settlement path.
+
+The composition is the core idea: the hook does not merely detect extractive flow. It prices that
+flow from the swap's actual executed delta, keeps the ordinary LP fee separate, sends the surcharge
+into a common conversion rail, and uses the resulting USDC to fund the LootVault and Curated LP
+Reserve. The outcome is useful to several sides of the pool at once:
+
+- LPs keep the base LP fee and gain protection from atomic, just-in-time liquidity extraction.
+- Swappers can earn committed rewards, pity progression, streaks, and curator-aligned quest boosts.
+- Curators receive a TWAP-grounded coordination signal rather than a gas-heavy active-management bot.
+- The protocol consolidates mixed surcharge assets permissionlessly instead of operating a private
+  offchain liquidation service.
+
+## Hook lifecycle at a glance
+
+Only the callbacks needed by the design are enabled:
+
+| Callback | Role in LootJar |
+| --- | --- |
+| `beforeInitialize` | Requires an owner-controlled, authorized dynamic-fee pool and seeds its TWAP from the opening price. |
+| `beforeAddLiquidity` | Records the add or top-up block for the position identified by sender, pool, range, and salt. |
+| `beforeRemoveLiquidity` | Rejects a withdrawal until that pool's configured block lock has matured. |
+| `beforeSwap` | Resets a new block's volume curve, snapshots the pre-swap price, evaluates quest and reward gates, passes the snapshot through transient storage, and returns the base LP fee override. |
+| `afterSwap` | Uses the actual executed `BalanceDelta` to advance block volume and integrate the decaying surcharge, settles it directly to `TokenJar`, updates the TWAP, and commits any eligible reward. Its return-delta permission keeps settlement inside the active PoolManager unlock. |
+
+Tax and rewards deliberately have separate gates: a failed reward depth or price-impact check can
+zero the reward basis, but it cannot create a tax-free path or stop taxable `blockVolume` from
+advancing.
+
+## Anti-JIT lineage and distinction
+
+LootJar shares a real conceptual primitive with
+[AntiSnipingHook](https://github.com/jerzy-kraszewski/anti-sniping-hook/blob/master/src/AntiSnipingHook.sol):
+both stamp a position when liquidity is added and prevent it from being removed before a block-based
+lock expires. That is prior art worth crediting, and it is the closest match at the anti-JIT layer.
+
+The surrounding mechanisms differ. AntiSnipingHook uses one global lock duration, tracks and
+redistributes fees earned in a position's first block, and requires a full withdrawal. LootJar uses
+an explicit per-pool lock chosen at admission (`1` block for volatile pools and `100` for correlated
+stable pools, bounded to `1..1,000`), refreshes the lock on a top-up, and permits ordinary partial
+withdrawals after maturity. It does not redistribute first-block position fees. Instead, anti-JIT is
+one part of a broader swap architecture: a continuous top-of-block surcharge follows cumulative
+executed volume, settles to a shared jar, and funds the downstream reward and LP-reserve system.
+
+## Built with the Uniswap ecosystem
+
+A special shout-out to [Uniswap TJAR](https://developers.uniswap.org/docs/protocols/tjar/overview).
+Its Token Jar and posted-price releaser primitive provides the clean idea for consolidating mixed
+assets without making the hook run its own swaps. LootJar integrates a local `TokenJar` and
+`ExchangeReleaser`, then adds hook-specific contribution accounting and a 70/30 USDC allocation to
+the retail LootVault and Curated LP Reserve.
 
 ## Layout
 
