@@ -4,6 +4,8 @@
 
 LootJar joins six mechanisms to one pool lifecycle: a volume-sensitive surcharge, a liquidity lock, a multi-token fee jar, curator quests, delayed reward rolls, and liquidity-gated pricing. The hook measures what actually executes, collects eligible surcharges into TokenJar, and uses USDC from token releases to fund a reward vault and a curated LP reserve.
 
+Its design connects those mechanisms into one cycle: early block flow contributes to a shared jar, the jar's USDC funds user rewards and the LP reserve, and curator signals encourage swaps that move the pool toward a target. LPs retain the ordinary pool fee, qualifying swappers can earn delayed rewards, and mixed surcharge assets can be cleared by any searcher. The surcharge and reward paths use separate eligibility checks, so a failed reward gate does not turn an otherwise taxable swap into a free one.
+
 > **Deployment scope:** The addresses below are testnet contracts. Base Sepolia is the current Base stack. The Ethereum Sepolia stack predates some later source changes. Read each deployment record and verified bytecode before applying current-source behavior to an immutable deployment.
 
 ## System map
@@ -39,6 +41,16 @@ The Uniswap v4 PoolManager invokes LootJarHook at its enabled callback points. T
 
 The hook holds persistent per-pool state for volume, curator, price route, and liquidity lock; user state stores commitments, streaks, and rewards. EIP-1153 transient storage passes swap information between callbacks within one transaction. Surcharge collection and reward eligibility are distinct: an authorized but shallow pool can still be charged while earning no roll. Read [Module 00](modules/00_MASTER_ISSUES_AND_SOLUTIONS.md) and the [confirmed execution flow](docs/lootjar_confirmed_project_flow.md).
 
+The enabled callbacks each have a small role in that lifecycle:
+
+| Callback | Role |
+|:--|:--|
+| `beforeInitialize` | Allows owner-controlled initialization of an authorized pool and seeds its TWAP. |
+| `beforeAddLiquidity` | Records the position's latest add or top-up block. |
+| `beforeRemoveLiquidity` | Enforces the pool's position lock before a withdrawal. |
+| `beforeSwap` | Resets the new block's volume counter, snapshots the pre-swap price and reward flags, and sets the base LP fee. |
+| `afterSwap` | Uses the executed delta to advance volume, settle the decaying surcharge to TokenJar, update TWAP, and commit an eligible reward. |
+
 ### 01 · Top-of-block volume decay: the swap shield
 
 Each block starts with a high surcharge point. As executed pool volume accumulates, the curve decays. **beforeSwap** prepares the curve segment from existing block volume; **afterSwap** settles the charge using the actual executed token delta. The continuous integral covers the entire volume interval, limiting a trader's ability to lower the total surcharge by splitting one trade into several smaller trades.
@@ -51,9 +63,13 @@ A just-in-time LP can add liquidity immediately before a trade and remove it soo
 
 LootPositionCustody separately manages the supported LP pity position path. Its tracking of eligible liquidity does not replace the hook's removal guard. JudgeJitProbe demonstrates the same-block revert on testnets. See [Module 02](modules/02_MODULE_ANTI_JIT_DEFENSE.md).
 
+The position lock shares a clear conceptual starting point with [AntiSnipingHook](https://github.com/jerzy-kraszewski/anti-sniping-hook/blob/master/src/AntiSnipingHook.sol): both record when liquidity enters and block removal until a lock expires. AntiSnipingHook also tracks and redistributes fees earned in a position's first block, uses a global lock duration, and requires full withdrawal. LootJar instead configures the lock per admitted pool, refreshes it on top-ups, allows partial withdrawals after maturity, and leaves first-block LP fees in ordinary pool accounting. Its anti-JIT guard works alongside the executed-volume surcharge, shared jar, and reward system rather than redistributing a new position's first-block fees.
+
 ### 03 · TokenJar: currency conversion and LP funding
 
 Collected surcharges may be WETH, PEPE, DOGE, or another pool currency. TokenJar holds them. A buyer calls ExchangeReleaser with selected assets and pays its configured USDC release price; the canonical test configuration is **500 USDC**, but the price is a deployment setting that must be checked. Payment, token delivery, synchronization, and accounting are atomic.
+
+A shout-out to [Uniswap TJAR](https://developers.uniswap.org/docs/protocols/tjar/overview), whose Token Jar and posted-price releaser primitive inspired this conversion rail. LootJar uses a local `TokenJar` and `ExchangeReleaser` and adds hook-specific contribution accounting and the USDC allocation described below.
 
 The hook splits synchronized USDC **70% into LootVault** and **30% into the curated LP reserve**. For supported USDC-paired pools, SurchargeAccounting records surcharge amounts by **pool, token, and token generation**. A release seals the relevant generations and reserves its newly funded LP share for those records. The owner then chooses an amount for each eligible pool and calls **donateTrackedLpReserve**. The call consumes that pool's released records and sale budget atomically with the donation; in-range LPs receive the donated USDC through v4 accounting. Token quantities alone do not imply an exchange rate or automatic pool allocation. Other authorized pools can still pay surcharges without entering this USDC-paired contribution ledger. See [Module 03](modules/03_MODULE_TJAR_CONSOLIDATION.md) and [accounting getters](contracts/README.md#reviewing-tracked-lp-contributions).
 
@@ -81,7 +97,6 @@ These tables show protocol deployments, excluding mock tokens and shared Uniswap
 
 ### Base Sepolia · current stack · chain ID 84532
 
-Deployed **2026-12-01**. See the [current Base deployment and transaction record](docs/BASE_SEPOLIA_CURRENT.md); the [older Base stack](docs/DEPLOYED_BASE_SEPOLIA.md) remains documented for existing positions.
 
 | Contract | Address |
 |:--|:--|
@@ -96,11 +111,9 @@ Deployed **2026-12-01**. See the [current Base deployment and transaction record
 | JudgeJitProbe | [0x4173b88129015177773FEDbbd306d5cC5423054d](https://sepolia.basescan.org/address/0x4173b88129015177773fedbbd306d5cc5423054d#code) |
 | Standalone DecayMathHelper | [0xf30f856a7592F0fbE7a3cac0A29dF651D0447164](https://sepolia.basescan.org/address/0xf30f856a7592f0fbe7a3cac0a29df651d0447164#code) |
 
-The Base validation recorded **six real swaps** across both directions of three demo pools. **Five** qualifying swaps created commitments and all five were resolved later. Custody open/close, anti-JIT rejection, and a TokenJar release were also exercised; transaction hashes are in the linked record.
 
 ### Ethereum Sepolia · chain ID 11155111
 
-Deployed **2026-11-30**. See the [Sepolia deployment, receipt evidence, and source-version boundary](docs/DEPLOYED_SEPOLIA.md).
 
 | Contract | Address |
 |:--|:--|
@@ -114,7 +127,6 @@ Deployed **2026-11-30**. See the [Sepolia deployment, receipt evidence, and sour
 | JudgeJitProbe | [0x91D43c7053a1C8eEFBD4D3e693f985c44003C246](https://sepolia.etherscan.io/address/0x91D43c7053a1C8eEFBD4D3e693f985c44003C246#code) |
 | DecayMathHelper | [0x41df521E1A0816e1d21058968d0ac935428A04bD](https://sepolia.etherscan.io/address/0x41df521E1A0816e1d21058968d0ac935428A04bD#code) |
 
-The Sepolia broadcast record contains **50 successful receipts** across deployment, pool setup, flow checks, claims, and the PEPE/DOGE test (11 + 2 + 9 + 13 + 1 + 14). Those receipts are transactions, not 50 Foundry tests. The record notes that the canonical pool's 30-minute LP pity warmup was deferred.
 
 ## Test and analysis evidence
 
@@ -126,7 +138,7 @@ The Sepolia broadcast record contains **50 successful receipts** across deployme
 | **Slither** | Archived log: **42 contracts** examined with **102 detectors**, **105 raw results**, and a foundry.toml parse warning. This is not a clean current run or a validated finding count. | [Archived log](out/lootjar/static/slither.log) · [runner](contracts/scripts/slither-analyze.sh) |
 | **Onchain** | Current Base: six swaps and five later-resolved commitments, plus custody, anti-JIT and release checks. Sepolia: 50 successful recorded receipts across scripts. | [Base evidence](docs/BASE_SEPOLIA_CURRENT.md) · [Sepolia evidence](docs/DEPLOYED_SEPOLIA.md) |
 
-Echidna searches stateful action sequences, Mythril symbolically explores selected contracts, and Slither performs static detection. Their counts cannot be added to the Foundry test total. Accepted and unresolved security conclusions are in [FINDINGS.md](docs/FINDINGS.md).
+Echidna searches stateful action sequences, Mythril symbolically explores selected contracts, and Slither performs static detection. Their counts cannot be added to the Foundry test total
 
 ## Build and repository guide
 
