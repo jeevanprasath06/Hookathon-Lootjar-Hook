@@ -53,6 +53,10 @@ library SwapTaxLib {
         Route memory route,
         uint160 preSqrtPriceX96
     ) internal view returns (uint256) {
+        /*
+         * Skip only disqualified pools or zero-size swaps, then locate the specified leg from the
+         * sign of `amountSpecified` and `zeroForOne` and take its executed magnitude from `delta`.
+         */
         uint8 pricingTier = route.pricingTier;
         if (pricingTier == LootJarConstants.TIER_DISQUALIFIED || params.amountSpecified == 0) {
             return 0;
@@ -65,9 +69,11 @@ library SwapTaxLib {
 
         Currency specified = specifiedIsCurrency0 ? key.currency0 : key.currency1;
 
+        /*
+         * Tier 1 converts the executed specified leg at the pre-swap pool price without checking
+         * depth floors, ensuring shallow USDC pools still settle surcharges and advance `blockVolume`.
+         */
         if (pricingTier == LootJarConstants.TIER_DIRECT_USD) {
-            // Tier 1: convert the actual specified leg at the pre-swap pool price. No depth gate:
-            // the tax is settled even when the pool is below the reward depth floor.
             return PricingLib.valueInUsdcAtPrice(key, specified, specifiedAmount, ctx.usdc, preSqrtPriceX96);
         }
 
@@ -75,7 +81,10 @@ library SwapTaxLib {
             return 0;
         }
 
-        // Tier 2/3: meter the configured base-token leg, whichever side was specified.
+        /*
+         * Tier 2/3 always meters the configured base-token leg regardless of whether the user
+         * specified the base or quote side, closing the quote-specified one-directional tax bypass.
+         */
         Currency unspecified = specifiedIsCurrency0 ? key.currency1 : key.currency0;
         Currency baseToken = route.baseToken;
         uint256 baseAmount;
@@ -88,6 +97,10 @@ library SwapTaxLib {
             return 0;
         }
 
+        /*
+         * Value the executed base amount with `requireLiquidity = false` so even a temporarily
+         * thin benchmark still collects surcharge and advances the decay curve.
+         */
         return PricingLib.baseAmountNotionalUsdc(
             ctx, baseAmount, pricingTier, route.baseTokenIndex, route.benchmarkPoolId, false
         );
@@ -108,6 +121,10 @@ library SwapTaxLib {
         uint128 taxNotional,
         bool rewardEligible
     ) internal view returns (uint128) {
+        /*
+         * Apply pricing-route liquidity checks only to rewards. The tax notional and decay
+         * accumulator are already independent of this gate.
+         */
         if (!rewardEligible || taxNotional == 0) return 0;
         if (!PricingLib.liquidityOk(ctx, route.pricingTier, poolId, route.benchmarkPoolId)) return 0;
         return taxNotional;
@@ -118,6 +135,10 @@ library SwapTaxLib {
     /// @custom:security-invariant The bound is applied to the pre/post sqrt prices of this swap,
     ///         not to an external spot, so it cannot be satisfied by moving a benchmark.
     function impactOk(uint160 preSqrtPriceX96, uint160 postSqrtPriceX96) internal pure returns (bool) {
+        /*
+         * Compare pre- and post-swap square-root prices before allowing cash value. A swap that
+         * moves its own pool excessively cannot use the same move to enlarge a payout basis.
+         */
         if (preSqrtPriceX96 == 0) return false;
         uint256 diff = preSqrtPriceX96 > postSqrtPriceX96
             ? uint256(preSqrtPriceX96 - postSqrtPriceX96)

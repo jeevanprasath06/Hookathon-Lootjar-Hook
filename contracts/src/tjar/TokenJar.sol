@@ -34,6 +34,10 @@ contract TokenJar is ITokenJar {
     /// @notice Deploys the jar with a configuration owner.
     /// @param _owner Initial owner; production deployments should use a timelock/multisig.
     constructor(address _owner) {
+        /*
+         * Enforce a non-zero initial governance owner so `setReleaser` remains reachable until
+         * ownership is intentionally transferred or renounced after releaser binding.
+         */
         if (_owner == address(0)) revert ZeroOwner();
         owner = _owner;
         emit OwnershipTransferred(address(0), _owner);
@@ -49,6 +53,10 @@ contract TokenJar is ITokenJar {
     /// @dev One-time configuration. The owner can never become the releaser and can never rotate
     ///      the releaser after this call, so a compromised owner key cannot rug the jar.
     function setReleaser(address _releaser) external override onlyOwner {
+        /*
+         * The releaser binding is one-shot and permanently blocks the owner from assigning itself,
+         * preventing governance from draining accumulated surcharge tokens outside ExchangeReleaser.
+         */
         if (releaserLocked) revert ReleaserLocked();
         if (_releaser == address(0)) revert ZeroReleaser();
         if (_releaser == owner) revert OwnerCannotBeReleaser();
@@ -60,6 +68,10 @@ contract TokenJar is ITokenJar {
 
     /// @inheritdoc ITokenJar
     function transferOwnership(address newOwner) external override onlyOwner {
+        /*
+         * Require a non-zero replacement so ownership cannot be accidentally burned before the
+         * one-shot releaser is configured; deliberate renunciation must pass `renounceOwnership`.
+         */
         if (newOwner == address(0)) revert ZeroOwner();
         address previous = owner;
         owner = newOwner;
@@ -71,6 +83,10 @@ contract TokenJar is ITokenJar {
     ///      owner and no releaser, permanently stranding every asset. Require the release path to
     ///      be operational first.
     function renounceOwnership() external override onlyOwner {
+        /*
+         * Ownership can be discarded only after the intended releaser is locked in. Otherwise the
+         * jar would have neither an owner nor a releaser and would permanently trap funds.
+         */
         if (!releaserLocked) revert ReleaserNotConfigured();
         address previous = owner;
         owner = address(0);
@@ -82,6 +98,10 @@ contract TokenJar is ITokenJar {
     ///      release. Searchers can omit that token and retry, but its assets may remain stuck.
     ///      Arbitrary direct transfers are not enumerated or guaranteed to be sellable.
     function release(Currency[] calldata assets, address recipient) external override {
+        /*
+         * Restrict asset sweeps exclusively to the permanently bound releaser, skipping zero
+         * balances so non-empty baskets avoid redundant transfers while remaining atomic.
+         */
         if (msg.sender != releaser) revert OnlyReleaser();
         for (uint256 i = 0; i < assets.length; i++) {
             uint256 bal = assets[i].balanceOfSelf();

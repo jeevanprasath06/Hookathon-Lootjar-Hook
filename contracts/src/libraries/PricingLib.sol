@@ -57,6 +57,10 @@ library PricingLib {
         pure
         returns (uint8 pricingTier, uint8 baseTokenIndex)
     {
+        /*
+         * Auto-admit pools paired directly with canonical USDC into Tier 1; non-USDC pools start
+         * as disqualified until governance explicitly binds a reviewed Tier 2 or Tier 3 benchmark.
+         */
         if (key.currency0 == usdc || key.currency1 == usdc) {
             return (LootJarConstants.TIER_DIRECT_USD, 0);
         }
@@ -73,6 +77,10 @@ library PricingLib {
         Currency usdc,
         uint128 minLiquidity
     ) internal view returns (uint256) {
+        /*
+         * Enforce active liquidity and guard against `int256.min` negation overflow before deriving
+         * the specified side from `(amountSpecified < 0) == zeroForOne` and valuing against USDC.
+         */
         if (amountSpecified == 0) return 0;
         if (!_hasLiquidity(manager, key.toId(), minLiquidity)) return 0;
 
@@ -98,6 +106,10 @@ library PricingLib {
         uint160 sqrtPriceX96,
         uint128 minLiquidity
     ) internal view returns (uint256) {
+        /*
+         * Guard liquidity, zero price, and `int256.min` before converting the specified leg at
+         * the caller-supplied pre-swap `sqrtPriceX96` so the swap cannot inflate its own basis.
+         */
         if (amountSpecified == 0 || sqrtPriceX96 == 0) return 0;
         if (!_hasLiquidity(manager, key.toId(), minLiquidity)) return 0;
 
@@ -124,6 +136,11 @@ library PricingLib {
         view
         returns (bool)
     {
+        /*
+         * Check the liquidity of every benchmark hop required by the reward route. This function
+         * is deliberately excluded from tax metering so a thin benchmark cannot exempt surcharge
+         * collection.
+         */
         if (pricingTier == LootJarConstants.TIER_DIRECT_USD) {
             return _hasLiquidity(ctx.manager, poolId, ctx.minBenchmarkLiquidity);
         }
@@ -158,10 +175,17 @@ library PricingLib {
         PoolId benchmarkPoolId,
         bool requireLiquidity
     ) internal view returns (uint256) {
+        /*
+         * Short-circuit zero base amounts before choosing the benchmark hop; callers pass
+         * `requireLiquidity = false` for tax metering and `true` for reward/LP valuation.
+         */
         if (baseAmount == 0) return 0;
 
+        /*
+         * Tier 2 converts `baseToken` directly to USDC through the token/USDC benchmark pool,
+         * optionally gating on `minBenchmarkLiquidity` when pricing rewards or LP positions.
+         */
         if (pricingTier == LootJarConstants.TIER_ANCHOR_USD) {
-            // Tier 2: price directly against USDC through the token/USDC benchmark pool.
             if (requireLiquidity && !_hasLiquidity(ctx.manager, benchmarkPoolId, ctx.minBenchmarkLiquidity)) {
                 return 0;
             }
@@ -170,8 +194,11 @@ library PricingLib {
                 : _convert1To0(ctx.manager, benchmarkPoolId, baseAmount);
         }
 
+        /*
+         * Tier 3 performs a two-hop valuation (baseToken -> WETH via benchmark, then WETH -> USDC
+         * via the registered canonical WETH/USDC pool), gating both hops when `requireLiquidity` holds.
+         */
         if (pricingTier == LootJarConstants.TIER_ANCHOR_WETH) {
-            // Tier 3: two-hop valuation (baseToken -> WETH via benchmark, then WETH -> USDC).
             if (
                 requireLiquidity
                     && (!_hasLiquidity(ctx.manager, benchmarkPoolId, ctx.minBenchmarkLiquidity)
@@ -212,6 +239,10 @@ library PricingLib {
         PoolId benchmarkPoolId,
         Currency baseToken
     ) internal view returns (uint256) {
+        /*
+         * Select the pool tier before applying any benchmark conversion. A missing route or failed
+         * liquidity gate yields zero reward notional.
+         */
         return _tradeNotional(
             ctx,
             TradeContext({
@@ -230,6 +261,10 @@ library PricingLib {
     ///      Tier 1 uses the pool's own spot price (guarded by `minBenchmarkLiquidity`); Tier 2/3 require
     ///      the specified token to match `swap.baseToken` and price it through the benchmark route.
     function _tradeNotional(PricingContext memory ctx, TradeContext memory swap) private view returns (uint256) {
+        /*
+         * Reject disqualified tiers, zero amounts, and `int256.min` before extracting the
+         * specified currency from `(amountSpecified < 0) == zeroForOne`.
+         */
         if (swap.pricingTier == LootJarConstants.TIER_DISQUALIFIED || swap.amountSpecified == 0) return 0;
 
         if (swap.amountSpecified == type(int256).min) return 0;
@@ -241,9 +276,11 @@ library PricingLib {
         bool specifiedIsCurrency0 = (swap.amountSpecified < 0) == swap.zeroForOne;
         Currency specified = specifiedIsCurrency0 ? swap.key.currency0 : swap.key.currency1;
 
+        /*
+         * Tier 1 prices directly against USDC once active pool liquidity clears `minBenchmarkLiquidity`.
+         * Tier 2/3 values only swaps whose specified token matches the configured `baseToken`.
+         */
         if (swap.pricingTier == LootJarConstants.TIER_DIRECT_USD) {
-            // Tier 1 uses the pool's own price, so a shallow pool is a manipulation surface.
-            // The same active-liquidity floor as the benchmark routes makes tick distortion costly.
             if (!_hasLiquidity(ctx.manager, swap.key.toId(), ctx.minBenchmarkLiquidity)) return 0;
             return _directUsdNotional(ctx.manager, swap.key, specified, amount, ctx.usdc);
         }
@@ -265,6 +302,10 @@ library PricingLib {
         view
         returns (uint256)
     {
+        /*
+         * Return raw USDC unchanged, reject tokens not in the pool, and otherwise read the pool's
+         * current `sqrtPriceX96` to value the direct pair against USDC.
+         */
         if (amount == 0) return 0;
         if (token == usdc) return amount;
         if (!(key.currency0 == token) && !(key.currency1 == token)) return 0;
@@ -280,6 +321,10 @@ library PricingLib {
         pure
         returns (uint256)
     {
+        /*
+         * Convert a known token amount using the supplied square-root price rather than reading a
+         * post-trade spot. This keeps fee value tied to the pre-swap state.
+         */
         if (amount == 0) return 0;
         if (token == usdc) return amount;
         if (sqrtPriceX96 == 0) return 0;
@@ -308,16 +353,22 @@ library PricingLib {
         PoolId benchmarkPoolId,
         uint160 targetSqrtPriceX96
     ) internal view returns (uint256) {
+        /*
+         * Tier 1 values the collected surcharge token at the snapshotted pre-swap pool price;
+         * disqualified or unknown tiers produce a zero cash basis even when taxed.
+         */
         if (amount == 0) return 0;
 
         if (pricingTier == LootJarConstants.TIER_DIRECT_USD) {
-            // Tier 1 values the collected surcharge token at the pool's pre-swap spot price.
             return valueInUsdcAtPrice(key, token, amount, ctx.usdc, targetSqrtPriceX96);
         }
         if (pricingTier != LootJarConstants.TIER_ANCHOR_USD && pricingTier != LootJarConstants.TIER_ANCHOR_WETH) {
             return 0;
         }
-        // Only the pool's configured base token can be converted to USDC via the benchmark route.
+        /*
+         * For Tier 2/3, value only when the collected token is the configured `baseToken` and the
+         * benchmark pool clears `minBenchmarkLiquidity`, preventing quote-token cash inflation.
+         */
         if (!(token == baseToken)) return 0;
         if (!_hasLiquidity(ctx.manager, benchmarkPoolId, ctx.minBenchmarkLiquidity)) return 0;
 
@@ -327,7 +378,10 @@ library PricingLib {
                 : _convert1To0(ctx.manager, benchmarkPoolId, amount);
         }
 
-        // Tier 3: convert collected base token to WETH first, then to USDC.
+        /*
+         * Tier 3 converts collected base token into WETH on the benchmark pool, then into USDC
+         * through the canonical WETH/USDC pool.
+         */
         uint256 wethAmount = baseTokenIndex == 0
             ? _convert0To1(ctx.manager, benchmarkPoolId, amount)
             : _convert1To0(ctx.manager, benchmarkPoolId, amount);
@@ -354,6 +408,10 @@ library PricingLib {
         Currency usdc,
         uint160 sqrtPriceX96
     ) private pure returns (uint256) {
+        /*
+         * For direct pairs, return raw USDC unchanged or convert the other currency at the
+         * supplied price. Token ordering determines the conversion direction.
+         */
         if (specified == usdc) return amount;
         if (sqrtPriceX96 == 0) return 0;
 
@@ -402,6 +460,10 @@ library PricingLib {
 
     /// @dev Token0 -> token1 at a supplied sqrt price.
     function _convert0To1AtPrice(uint256 amount, uint160 sqrtPriceX96) private pure returns (uint256) {
+        /*
+         * Multiply by `sqrtPriceX96 / 2^96` in two sequential `FullMath.mulDiv` steps rather than
+         * squaring `sqrtPriceX96` first, preventing uint256 intermediate overflow on high prices.
+         */
         if (sqrtPriceX96 == 0) return 0;
         uint256 step = FullMath.mulDiv(amount, sqrtPriceX96, 1 << 96);
         return FullMath.mulDiv(step, sqrtPriceX96, 1 << 96);
@@ -409,6 +471,10 @@ library PricingLib {
 
     /// @dev Token1 -> token0 at a supplied sqrt price.
     function _convert1To0AtPrice(uint256 amount, uint160 sqrtPriceX96) private pure returns (uint256) {
+        /*
+         * Divide by `(sqrtPriceX96 / 2^96)^2` in two sequential `FullMath.mulDiv` steps so small
+         * `sqrtPriceX96` values scale cleanly without squaring overflow.
+         */
         if (sqrtPriceX96 == 0) return 0;
         uint256 step = FullMath.mulDiv(amount, 1 << 96, sqrtPriceX96);
         return FullMath.mulDiv(step, 1 << 96, sqrtPriceX96);
@@ -420,6 +486,10 @@ library PricingLib {
         view
         returns (uint256)
     {
+        /*
+         * Complete Tier 3 valuation through the registered WETH/USDC pool after the base token has
+         * been converted to WETH. The anchor must represent the reviewed canonical pool.
+         */
         if (wethAmount == 0) return 0;
         if (wethUsdcKey.currency0 == weth) {
             return _convert0To1(manager, wethUsdcKey.toId(), wethAmount);

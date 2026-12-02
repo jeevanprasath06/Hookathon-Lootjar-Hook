@@ -27,6 +27,10 @@ contract JudgeJitProbe {
 
     /// @notice Binds this probe to the custody contract and its hook.
     constructor(IProbeCustody custody_) {
+        /*
+         * Snapshot the hook address from custody at deployment so every later probe enforces that
+         * the tested PoolKey targets the exact hook protecting that custody contract.
+         */
         custody = custody_;
         hook = custody_.hook();
     }
@@ -37,6 +41,10 @@ contract JudgeJitProbe {
     function run(PoolKey calldata key, int24 lower, int24 upper, uint128 liquidity, uint128 max0, uint128 max1)
         external
     {
+        /*
+         * Reject reentrant invocations, keys targeting another hook, zero liquidity, or native
+         * zero-address currencies before touching caller funds or custody state.
+         */
         if (entered != 0 || address(key.hooks) != hook || liquidity == 0
             || Currency.unwrap(key.currency0) == address(0) || Currency.unwrap(key.currency1) == address(0)) revert InvalidProbe();
         entered = 1;
@@ -44,15 +52,24 @@ contract JudgeJitProbe {
         ERC20 t1 = ERC20(Currency.unwrap(key.currency1));
         uint256 before0 = t0.balanceOf(address(this));
         uint256 before1 = t1.balanceOf(address(this));
-        // Pull caller collateral and grant custody approval for the same-block open + close probe.
+        /*
+         * Pull the caller's maximum collateral and grant exact allowance to custody so the probe
+         * uses the identical production ERC20 and Permit2 path as a real liquidity provider.
+         */
         if (max0 != 0) t0.safeTransferFrom(msg.sender, address(this), max0);
         if (max1 != 0) t1.safeTransferFrom(msg.sender, address(this), max1);
         t0.safeApprove(address(custody), max0);
         t1.safeApprove(address(custody), max1);
-        // Open and immediately close in the same block; expected to revert with `AntiJIT_HardRevertSameBlock`.
+        /*
+         * Open and immediately close the position within the same block; a working anti-JIT lock
+         * reverts the entire call with `AntiJIT_HardRevertSameBlock`, rolling back prior pulls.
+         */
         uint256 id = custody.openPosition(key, lower, upper, liquidity, max0, max1, block.timestamp + 300);
         custody.close(id, 0, 0, block.timestamp + 300);
-        // Clear approvals and refund any tokens back to `msg.sender` if the hook allowed removal.
+        /*
+         * If the lock ever allowed same-block removal, revoke residual approvals and refund all
+         * recovered or unused collateral above the pre-call balance back to `msg.sender`.
+         */
         t0.safeApprove(address(custody), 0);
         t1.safeApprove(address(custody), 0);
         uint256 after0 = t0.balanceOf(address(this));

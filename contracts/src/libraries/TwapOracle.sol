@@ -43,6 +43,10 @@ library TwapOracle {
     /// @param currentTick Post-swap tick.
     /// @param nowTs Current block timestamp.
     function write(State storage self, int24 currentTick, uint48 nowTs) internal {
+        /*
+         * Seed immediately on the very first write so `lastTimestamp` is anchored, and skip
+         * redundant SSTOREs when a second swap occurs in the same block at an identical tick.
+         */
         uint48 lastTs = self.lastTimestamp;
         if (lastTs == 0) {
             seed(self, currentTick, nowTs);
@@ -50,12 +54,14 @@ library TwapOracle {
         }
 
         uint48 elapsed = nowTs - lastTs;
-        // Same-block and same-tick swaps do not alter cumulative time or price: skip redundant storage writes.
         if (elapsed == 0 && currentTick == self.lastTick) {
             return;
         }
 
-        // Accumulate `lastTick * elapsed` before updating `lastTick` to the new post-swap tick.
+        /*
+         * Integrate `lastTick * elapsed` before updating `lastTick`, ensuring the just-finished
+         * interval is weighted at the price that prevailed during that elapsed duration.
+         */
         if (elapsed > 0) {
             self.tickCumulative += int56(self.lastTick) * int56(uint56(elapsed));
             self.lastTimestamp = nowTs;
@@ -70,7 +76,10 @@ library TwapOracle {
             return;
         }
 
-        // Only append a new ring-buffer checkpoint once `WRITE_INTERVAL` has elapsed since the latest sample.
+        /*
+         * Append a ring-buffer checkpoint only once `WRITE_INTERVAL` (60s) has elapsed since the
+         * previous checkpoint so 32 slots span more than the full 30-minute quest window.
+         */
         uint16 latest = (self.index + CARDINALITY - 1) % CARDINALITY;
         if (nowTs - self.observations[latest].timestamp >= WRITE_INTERVAL) {
             _store(self, nowTs, currentTick, self.tickCumulative);
@@ -82,6 +91,10 @@ library TwapOracle {
     /// @param initialTick Starting tick.
     /// @param nowTs Creation timestamp.
     function seed(State storage self, int24 initialTick, uint48 nowTs) internal {
+        /*
+         * Initialize the cumulative series at the actual pool creation tick. A curator target is
+         * an incentive and must never substitute for the starting market observation.
+         */
         if (self.lastTimestamp != 0) return;
         self.lastTimestamp = nowTs;
         self.lastTick = initialTick;
@@ -94,6 +107,10 @@ library TwapOracle {
     /// @param nowTs Current block timestamp.
     /// @param period Window duration (e.g. 1800 seconds).
     function hasFullWindow(State storage self, uint48 nowTs, uint32 period) internal view returns (bool) {
+        /*
+         * A quest or LP valuation needs a full elapsed window, not merely one stored checkpoint.
+         * This gate prevents young pools from presenting a short interval as a 30-minute average.
+         */
         if (self.count == 0) return false;
         Observation memory oldest = _observationAt(self, 0, self.count);
         return nowTs >= oldest.timestamp + period;
@@ -110,6 +127,10 @@ library TwapOracle {
         view
         returns (int24 averageTick)
     {
+        /*
+         * Project the live cumulative tick forward to `nowTs` and bound the lookback target to
+         * `[oldest.timestamp, nowTs]`, falling back to `fallbackTick` before any observation exists.
+         */
         uint16 count = self.count;
         if (count == 0) return fallbackTick;
 
@@ -119,18 +140,18 @@ library TwapOracle {
         Observation memory oldest = _observationAt(self, 0, count);
         Observation memory newest = _observationAt(self, count - 1, count);
 
+        /*
+         * Locate `cumulativeAt(target)` across three regimes: clamped to the oldest sample, inside
+         * the unsampled post-checkpoint tail (extrapolated past `lastTimestamp` or interpolated
+         * between `newest` and `latest`), or binary-searched inside the ring buffer.
+         */
         int56 cumulativeAt;
         if (target <= oldest.timestamp) {
             cumulativeAt = oldest.tickCumulative;
         } else if (target >= newest.timestamp) {
-            // Swaps less than WRITE_INTERVAL apart update the live accumulator without storing
-            // an observation. Using newest.tick after a quiet period would extrapolate a stale
-            // price across the whole gap, even when a later swap changed the live tick.
             if (target >= self.lastTimestamp) {
                 cumulativeAt = self.tickCumulative + int56(self.lastTick) * int56(uint56(target - self.lastTimestamp));
             } else {
-                // The target is inside the unsampled tail: approximate between its two known
-                // cumulative endpoints, as with the other observation intervals below.
                 Observation memory latest = Observation(self.lastTimestamp, self.lastTick, self.tickCumulative);
                 cumulativeAt = _interpolate(newest, latest, target);
             }
@@ -148,6 +169,10 @@ library TwapOracle {
             cumulativeAt = _interpolate(_observationAt(self, low, count), _observationAt(self, low + 1, count), target);
         }
 
+        /*
+         * Compute the time-weighted average tick over the actual covered duration and clamp into
+         * `int24` bounds so extreme synthetic windows cannot overflow on narrowing cast.
+         */
         uint48 start = target > oldest.timestamp ? target : oldest.timestamp;
         if (nowTs <= start) return self.lastTick;
 
@@ -161,7 +186,10 @@ library TwapOracle {
 
     /// @dev Returns the `k`-th oldest observation in the ring buffer (`k == 0` is the oldest).
     function _observationAt(State storage self, uint16 k, uint16 count) private view returns (Observation memory) {
-        // Before the buffer wraps (`count < CARDINALITY`), entries live sequentially at indices `0..count-1`.
+        /*
+         * Read sequentially before the ring fills; once wrapped, offset from `self.index` (which
+         * always points to the oldest slot) modulo `CARDINALITY`.
+         */
         if (count < CARDINALITY) return self.observations[k];
         return self.observations[(uint16(self.index) + k) % CARDINALITY];
     }
@@ -172,6 +200,10 @@ library TwapOracle {
         pure
         returns (int56)
     {
+        /*
+         * Interpolate cumulative ticks between adjacent checkpoints when the requested timestamp
+         * has no exact sample. This is an approximation when price changed inside that interval.
+         */
         uint256 elapsed = uint256(afterObs.timestamp - beforeObs.timestamp);
         int256 deltaCumulative = int256(afterObs.tickCumulative) - int256(beforeObs.tickCumulative);
         int256 numerator = deltaCumulative * int256(uint256(target - beforeObs.timestamp));
@@ -186,6 +218,10 @@ library TwapOracle {
 
     /// @dev Writes a new observation into the ring buffer and advances `index` (and `count` until full).
     function _store(State storage self, uint48 nowTs, int24 tick, int56 cumulative) private {
+        /*
+         * Write into the bounded observation ring and advance its index. Old checkpoints are
+         * overwritten only after newer observations preserve the requested history window.
+         */
         self.observations[self.index] = Observation({ timestamp: nowTs, tick: tick, tickCumulative: cumulative });
         self.index = uint16((uint256(self.index) + 1) % CARDINALITY);
         if (self.count < CARDINALITY) {

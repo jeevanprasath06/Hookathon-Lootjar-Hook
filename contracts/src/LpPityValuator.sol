@@ -44,6 +44,10 @@ contract LpPityValuator {
 
     /// @notice Binds the quote to one PoolManager and hook.
     constructor(IPoolManager manager_, ILpPricingHook hook_) {
+        /*
+         * Permanently bind the valuator to one PoolManager and hook so position quotes cannot
+         * read state from an arbitrary pool registry.
+         */
         require(address(manager_) != address(0) && address(hook_) != address(0));
         manager = manager_;
         hook = hook_;
@@ -58,26 +62,40 @@ contract LpPityValuator {
         view
         returns (uint128 valueUsdc)
     {
+        /*
+         * Gate on matching hook, nonzero liquidity, pool authorization, and a valid pricing tier
+         * before querying pool state so disqualified pools incur minimal gas and return zero.
+         */
         if (address(key.hooks) != address(hook) || liquidity == 0) return 0;
         PoolId id = key.toId();
         (bool authorized,,,, uint8 tier, uint8 baseIndex,,,, PoolId benchmark) = hook.poolConfigs(id);
         if (!authorized || tier == LootJarConstants.TIER_DISQUALIFIED || tier > LootJarConstants.TIER_ANCHOR_WETH) {
             return 0;
         }
+
+        /*
+         * Require an initialized, in-range position (`lower <= tick < upper`), a full 30-minute
+         * TWAP window, and spot price within ±100 ticks (~1%) of TWAP to block same-block spot skew.
+         */
         (uint160 sqrtPrice, int24 tick,,) = manager.getSlot0(id);
-        // Require an initialized, in-range position and a warmed-up TWAP window.
         if (sqrtPrice == 0 || tick < lower || tick >= upper || !hook.hasTwapWindow(id)) return 0;
-        // Reject valuation if spot tick has drifted more than 100 ticks (~1%) from TWAP.
         int256 difference = int256(tick) - int256(hook.twapTick(id));
         if (difference < -100 || difference > 100) return 0;
-        // Compute token0/token1 principal amounts (rounded down) for the given liquidity.
+
+        /*
+         * Derive exact token0 and token1 principal amounts (rounded down) for the in-range
+         * liquidity slice using Uniswap v4 `SqrtPriceMath`.
+         */
         uint256 amount0 = SqrtPriceMath.getAmount0Delta(sqrtPrice, TickMath.getSqrtPriceAtTick(upper), liquidity, false);
         uint256 amount1 = SqrtPriceMath.getAmount1Delta(TickMath.getSqrtPriceAtTick(lower), sqrtPrice, liquidity, false);
         Currency usdc = hook.usdc();
         uint256 value;
         if (tier == LootJarConstants.TIER_DIRECT_USD) {
+            /*
+             * For Tier 1 USDC pairs, verify the USDC side of active pool liquidity clears
+             * `MIN_POOL_USD_DEPTH` before summing both principal legs in USDC at spot.
+             */
             if (!(key.currency0 == usdc) && !(key.currency1 == usdc)) return 0;
-            // Enforce minimum USDC-side active depth before trusting the pool's spot price.
             uint128 poolLiquidity = manager.getLiquidity(id);
             uint256 depth = key.currency0 == usdc
                 ? FullMath.mulDiv(poolLiquidity, 1 << 96, sqrtPrice)
@@ -86,7 +104,10 @@ contract LpPityValuator {
             value = PricingLib.valueInUsdcAtPrice(key, key.currency0, amount0, usdc, sqrtPrice)
                 + PricingLib.valueInUsdcAtPrice(key, key.currency1, amount1, usdc, sqrtPrice);
         } else {
-            // For Tier 2/3, convert both legs into the pool's configured base token, then value via benchmark.
+            /*
+             * For Tier 2/3, convert the non-base leg into the pool's configured base token at the
+             * guarded spot price, then price the combined base amount through the benchmark route.
+             */
             Currency base = hook.poolBaseToken(id);
             uint256 baseAmount;
             if (base == key.currency0) {
@@ -108,17 +129,27 @@ contract LpPityValuator {
             });
             value = PricingLib.baseAmountNotionalUsdc(ctx, baseAmount, tier, baseIndex, benchmark, true);
         }
+
+        /*
+         * Saturate overflow into zero rather than reverting custody deposits on extreme valuations.
+         */
         if (value > type(uint128).max) return 0;
         return uint128(value);
     }
 
     /// @dev Converts `amount` of token0 into token1 units using `sqrtPrice` (`amount * P`, where `P = (sqrtPrice / 2^96)^2`).
     function _zeroToOne(uint256 amount, uint160 sqrtPrice) private pure returns (uint256) {
+        /*
+         * Apply `sqrtPrice / 2^96` twice via `FullMath.mulDiv` to avoid squaring overflow.
+         */
         return FullMath.mulDiv(FullMath.mulDiv(amount, sqrtPrice, 1 << 96), sqrtPrice, 1 << 96);
     }
 
     /// @dev Converts `amount` of token1 into token0 units using `sqrtPrice` (`amount / P`, where `P = (sqrtPrice / 2^96)^2`).
     function _oneToZero(uint256 amount, uint160 sqrtPrice) private pure returns (uint256) {
+        /*
+         * Divide by `sqrtPrice / 2^96` twice via `FullMath.mulDiv` for overflow-safe inverse pricing.
+         */
         return FullMath.mulDiv(FullMath.mulDiv(amount, 1 << 96, sqrtPrice), 1 << 96, sqrtPrice);
     }
 }

@@ -17,6 +17,10 @@ library LpPityMath {
     /// @custom:economic-defense Rounding down prevents splitting deposits to create extra credit.
     /// @custom:gas-asymmetry The rounding invariant applies on both L1 and low-cost L2s.
     function credit(uint128 valueUsdc, uint128 rateWad) internal pure returns (uint256 creditWad) {
+        /*
+         * Convert USD-valued eligible liquidity into fixed-point credit at the configured rate.
+         * The ledger stores fractional points so small additions are not lost to early rounding.
+         */
         return FullMath.mulDiv(valueUsdc, rateWad, USDC_UNIT);
     }
 
@@ -29,6 +33,10 @@ library LpPityMath {
         pure
         returns (uint256)
     {
+        /*
+         * Remove credit in proportion to principal withdrawn, rounding conservatively. Splitting a
+         * withdrawal must not leave more points than one equivalent removal.
+         */
         if (removedLiquidity == 0 || creditWad == 0) return 0;
         assert(liquidityBefore != 0 && removedLiquidity <= liquidityBefore);
         if (removedLiquidity == liquidityBefore) return creditWad;
@@ -37,6 +45,10 @@ library LpPityMath {
 
     /// @notice Combines persistent LP points and swap-earned pity under the existing cap.
     function effective(uint16 swapPity, uint256 lpCreditWad, uint16 cap) internal pure returns (uint16) {
+        /*
+         * Combine whole swap pity with whole LP-backed points under the shared cap. Fractional LP
+         * credit remains in the ledger until it reaches a full point.
+         */
         uint256 lpPoints = lpCreditWad / WAD;
         if (swapPity >= cap || lpPoints >= uint256(cap) - swapPity) return cap;
         return uint16(uint256(swapPity) + lpPoints);

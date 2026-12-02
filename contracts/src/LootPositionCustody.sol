@@ -72,6 +72,10 @@ contract LootPositionCustody {
 
     /// @notice Binds custody to a PositionManager, Permit2 and hook.
     constructor(IPoolManager manager_, IPositionManager positionManager_, IAllowanceTransfer permit2_, address hook_) {
+        /*
+         * Verify non-zero dependencies and enforce that `positionManager_` settles into the exact
+         * same `PoolManager` and `Permit2` expected by this custody deployment.
+         */
         if (
             address(manager_) == address(0) || address(positionManager_) == address(0)
                 || address(permit2_) == address(0) || hook_ == address(0)
@@ -92,6 +96,10 @@ contract LootPositionCustody {
 
     /// @notice Binds the accounting components once, before positions are opened.
     function configure(LpPityLedger ledger_, LpPityValuator valuator_) external {
+        /*
+         * Bind the ledger and valuator once to the same governance, custody, hook, and
+         * PoolManager. A mismatched component could miscredit points or price the wrong pool.
+         */
         address governance = ICustodyHookOwner(hook).owner();
         if (msg.sender != governance) revert Unauthorized();
         if (address(ledger) != address(0) || address(ledger_) == address(0) || address(valuator_) == address(0)) {
@@ -114,6 +122,11 @@ contract LootPositionCustody {
     /// @custom:economic-defense A fresh ledger prevents stale credits surviving unrecorded withdrawals.
     /// @custom:gas-asymmetry Prior liquidity earns no retroactive credit on either L1 or L2.
     function recoverAccounting(LpPityLedger replacement) external nonReentrant {
+        /*
+         * Recovery uses a previously unused ledger and leaves old points behind. Existing
+         * liquidity is bootstrapped without retroactive credit because missed withdrawals could
+         * make old records stale.
+         */
         address governance = ICustodyHookOwner(hook).owner();
         if (msg.sender != governance) revert Unauthorized();
         if (!accountingDisabled || address(replacement) == address(0) || usedLedger[address(replacement)]) {
@@ -130,6 +143,10 @@ contract LootPositionCustody {
 
     /// @notice Returns applicable points; failed or disabled accounting yields zero.
     function bonusOf(bytes32 poolId, address user) external view returns (uint256) {
+        /*
+         * Bound external ledger gas and swallow failures while returning zero so a broken or
+         * disabled LP ledger can never cause `LootJarHook` swaps to revert.
+         */
         if (accountingDisabled || address(ledger) == address(0)) return 0;
         try ledger.bonusOf{ gas: 30_000 }(poolId, user) returns (uint256 bonus) {
             return bonus;
@@ -150,19 +167,26 @@ contract LootPositionCustody {
         uint128 amount1Max,
         uint256 deadline
     ) external nonReentrant returns (uint256 tokenId) {
+        /*
+         * Validate that the target pool carries our bound hook, non-native ERC20 legs, nonzero
+         * liquidity, and a configured ledger before pulling user collateral.
+         */
         if (
             address(key.hooks) != hook || Currency.unwrap(key.currency0) == address(0)
                 || Currency.unwrap(key.currency1) == address(0)
         ) revert InvalidPool();
         if (liquidity == 0) revert InvalidAmount();
         if (address(ledger) == address(0)) revert InvalidConfiguration();
-        // Encode `MINT_POSITION` with this contract as recipient so custody holds the PositionManager NFT.
+
+        /*
+         * Mint the PositionManager NFT directly to `address(this)` so users cannot transfer it
+         * out-of-band, then record logical ownership and pity credit for `msg.sender`.
+         */
         bytes memory action =
             abi.encode(key, lower, upper, uint256(liquidity), amount0Max, amount1Max, address(this), bytes(""));
         uint128 valueUsdc;
         (tokenId, valueUsdc) =
             _add(key, uint8(Actions.MINT_POSITION), action, amount0Max, amount1Max, deadline, lower, upper, liquidity);
-        // Bind ownership to `msg.sender` and credit LP pity points for the minted liquidity.
         _positions[tokenId] = Position(msg.sender, key, lower, upper);
         _recordAdd(tokenId, keccak256(abi.encode(key)), msg.sender, liquidity, valueUsdc);
         emit PositionOpened(tokenId, msg.sender, keccak256(abi.encode(key)));
@@ -175,6 +199,10 @@ contract LootPositionCustody {
         external
         nonReentrant
     {
+        /*
+         * A top-up passes through the hook lock again and records only the new eligible liquidity.
+         * The existing position keeps ownership while its withdrawal timer refreshes.
+         */
         Position storage p = _owned(tokenId);
         if (liquidity == 0) revert InvalidAmount();
         (, uint128 valueUsdc) = _add(
@@ -199,6 +227,11 @@ contract LootPositionCustody {
         external
         nonReentrant
     {
+        /*
+         * A zero-liquidity call can collect fees without reducing pity credit. Real principal
+         * removal debits the ledger before the PositionManager action, with both changes reverting
+         * together on failure.
+         */
         Position storage p = _owned(tokenId);
         // Zero liquidity acts as a fee-collection-only call, so only record removal when principal shrinks.
         if (liquidity != 0) _recordRemove(tokenId, liquidity);
@@ -216,6 +249,10 @@ contract LootPositionCustody {
     /// @custom:economic-defense The hook's liquidity lock applies to a full withdrawal.
     /// @custom:gas-asymmetry The lock does not depend on gas prices.
     function close(uint256 tokenId, uint128 amount0Min, uint128 amount1Min, uint256 deadline) external nonReentrant {
+        /*
+         * Burn the custody NFT and return all principal and fees to the owner. The corresponding
+         * LP credit must be removed with the position so no stale points remain.
+         */
         Position memory p = _owned(tokenId);
         uint128 liquidity = positionManager.getPositionLiquidity(tokenId);
         if (liquidity != 0) _recordRemove(tokenId, liquidity);
@@ -250,6 +287,10 @@ contract LootPositionCustody {
         int24 upper,
         uint128 liquidity
     ) private returns (uint256 mintedId, uint128 valueUsdc) {
+        /*
+         * Snapshot pre-call balances before pulling user maxima and granting Permit2 approvals so
+         * only unspent funds from this operation are refunded at the end.
+         */
         ERC20 token0 = ERC20(Currency.unwrap(key.currency0));
         ERC20 token1 = ERC20(Currency.unwrap(key.currency1));
         uint256 balance0 = token0.balanceOf(address(this));
@@ -262,19 +303,26 @@ contract LootPositionCustody {
         data[0] = action;
         data[1] = abi.encode(key.currency0);
         data[2] = abi.encode(key.currency1);
-        // Best-effort valuation: a failing valuator must never block LP deposits.
+
+        /*
+         * Quote the new liquidity slice on a best-effort bounded call so a valuator failure zeroes
+         * only pity credit rather than blocking PositionManager deposits.
+         */
         if (!accountingDisabled) {
             try valuator.quote{ gas: 400_000 }(key, lower, upper, liquidity) returns (uint128 value) {
                 valueUsdc = value;
             } catch { }
         }
-        // Snapshot the next tokenId before minting so the caller receives the newly created ID.
+
+        /*
+         * Read `nextTokenId()` immediately before minting, execute `modifyLiquidities` with
+         * `CLOSE_CURRENCY` settles, then clear allowances and return any leftover principal.
+         */
         if (op == uint8(Actions.MINT_POSITION)) mintedId = positionManager.nextTokenId();
         positionManager.modifyLiquidities(
             abi.encode(abi.encodePacked(op, uint8(Actions.CLOSE_CURRENCY), uint8(Actions.CLOSE_CURRENCY)), data),
             deadline
         );
-        // Clear residual Permit2 allowances and refund unspent tokens to the caller.
         _approve(token0, 0);
         _approve(token1, 0);
         uint256 after0 = token0.balanceOf(address(this));
@@ -286,6 +334,10 @@ contract LootPositionCustody {
     /// @dev Records a liquidity addition in `LpPityLedger`, disabling accounting on failure
     ///      so broken ledger state can never trap user funds.
     function _recordAdd(uint256 id, bytes32 poolId, address user, uint128 liquidity, uint128 valueUsdc) private {
+        /*
+         * Use the valuator and configured ledger to credit only eligible new liquidity. Failed or
+         * disabled accounting must not leave a misleading bonus in the hook.
+         */
         if (accountingDisabled) return;
         if (recoveryMode && !_bootstrap(id, poolId, user, positionManager.getPositionLiquidity(id) - liquidity)) {
             return;
@@ -300,6 +352,11 @@ contract LootPositionCustody {
     /// @dev Records a liquidity removal in `LpPityLedger`, disabling accounting on failure
     ///      so broken ledger state can never block LP withdrawals.
     function _recordRemove(uint256 id, uint128 liquidity) private {
+        /*
+         * Debit proportional credit against the position before principal leaves custody. The
+         * ledger tracks the remaining liquidity so repeated removals cannot preserve excess
+         * points.
+         */
         if (accountingDisabled) return;
         Position storage p = _positions[id];
         if (
@@ -317,6 +374,10 @@ contract LootPositionCustody {
     /// @custom:economic-defense The actual liquidity baseline prevents inflated proportional credit.
     /// @custom:gas-asymmetry Baseline liquidity receives zero credit regardless of transaction cost.
     function _bootstrap(uint256 id, bytes32 poolId, address user, uint128 existingLiquidity) private returns (bool) {
+        /*
+         * During recovery, register the position at its real current liquidity with zero
+         * historical credit. Only later additions should earn points under the replacement ledger.
+         */
         if (existingLiquidity == 0) return true;
         try ledger.positions{ gas: 50_000 }(id) returns (address recordedOwner, bytes32, uint128, uint64, uint256) {
             if (recordedOwner != address(0)) return true;
@@ -337,6 +398,10 @@ contract LootPositionCustody {
     /// @dev Sets both the ERC20 allowance to Permit2 and Permit2's allowance to PositionManager.
     ///      Resets ERC20 allowance to zero first for tokens like USDT that reject non-zero-to-non-zero updates.
     function _approve(ERC20 token, uint128 amount) private {
+        /*
+         * Reset ERC20 allowance to zero before setting `amount` for USDT-style tokens, then mirror
+         * the exact spend limit into Permit2 with the current timestamp expiration.
+         */
         token.safeApprove(address(permit2), 0);
         if (amount != 0) token.safeApprove(address(permit2), amount);
         permit2.approve(address(token), address(positionManager), uint160(amount), uint48(block.timestamp));
@@ -344,6 +409,10 @@ contract LootPositionCustody {
 
     /// @dev Executes a decrease-liquidity or burn action on `PositionManager` and takes both tokens to `recipient`.
     function _remove(PoolKey memory key, uint8 op, bytes memory action, address recipient, uint256 deadline) private {
+        /*
+         * Bundle the removal or burn action with `TAKE_PAIR` so PositionManager settles withdrawn
+         * principal and accrued fees directly to the logical owner without idling in custody.
+         */
         bytes[] memory data = new bytes[](2);
         data[0] = action;
         data[1] = abi.encode(key.currency0, key.currency1, recipient);

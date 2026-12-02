@@ -33,6 +33,10 @@ library GachaEngine {
         pure
         returns (uint16 threshold)
     {
+        /*
+         * Sum pity, streak, and quest reductions, then cap the total reduction before subtracting
+         * from `PITY_THRESHOLD_EPIC_BASE` so subtraction never underflows and Rare stays open.
+         */
         uint256 shift = uint256(pityPoints) * LootJarConstants.PITY_SHIFT_PER_POINT;
         shift += streakShift(currentStreak);
         if (questActive) shift += LootJarConstants.QUEST_SHIFT;
@@ -44,6 +48,9 @@ library GachaEngine {
         // shift is capped at 1,500 above, so this downcast is exact.
         // forge-lint: disable-next-line(unsafe-typecast)
         threshold = LootJarConstants.PITY_THRESHOLD_EPIC_BASE - uint16(shift);
+        /*
+         * Enforce the 7,990 floor independently so Epic odds never exceed 20% or swallow Rare.
+         */
         if (threshold < LootJarConstants.PITY_FLOOR_EPIC_CLAMP) {
             threshold = LootJarConstants.PITY_FLOOR_EPIC_CLAMP;
         }
@@ -52,6 +59,10 @@ library GachaEngine {
     /// @notice Returns the Epic-threshold reduction granted by a streak.
     /// @dev Week-1 (7d), month-1 (30d) and God-tier (60d) breakpoints follow the loyalty ladder.
     function streakShift(uint32 currentStreak) internal pure returns (uint16) {
+        /*
+         * Step through the 60d, 30d, and 7d loyalty tiers in descending order so only the
+         * highest achieved milestone grants an Epic-threshold shift.
+         */
         if (currentStreak >= 60) return 1_200;
         if (currentStreak >= 30) return 1_000;
         if (currentStreak >= 7) return 300;
@@ -60,6 +71,10 @@ library GachaEngine {
 
     /// @notice Returns the pity-accrual multiplier for a streak, in basis points.
     function pityMultiplierBps(uint32 currentStreak) internal pure returns (uint256) {
+        /*
+         * Map streak milestones onto pity-accrual multipliers (2.5x at 60d, 2.0x at 30d, 1.25x at
+         * 7d, 1.0x baseline) so consistent daily users recover Epic odds faster after Common runs.
+         */
         if (currentStreak >= 60) return 25_000;
         if (currentStreak >= 30) return 20_000;
         if (currentStreak >= 7) return 12_500;
@@ -79,12 +94,20 @@ library GachaEngine {
         pure
         returns (uint16 increment)
     {
+        /*
+         * Require at least one full `baseVolumeUnit` of executed notional so repeated sub-unit
+         * trades earn zero points, then apply the 2x quest boost and streak multiplier with a
+         * 1-point minimum floor once a full unit was traded.
+         */
         if (baseVolumeUnit == 0) return 0;
         uint256 units = notionalUsdc / uint256(baseVolumeUnit);
         if (units == 0) return 0;
         if (questActive) units *= 2;
         units = (units * pityMultiplierBps(currentStreak)) / LootJarConstants.BPS;
         if (units == 0) units = 1;
+        /*
+         * Saturate at `type(uint16).max` before narrowing; the hook enforces `PITY_CAP` afterwards.
+         */
         if (units > type(uint16).max) units = type(uint16).max;
         // units is explicitly capped at the uint16 maximum above.
         // forge-lint: disable-next-line(unsafe-typecast)
@@ -95,6 +118,10 @@ library GachaEngine {
     /// @param outcome Uniform outcome in [0, 9999].
     /// @param epicThreshold Effective Epic threshold in [7990, 9490].
     function resolveTier(uint16 outcome, uint16 epicThreshold) internal pure returns (uint8 tier) {
+        /*
+         * Resolve the highest outcome bands first so Legendary cannot be swallowed by a shifted
+         * Epic boundary. Rare remains reachable below the clamped Epic threshold.
+         */
         if (outcome >= LootJarConstants.LEGENDARY_START) return LootJarConstants.TIER_LEGENDARY;
         if (outcome >= epicThreshold) return LootJarConstants.TIER_EPIC;
         if (outcome >= LootJarConstants.RARE_START) return LootJarConstants.TIER_RARE;

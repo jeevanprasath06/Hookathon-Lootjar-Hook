@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **LootJar** (2958 symbols, 4230 relationships, 179 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **LootJar** (2919 symbols, 4195 relationships, 179 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
 
@@ -29,17 +29,6 @@ This project is indexed by GitNexus as **LootJar** (2958 symbols, 4230 relations
 | `gitnexus://repo/LootJar/processes` | All execution flows |
 | `gitnexus://repo/LootJar/process/{name}` | Step-by-step execution trace |
 
-## CLI
-
-| Task | Read this skill file |
-|------|---------------------|
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
-
 <!-- gitnexus:end -->
 
 ## graphify
@@ -58,7 +47,6 @@ Rules:
 ## Repository layout
 
 - `contracts/` — Foundry project for the Uniswap v4 hook. See `contracts/AGENTS.md`.
-- `frontend/` — React + Vite dApp. See `frontend/AGENTS.md`.
 - `modules/` — per-engine specs and threat matrix (see `modules/README.md`).
 - `docs/PARAMETERS.md` — authoritative canonical parameters and validation gates.
 - `docs/LOOTJAR_SPEC.md` — canonical product spec.
@@ -73,7 +61,6 @@ Rules:
 
 ```bash
 cd contracts && forge build && forge test -vvv
-cd frontend && npm install && npm run build
 ```
 
 ## Economic Viability & Agent Directives

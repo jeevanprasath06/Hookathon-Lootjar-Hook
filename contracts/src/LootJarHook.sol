@@ -266,6 +266,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         Currency _usdc,
         uint128 _defaultMinSwapUSD
     ) ImmutableState(_poolManager) {
+        /*
+         * Reject zero addresses, zero min-swap thresholds, non-6-decimal USDC tokens, and
+         * deployment addresses whose lowest 14 bits do not match the exact 0x2AC4 hook mask.
+         */
         if (address(_tokenJar) == address(0) || _owner == address(0) || Currency.unwrap(_usdc) == address(0)) revert ZeroAddress();
         if (_defaultMinSwapUSD == 0) revert ZeroNotional();
         if (IERC20Metadata(Currency.unwrap(_usdc)).decimals() != 6) revert InvalidUsdcDecimals();
@@ -273,6 +277,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             revert InvalidHookAddress();
         }
 
+        /*
+         * Bind immutable protocol actors and deploy paired stateless math and generation-based
+         * surcharge accounting helpers bound exclusively to this hook and TokenJar.
+         */
         tokenJar = _tokenJar;
         owner = _owner;
         usdc = _usdc;
@@ -287,6 +295,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Rejects zero and values above `MAX_LOCK_BLOCKS` with one underflow comparison.
     function _validateLockBlocks(uint32 lockBlocks) private pure {
+        /*
+         * Use unsigned underflow on `lockBlocks - 1` so both `0` (wraps to `uint32.max`) and any
+         * value above `MAX_LOCK_BLOCKS` revert in a single comparison.
+         */
         unchecked {
             if (lockBlocks - 1 >= MAX_LOCK_BLOCKS) revert InvalidLockBlocks();
         }
@@ -313,6 +325,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         external
         onlyOwner
     {
+        /*
+         * Enforce hook identity, dynamic-fee flag, non-zero curator, valid tick bounds, non-native
+         * ERC20 legs (TokenJar has no native receive path), and explicit bounded anti-JIT lock.
+         */
         if (address(key.hooks) != address(this)) revert InvalidPoolKey();
         if (!LPFeeLibrary.isDynamicFee(key.fee)) revert DynamicFeeRequired();
         if (curator == address(0)) revert ZeroAddress();
@@ -328,6 +344,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
         (uint8 tier,) = PricingLib.classify(key, usdc);
 
+        /*
+         * Apply default swap threshold and explicit `lockBlocks` only on first authorization so
+         * re-authorizing a pool preserves its existing lock. Direct-USDC pairs enter Tier 1;
+         * non-USDC pairs stay `TIER_DISQUALIFIED` until `setPoolPricing` binds a benchmark.
+         */
         cfg.authorized = true;
         cfg.curator = curator;
         cfg.targetTick = initialTargetTick;
@@ -342,23 +363,28 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             cfg.baseTokenIndex = 0;
             cfg.benchmarkPoolId = PoolId.wrap(bytes32(0));
         }
-        // Non-USDC fresh pools keep the zero default (TIER_DISQUALIFIED) until the owner
-        // registers a Tier 2/3 route with `setPoolPricing`.
 
         emit PoolAuthorized(poolId, curator, initialTargetTick);
     }
 
     /// @inheritdoc ILootJarHook
     function setTargetTick(PoolId poolId, int24 newTargetTick) external {
+        /*
+         * Enforce pool authorization, curator identity, and the 30-minute rebalance cooldown so
+         * curators cannot flip the quest direction within one TWAP window.
+         */
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
         if (msg.sender != cfg.curator) revert Unauthorized();
-        // A 30-minute cooldown is immune to ~12s validator timestamp drift.
         // forge-lint: disable-next-line(block-timestamp)
         if (block.timestamp < uint256(cfg.lastRebalanceTime) + uint256(TWAP_PERIOD)) {
             revert CooldownActive();
         }
 
+        /*
+         * Clamp `newTargetTick` to Uniswap v4 tick limits and enforce the ±500-tick per-update
+         * slew cap before persisting the new target and advancing `lastRebalanceTime`.
+         */
         if (newTargetTick < TickMath.MIN_TICK || newTargetTick > TickMath.MAX_TICK) revert InvalidTick();
         int24 oldTick = cfg.targetTick;
         int256 delta = int256(newTargetTick) - int256(oldTick);
@@ -383,6 +409,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         PoolKey calldata benchmarkKey,
         Currency baseToken
     ) external onlyOwner {
+        /*
+         * Validate that `baseToken` belongs to the target pool without being the quote anchor
+         * itself, and verify `benchmarkKey` pairs `baseToken` at `baseTokenIndex` with USDC
+         * (Tier 2) or canonical WETH (Tier 3) so a route cannot invert or zero tax metering.
+         */
         PoolId poolId = key.toId();
 
         if (pricingTier == LootJarConstants.TIER_ANCHOR_USD || pricingTier == LootJarConstants.TIER_ANCHOR_WETH) {
@@ -391,7 +422,6 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             address bench1 = Currency.unwrap(benchmarkKey.currency1);
             if (base == address(0)) revert BaseTokenRequired();
             if (bench0 == address(0) || bench1 == address(0)) revert InvalidPoolKey();
-            // The base token must be one of the target pool's tokens and cannot be the quote anchor itself.
             if (base != Currency.unwrap(key.currency0) && base != Currency.unwrap(key.currency1)) {
                 revert InvalidBaseToken();
             }
@@ -400,7 +430,6 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
                 revert InvalidBaseToken();
             }
 
-            // Confirm the benchmark pool pairs `baseToken` at `baseTokenIndex` with the tier's anchor (USDC or WETH).
             address benchmarkBase = baseTokenIndex == 0 ? bench0 : bench1;
             address benchmarkOther = baseTokenIndex == 0 ? bench1 : bench0;
             if (benchmarkBase != base) revert InvalidBaseToken();
@@ -423,6 +452,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         PoolId benchmarkPoolId,
         Currency baseToken
     ) private {
+        /*
+         * Validate authorized pool, tier bounds, and side index, clearing `baseToken` on
+         * non-anchored tiers before stamping `lastVerifiedBlock` and storing the route.
+         */
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
         if (pricingTier > LootJarConstants.TIER_ANCHOR_WETH) revert InvalidPricingTier();
@@ -434,14 +467,12 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             if (baseToken == usdc) revert InvalidBaseToken();
             if (pricingTier == LootJarConstants.TIER_ANCHOR_WETH && baseToken == weth) revert InvalidBaseToken();
         } else {
-            // Non-anchored tiers (Direct USD or Disqualified) do not use an external base token.
             baseToken = Currency.wrap(address(0));
         }
 
         cfg.pricingTier = pricingTier;
         cfg.baseTokenIndex = baseTokenIndex;
         cfg.benchmarkPoolId = benchmarkPoolId;
-        // Record verification block so downstream tooling can audit when pricing was last reviewed.
         cfg.lastVerifiedBlock = uint48(block.number);
         poolBaseToken[poolId] = baseToken;
         emit PoolPricingUpdated(poolId, pricingTier, baseTokenIndex, benchmarkPoolId);
@@ -459,6 +490,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Accepted stable-pool dependency: this bounded setter does not classify correlated
     ///      assets. Governance must preserve the reviewed 100-block setting for stable pairs.
     function setPoolLockBlocks(PoolId poolId, uint32 lockBlocks) external onlyOwner {
+        /*
+         * Enforce `[1, MAX_LOCK_BLOCKS]` bounds on lock updates for authorized pools so
+         * governance can maintain stable-pair protection without indefinitely locking LP exits.
+         */
         _validateLockBlocks(lockBlocks);
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
@@ -468,6 +503,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @inheritdoc ILootJarHook
     function setPoolMinQualifyingSwap(PoolId poolId, uint128 minQualifyingSwap) external onlyOwner {
+        /*
+         * Require a nonzero threshold on an authorized pool so dust trades cannot be enabled to
+         * farm rolls or grief commitment storage.
+         */
         if (minQualifyingSwap == 0) revert ZeroNotional();
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
@@ -477,6 +516,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @notice Binds a custody contract once; unrelated liquidity routers remain permissionless.
     function setPityCustody(address custody) external onlyOwner {
+        /*
+         * Enforce one-shot custody binding to a contract that points back to this hook, keeping
+         * LP pity bonuses anchored to the immutable custody deployment.
+         */
         if (pityCustody != address(0) || custody == address(0) || ILpBonusCustody(custody).hook() != address(this)) {
             revert InvalidPoolKey();
         }
@@ -485,6 +528,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @inheritdoc ILootJarHook
     function setWethUsdcPool(PoolKey calldata key) external onlyOwner {
+        /*
+         * Verify the pool pairs canonical USDC with a non-zero WETH token and preserve the
+         * already-bound WETH address if re-registered, preventing Tier 3 anchor drift.
+         */
         address currency0 = Currency.unwrap(key.currency0);
         address currency1 = Currency.unwrap(key.currency1);
         address canonicalUsdc = Currency.unwrap(usdc);
@@ -517,15 +564,20 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         onlyPoolManagerCallback
         returns (bytes4)
     {
-        // Only the hook owner may initialize an authorized pool so a third party cannot front-run
-        // the initial sqrtPriceX96 or seed TWAP at a manipulated tick.
+        /*
+         * Restrict pool initialization to the hook owner on an authorized dynamic-fee key so a
+         * third party cannot front-run the opening `sqrtPriceX96` or seed TWAP at a skewed tick.
+         */
         if (sender != owner) revert Unauthorized();
         PoolId poolId = key.toId();
         if (!poolConfigs[poolId].authorized) revert PoolNotAuthorized();
         if (!LPFeeLibrary.isDynamicFee(key.fee)) revert DynamicFeeRequired();
         if (address(key.hooks) != address(this)) revert InvalidPoolKey();
 
-        // Seed the TWAP oracle at the initialization tick so the window begins immediately.
+        /*
+         * Convert the opening Q64.96 price externally and seed the 30-minute TWAP window from
+         * the actual initialization tick rather than the curator's target tick.
+         */
         int24 initialTick = decayMathHelper.initialTick(sqrtPriceX96);
         TwapOracle.seed(_twapStates[poolId], initialTick, uint48(block.timestamp));
 
@@ -554,13 +606,19 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         ModifyLiquidityParams calldata params,
         bytes calldata
     ) external onlyPoolManagerCallback returns (bytes4) {
+        /*
+         * Require an authorized pool, and return early on zero-delta calls (such as fee collection)
+         * so non-capital operations never refresh the anti-JIT withdrawal timer.
+         */
         PoolId poolId = key.toId();
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
-        // Zero-delta calls (e.g., fee collection) do not add liquidity and should not reset the lock.
         if (params.liquidityDelta <= 0) return IHooks.beforeAddLiquidity.selector;
 
-        // Key the lock by callback sender, pool, tick range, and salt so top-ups refresh the block timer.
+        /*
+         * Hash the callback sender, pool ID, tick range, and salt into the canonical position key
+         * and stamp the current block so fresh top-ups also wait out the full lock.
+         */
         bytes32 positionId_ = AntiJITLib.positionId(sender, poolId, params.tickLower, params.tickUpper, params.salt);
         AntiJITLib.recordDeposit(positionDepositBlock, positionId_, uint48(block.number));
         emit PositionLocked(positionId_, sender, uint48(block.number), cfg.lockBlocks);
@@ -605,11 +663,14 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         ModifyLiquidityParams calldata params,
         bytes calldata
     ) external view onlyPoolManagerCallback returns (bytes4) {
+        /*
+         * Verify pool authorization and enforce the per-pool block lock only when `liquidityDelta`
+         * is negative, letting fee-only `decreaseLiquidity(0)` calls succeed inside the lock.
+         */
         PoolId poolId = key.toId();
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
 
-        // Only enforce the block lock when liquidity is actually being withdrawn.
         if (params.liquidityDelta < 0) {
             bytes32 positionId_ = AntiJITLib.positionId(sender, poolId, params.tickLower, params.tickUpper, params.salt);
             AntiJITLib.enforceLock(positionDepositBlock, positionId_, block.number, cfg.lockBlocks);
@@ -635,6 +696,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         onlyPoolManagerCallback
         returns (bytes4, BeforeSwapDelta, uint24)
     {
+        /*
+         * Enforce pool authorization and dynamic-fee mode, then reset the intra-block decay
+         * accumulator whenever execution enters a new block number.
+         */
         PoolId poolId = key.toId();
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
@@ -647,16 +712,18 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             decay.lastTimestamp = uint64(block.timestamp);
         }
 
-        // Snapshot the pre-swap price. The executed notional and the surcharge value are both
-        // measured against this price, so a swap cannot inflate its own reward basis.
+        /*
+         * Snapshot pre-swap `sqrtPriceX96` into transient storage so `afterSwap` values both the
+         * executed tax notional and cash refund basis without post-swap price manipulation.
+         */
         (uint160 sqrtPriceX96, int24 spotTick,,) = poolManager.getSlot0(poolId);
         _tstore(_swapPriceSlot(poolId), uint256(sqrtPriceX96));
 
-        // Quest intent is evaluated against the 30-minute time-weighted average tick.
+        /*
+         * Evaluate quest alignment against the 30-minute TWAP and compute the Tier 1 USDC-depth
+         * reward gate independently of surcharge collection, then pack into EIP-1153 storage.
+         */
         bool quest = _questFor(poolId, params.zeroForOne, cfg.targetTick, spotTick);
-
-        // Direct-USDC pools must have sufficient USD-equivalent depth to be reward-eligible.
-        // This flag gates rewards/cash only; tax settlement is independent of it (F-02).
         bool rewardEligible = cfg.pricingTier != LootJarConstants.TIER_DISQUALIFIED;
         if (rewardEligible && cfg.pricingTier == LootJarConstants.TIER_DIRECT_USD) {
             rewardEligible = _usdcDepth(key, sqrtPriceX96) >= LootJarConstants.MIN_POOL_USD_DEPTH;
@@ -692,6 +759,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         BalanceDelta delta,
         bytes calldata hookData
     ) external onlyPoolManagerCallback nonReentrant returns (bytes4, int128) {
+        /*
+         * Settle the fee and potential reward using the actual pool delta while the PoolManager
+         * unlock is active. The oracle is updated only afterward so the just-executed spot cannot
+         * define its own prior quest signal.
+         */
         int128 hookDelta = _afterSwap(sender, key, params, delta, hookData);
         _updateTwap(key.toId());
         return (IHooks.afterSwap.selector, hookDelta);
@@ -701,6 +773,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///      including disqualified-pricing pools, so a pool can later be promoted to a Tier 2/3
     ///      route with a warm oracle.
     function _updateTwap(PoolId poolId) private {
+        /*
+         * Read the post-swap tick and advance the pool's TWAP accumulator on every authorized swap,
+         * including Tier 0 pools, so a pool starts building oracle history prior to Tier 2/3 promotion.
+         */
         (, int24 postTick,,) = poolManager.getSlot0(poolId);
         TwapOracle.write(_twapStates[poolId], postTick, uint48(block.timestamp));
     }
@@ -708,6 +784,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Returns true when the swap direction moves the 30-minute TWAP toward the target.
     ///      Quests are strictly disabled until the pool has accumulated a full 30-minute TWAP window.
     function _questFor(PoolId poolId, bool zeroForOne, int24 target, int24 spotTick) private view returns (bool) {
+        /*
+         * Require a full 30-minute elapsed TWAP window before activating quest boosts, then check
+         * whether `zeroForOne` pushes the average tick toward the curator's `target`.
+         */
         if (!TwapOracle.hasFullWindow(_twapStates[poolId], uint48(block.timestamp), TWAP_PERIOD)) {
             return false;
         }
@@ -723,6 +803,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         BalanceDelta delta,
         bytes calldata hookData
     ) private returns (int128 hookDelta) {
+        /*
+         * Load the transient `beforeSwap` snapshot (`startVolume`, quest, rewardEligible) and
+         * settle the executed-volume surcharge before running any reward-eligibility branches.
+         */
         PoolId poolId = key.toId();
         PoolConfig storage cfg = poolConfigs[poolId];
         if (!cfg.authorized) revert PoolNotAuthorized();
@@ -734,9 +818,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             key, poolId, params, delta, cfg, data.startVolume, preSqrtPriceX96, data.rewardEligible
         );
 
-        // Tax settlement no longer returns early on a reward depth failure (F-02). A swap that
-        // earns no reward still advances volume and pays the surcharge; only this reward branch
-        // is gated. A zero-marginal-surcharge swap still earns XP/streak/pity with zero cash.
+        /*
+         * Trigger gacha commitment only once the liquidity-gated `rewardNotional` clears
+         * `minQualifyingSwap`; zero-surcharge eligible trades still accrue XP, streak, and pity.
+         */
         if (out.rewardNotional >= cfg.minQualifyingSwap) {
             _processLoot(sender, poolId, out.rewardNotional, out.surchargeUsdc, data.quest, delta, hookData);
         }
@@ -764,6 +849,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         uint160 preSqrtPriceX96,
         bool rewardEligible
     ) private returns (SwapOutcome memory out) {
+        /*
+         * The executed notional advances the decay curve even when the average surcharge reaches
+         * zero. Reward eligibility survives that zero-pip interval, while cash value still depends
+         * on actual collection.
+         */
         // Advance block volume and compute the integral surcharge rate from the executed delta.
         VolumeBasis memory basis = _advanceVolume(
             key, poolId, params, delta, cfg, startVolume, preSqrtPriceX96, rewardEligible
@@ -791,6 +881,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         BalanceDelta delta,
         SettleFrame memory frame
     ) private returns (uint256 collected, uint256 surchargeUsdc) {
+        /*
+         * Cash eligibility combines the already-computed reward basis with the pre-to-post price
+         * impact check. Tax settlement remains active when either cash condition fails.
+         */
         SettleData memory settle = SettleData({
             pips: frame.pips,
             notional: frame.taxNotional,
@@ -813,15 +907,20 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         uint160 preSqrtPriceX96,
         bool rewardEligible
     ) private returns (VolumeBasis memory basis) {
-        // Tier 1 never reads the WETH/USDC context; use the minimal frame to avoid SLOADs.
+        /*
+         * Select the minimal direct context for Tier 1 (avoiding WETH/USDC SLOADs) or the full
+         * context for Tier 2/3, then meter the executed delta independently of reward depth gates.
+         */
         PricingLib.PricingContext memory ctx =
             cfg.pricingTier == LootJarConstants.TIER_DIRECT_USD ? _pricingContextDirect() : _pricingContext();
         SwapTaxLib.Route memory route = _route(cfg, poolId);
         uint256 notional = SwapTaxLib.taxNotionalUsdc(ctx, key, params, delta, route, preSqrtPriceX96);
         if (notional == 0) return basis;
 
-        // The notional is capped to the uint128 volume domain before it enters `blockVolume`.
-        // The false-branch cast is exact because the ternary bounds it to the uint128 maximum.
+        /*
+         * Saturate both `taxNotional` and `blockVolume` at `uint128.max`, integrate the continuous
+         * decay rate over `[startVolume, v2_]`, persist `blockVolume`, and derive reward notional.
+         */
         // forge-lint: disable-next-line(unsafe-typecast)
         basis.taxNotional = notional > type(uint128).max ? type(uint128).max : uint128(notional);
         uint256 v2 = uint256(startVolume) + uint256(basis.taxNotional);
@@ -836,6 +935,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Packs the immutable pricing route into one memory pointer for the stack-limited hook.
     function _route(PoolConfig storage cfg, PoolId poolId) private view returns (SwapTaxLib.Route memory route) {
+        /*
+         * Materialize the stored route once for the tax library. A direct or disqualified pool
+         * carries no external base token, while anchor tiers use the owner-bound token.
+         */
         route = SwapTaxLib.Route({
             pricingTier: cfg.pricingTier,
             baseTokenIndex: cfg.baseTokenIndex,
@@ -868,6 +971,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         BalanceDelta delta,
         SettleData memory settle
     ) private returns (uint256 collected, uint256 surchargeUsdc) {
+        /*
+         * Compute the surcharge in the swap's unspecified currency (`int128` hook return delta
+         * always settles the unspecified token) and bound it to the positive `int128` domain.
+         */
         bool unspecifiedIsCurrency0 = (params.amountSpecified < 0) != params.zeroForOne;
         Currency unspecified = unspecifiedIsCurrency0 ? key.currency0 : key.currency1;
         int128 unspecifiedDelta = unspecifiedIsCurrency0 ? delta.amount0() : delta.amount1();
@@ -877,13 +984,19 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         if (requested > uint256(uint128(type(int128).max))) revert SurchargeTooLarge();
         if (requested == 0) return (0, 0);
 
+        /*
+         * Guard against draining shared PoolManager reserves on nonstandard settlement flows by
+         * skipping the `take` (emitting `SurchargeSkipped`) if PoolManager holds less than `requested`.
+         */
         if (unspecified.balanceOf(address(poolManager)) < requested) {
-            // Accepted RT-A2: skip the take when PoolManager cannot cover it. Volume has already
-            // advanced, so operators must monitor these events and nonstandard settlement paths.
             emit SurchargeSkipped(poolId, Currency.unwrap(unspecified), requested);
             return (0, 0);
         }
 
+        /*
+         * Pull the surcharge directly into TokenJar inside the active unlock, log USDC-paired pool
+         * contributions in `SurchargeAccounting`, and compute the gated USDC cash basis.
+         */
         poolManager.take(unspecified, address(tokenJar), requested);
         collected = requested;
         if (key.currency0 == usdc || key.currency1 == usdc) {
@@ -905,10 +1018,18 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         uint256 collected,
         SettleData memory settle
     ) private view returns (uint256) {
+        /*
+         * Value only the token actually collected, and only when reward and impact gates permit
+         * cash. The pre-swap price prevents a trade from pricing its own surcharge at its moved
+         * spot.
+         */
         if (!settle.cashEligible) return 0;
         PoolConfig storage cfg = poolConfigs[poolId];
+        /*
+         * Route direct-USDC pools to the single-hop spot valuator to avoid benchmark SLOADs;
+         * delegate Tier 2/3 pools to the configured anchor path.
+         */
         if (cfg.pricingTier == LootJarConstants.TIER_DIRECT_USD) {
-            // Fast path: no benchmark context SLOADs for the common USDC pool.
             return PricingLib.valueInUsdcAtPrice(key, unspecified, collected, usdc, settle.preSqrtPriceX96);
         }
         return _valueAnchoredSurcharge(key, poolId, unspecified, collected, settle);
@@ -922,6 +1043,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         uint256 collected,
         SettleData memory settle
     ) private view returns (uint256) {
+        /*
+         * Use the configured benchmark path for the collected token rather than the target pool
+         * spot. Unsupported or illiquid routes must not manufacture a USDC cash basis.
+         */
         PoolConfig storage cfg = poolConfigs[poolId];
         return PricingLib.valueCollectedInUsdc(
             _pricingContext(),
@@ -970,6 +1095,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @custom:solvency-proof `lootVaultUsdc + curatedLpReserveUsdc + reservedForClaims` is invariant
     ///         equal to `totalUsdcReceived - totalUsdcPaidOut - totalUsdcDonated`.
     function syncUsdc() external nonReentrant {
+        /*
+         * Cumulative receipts add current balance to amounts already paid or donated. This
+         * reconstructs total inflow after outflows and prevents repeated sync calls from crediting
+         * the same USDC twice.
+         */
         uint256 currentBalance = usdc.balanceOf(address(this));
         uint256 cumulativeReceived = currentBalance + totalUsdcPaidOut + totalUsdcDonated;
         if (cumulativeReceived <= totalUsdcReceived) return;
@@ -1015,6 +1145,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     function donateTrackedLpReserve(PoolKey calldata key, uint256 amount, uint256 saleId, address[] calldata tokens)
         external onlyOwner nonReentrant
     {
+        /*
+         * Consume the selected release records before donating so the allocation cannot be reused.
+         * Both operations share one transaction; a failed pool donation reverts the record
+         * consumption.
+         */
         surchargeAccounting.consume(saleId, PoolId.unwrap(key.toId()), tokens, amount);
         _donateLpReserve(key, amount);
     }
@@ -1022,9 +1157,12 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Donates `amount` of USDC from `curatedLpReserveUsdc` to in-range LPs via `PoolManager.unlock`.
     ///      Ensures the donation never encroaches on USDC earmarked for active TokenJar sale budgets.
     function _donateLpReserve(PoolKey calldata key, uint256 amount) private {
+        /*
+         * Verify no callback is pending, reserve funds exclude outstanding TokenJar release
+         * budgets, and the target pool is an authorized USDC-paired pool attached to this hook.
+         */
         if (_pendingDonationHash != bytes32(0)) revert Reentrancy();
         if (amount == 0) revert ZeroNotional();
-        // Reserve must cover any outstanding TokenJar sale commitments before donating.
         uint256 heldForSales = surchargeAccounting.outstandingBudget();
         if (heldForSales > curatedLpReserveUsdc || amount > curatedLpReserveUsdc - heldForSales) {
             revert TreasuryInsolvent();
@@ -1036,14 +1174,16 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
                 && Currency.unwrap(key.currency1) != Currency.unwrap(usdc)
         ) revert InvalidPoolKey();
 
+        /*
+         * Debit reserve and record outflow before opening the PoolManager unlock, binding
+         * `unlockCallback` via `_pendingDonationHash` and confirming the hash was consumed.
+         */
         curatedLpReserveUsdc -= amount;
         totalUsdcDonated += amount;
 
-        // Authorize the upcoming `unlockCallback` by committing to the exact payload hash.
         bytes memory data = abi.encode(key, amount);
         _pendingDonationHash = keccak256(data);
         poolManager.unlock(data);
-        // `unlockCallback` clears `_pendingDonationHash`; if it remains non-zero, settlement failed.
         if (_pendingDonationHash != bytes32(0)) revert DonationFailed();
 
         emit LpReserveDonated(key.toId(), amount);
@@ -1054,18 +1194,24 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///      The outer donation entrypoint holds the reentrancy guard, and only PoolManager may
     ///      call back with the exact pending donation payload hash.
     function unlockCallback(bytes calldata data) external onlyPoolManagerCallback returns (bytes memory) {
-        // Verify the callback matches the exact pending donation payload and consume it once.
+        /*
+         * Authenticate the exact encoded donation payload against `_pendingDonationHash` and clear
+         * the hash immediately so the callback cannot be re-entered or replayed.
+         */
         bytes32 expected = _pendingDonationHash;
         if (expected == bytes32(0) || keccak256(data) != expected) revert Unauthorized();
         _pendingDonationHash = bytes32(0);
 
+        /*
+         * Decode the target pool and USDC amount, verify USDC membership, then donate exclusively
+         * on the USDC side and settle the exact PoolManager delta.
+         */
         (PoolKey memory key, uint256 amount) = abi.decode(data, (PoolKey, uint256));
         if (
             Currency.unwrap(key.currency0) != Currency.unwrap(usdc)
                 && Currency.unwrap(key.currency1) != Currency.unwrap(usdc)
         ) revert InvalidPoolKey();
 
-        // Donate strictly on the USDC side of the pool, then sync/transfer/settle the exact delta.
         bool usdcIsCurrency0 = key.currency0 == usdc;
         uint256 amount0 = usdcIsCurrency0 ? amount : 0;
         uint256 amount1 = usdcIsCurrency0 ? 0 : amount;
@@ -1082,6 +1228,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Transfers all accrued `claimableUsdc` for `user` and updates treasury accounting
     ///      before the external ERC20 transfer (checks-effects-interactions).
     function _claim(address user) private {
+        /*
+         * Zero the claim and decrement reserved funds before the external token transfer.
+         * Cumulative paid-out accounting keeps future sync operations from counting this
+         * withdrawal as new inflow.
+         */
         uint256 amount = claimableUsdc[user];
         if (amount == 0) revert NothingToClaim();
         if (amount > reservedForClaims) revert TreasuryInsolvent();
@@ -1118,16 +1269,21 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///      Accepted expiry/entropy limits: after 256 blocks the commitment cannot be resolved,
     ///      and the committing block producer can influence the hash used for the roll.
     function claimRoll(uint256 commitmentId) external nonReentrant {
+        /*
+         * Verify the commitment exists, has not yet been settled, and falls strictly inside the
+         * `[commitBlock + 1, commitBlock + 256]` EVM `blockhash` window, then mark claimed first.
+         */
         RollCommitment storage commitment = rollCommitments[commitmentId];
         if (commitment.user == address(0) || commitment.claimed) revert InvalidCommitment();
-        // Must wait at least one block for `blockhash(commitBlock)` and claim within the 256-block EVM window.
         if (block.number <= commitment.commitBlock) revert ClaimTooSoon();
         if (block.number > uint256(commitment.commitBlock) + 256) revert CommitmentExpired();
 
-        // Mark claimed before settling to prevent double-claims.
         commitment.claimed = true;
 
-        // Derive deterministic roll entropy from the commit block's hash and unique commitment fields.
+        /*
+         * Hash the fixed `blockhash(commitBlock)` with the user, commitment ID, user nonce, and
+         * pool ID so waiting for a favorable claim block cannot alter the roll outcome.
+         */
         uint16 roll = GachaEngine.roll(
             uint256(
                 keccak256(
@@ -1142,6 +1298,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             )
         );
 
+        /*
+         * Rehydrate the committed streak and threshold snapshot into memory, delete auxiliary
+         * streak storage, and settle the tier transition and vault-capped USDC credit.
+         */
         UserStreak storage streak = userStreaks[commitment.user];
         LootContext memory ctx = LootContext({
             user: commitment.user,
@@ -1152,7 +1312,6 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             threshold: commitment.epicThreshold,
             rewardStreak: _commitmentStreak[commitmentId]
         });
-        // Clear auxiliary streak storage once copied into memory.
         delete _commitmentStreak[commitmentId];
         (uint8 tier, uint256 paid) = _settleRoll(ctx, roll, streak);
 
@@ -1181,12 +1340,12 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         BalanceDelta,
         bytes calldata hookData
     ) private {
+        /*
+         * Resolve the beneficiary without reverting malformed `hookData` (since tax is settled),
+         * and authenticate via `tx.origin` so third-party calls cannot wipe streaks or claim LP boost.
+         */
         (address user, bool explicitUser) = _attributedUser(sender, hookData);
-        // A missing, malformed, or unauthenticated beneficiary must never break the swap.
-        // Tax and volume have already been settled; only the reward path is skipped.
         if (user == address(0)) return;
-        // With explicit hookData, only the transaction origin can authenticate. Without hookData,
-        // the direct-EOA fallback authenticates when the callback sender is the origin.
         bool authenticated = explicitUser ? (user == tx.origin) : (sender == tx.origin);
 
         UserStreak storage streak = userStreaks[user];
@@ -1197,6 +1356,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             meta.accumulatedXP += 1;
         }
 
+        /*
+         * Zero expired streak/pity for this roll when an unauthenticated caller skipped reset,
+         * and add authenticated custody LP bonus points up to `PITY_CAP` in a gas-bounded try/catch.
+         */
         bool expired = streak.lastActiveTimestamp != 0
             && block.timestamp / 86400 > uint256(streak.lastActiveTimestamp) / 86400 + 1;
         uint32 rewardStreak = expired ? 0 : streak.currentStreak;
@@ -1209,6 +1372,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             } catch {}
         }
 
+        /*
+         * Snapshot the effective Epic threshold and commit the roll to block N so it resolves
+         * deterministically from `blockhash(N)` in `[N+1, N+256]`.
+         */
         LootContext memory ctx = LootContext({
             user: user,
             poolId: poolId,
@@ -1226,13 +1393,16 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Commit path for smart-contract senders. The roll uses the fixed commit-block hash and is
     ///      claimable in [N+1, N+256], so waiting for favorable entropy cannot change the outcome.
     function _commitRoll(LootContext memory ctx) private {
+        /*
+         * Allocate a sequential commitment ID and snapshot threshold, surcharge basis, block
+         * number, and streak before bumping the user's nonce so later swaps cannot alter odds.
+         */
         UserMeta storage meta = userMetas[ctx.user];
         uint256 commitmentId = nextCommitmentId;
         unchecked {
             nextCommitmentId = commitmentId + 1;
         }
 
-        // Snapshot threshold, streak, and surcharge at commit time so later state changes cannot alter odds.
         rollCommitments[commitmentId] = RollCommitment({
             user: ctx.user,
             surchargeUsdc: uint96(ctx.surchargeUsdc > type(uint96).max ? type(uint96).max : ctx.surchargeUsdc),
@@ -1257,16 +1427,18 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         private
         returns (uint8 tier, uint256 paid)
     {
+        /*
+         * Map the roll against the snapshotted Epic threshold: Common accrues pity without cash,
+         * Rare refunds 50% of surcharge, and Epic/Legendary compute bounded payouts and reset pity.
+         */
         tier = GachaEngine.resolveTier(roll, ctx.threshold);
         uint256 payout;
 
         if (tier == LootJarConstants.TIER_COMMON) {
-            // Common rolls pay no USDC; instead they accumulate pity toward the next Epic roll.
             _addPity(streak, ctx.notional, ctx.quest, ctx.rewardStreak);
         } else if (tier == LootJarConstants.TIER_RARE) {
             payout = LootVaultLib.rarePayout(ctx.surchargeUsdc);
         } else if (tier == LootJarConstants.TIER_EPIC) {
-            // Epic and Legendary hits reset accumulated pity back to zero.
             payout = decayMathHelper.epicPayout(ctx.surchargeUsdc, ctx.threshold);
             streak.pityPoints = 0;
         } else {
@@ -1274,7 +1446,9 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             streak.pityPoints = 0;
         }
 
-        // Cap and reserve payout from `lootVaultUsdc` into `claimableUsdc`.
+        /*
+         * Cap the payout by available `lootVaultUsdc` and move it into `claimableUsdc`.
+         */
         paid = _creditPayout(ctx.user, payout);
         emit GachaRolled(
             ctx.user, ctx.poolId, tier, roll, paid, ctx.surchargeUsdc, streak.currentStreak, streak.pityPoints
@@ -1286,6 +1460,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///         amount added to `claimableUsdc` and `reservedForClaims`, so no claim can exceed the
     ///         USDC actually received and not yet donated.
     function _creditPayout(address user, uint256 payout) private returns (uint256 paid) {
+        /*
+         * Move only the vault-capped amount into the user claim and matching reserve. This is an
+         * accounting transfer inside the hook, not an immediate USDC payment.
+         */
         if (payout == 0 || user == address(0)) return 0;
         uint256 vault = lootVaultUsdc;
         paid = LootVaultLib.capToVault(payout, vault);
@@ -1302,6 +1480,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Adds trade-weighted pity points to `streak.pityPoints`, capped at `PITY_CAP`.
     function _addPity(UserStreak storage streak, uint128 notional, bool quest, uint32 rewardStreak) private {
+        /*
+         * Compute notional-weighted pity accrual via the external helper and clamp the total to
+         * `PITY_CAP` so swap pity remains bounded.
+         */
         uint16 increment = decayMathHelper.pityIncrement(notional, BASE_VOLUME_UNIT, rewardStreak, quest);
         uint256 next = uint256(streak.pityPoints) + uint256(increment);
         streak.pityPoints = uint16(next > PITY_CAP ? PITY_CAP : next);
@@ -1311,6 +1493,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///      expired streak. A third-party swap can advance an active streak but never revive or wipe
     ///      an expired one.
     function _updateStreak(UserStreak storage streak, bool authenticated) private {
+        /*
+         * Initialize first-time traders at streak 1; otherwise compare UTC day numbers to refresh
+         * same-day swaps, increment consecutive-day swaps, or reset missed days only if authenticated.
+         */
         uint64 nowTimestamp = uint64(block.timestamp);
         if (streak.lastActiveTimestamp == 0) {
             streak.lastActiveTimestamp = nowTimestamp;
@@ -1335,11 +1521,14 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
             streak.pityPoints = 0;
             streak.lastActiveTimestamp = nowTimestamp;
         }
-        // currentDay < lastDay is a clock anomaly; state is deliberately left untouched.
     }
 
     /// @dev Increments the user's lifetime roll counter, saturating at `type(uint16).max`.
     function _incrementRolls(UserStreak storage streak) private {
+        /*
+         * Saturate lifetime rolls at `uint16.max` so high-frequency traders never overflow the
+         * packed `UserStreak` slot.
+         */
         if (streak.totalRolls < type(uint16).max) {
             unchecked {
                 streak.totalRolls += 1;
@@ -1370,12 +1559,19 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @inheritdoc ILootJarHook
     function twapTick(PoolId poolId) external view returns (int24) {
+        /*
+         * Supply the live spot tick as fallback so freshly initialized pools without stored
+         * checkpoints still return an actionable current tick.
+         */
         (, int24 spotTick,,) = poolManager.getSlot0(poolId);
         return TwapOracle.consult(_twapStates[poolId], uint48(block.timestamp), TWAP_PERIOD, spotTick);
     }
 
     /// @inheritdoc ILootJarHook
     function hasTwapWindow(PoolId poolId) external view returns (bool) {
+        /*
+         * Verify elapsed history since the oldest checkpoint covers the full 30-minute window.
+         */
         return TwapOracle.hasFullWindow(_twapStates[poolId], uint48(block.timestamp), TWAP_PERIOD);
     }
 
@@ -1392,16 +1588,23 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
         view
         returns (address user, bool explicitUser)
     {
+        /*
+         * Without ABI-encoded `hookData`, attribute only direct EOA swaps (`sender == tx.origin`)
+         * so a router address is never credited as the loyalty beneficiary.
+         */
         if (hookData.length < 32) {
-            // A router is not a reliable substitute for its user.
             if (hookData.length == 0 && sender == tx.origin) return (sender, false);
             return (address(0), false);
         }
+
+        /*
+         * Read the first 32-byte word via calldata assembly, reject dirty upper bits above
+         * `uint160.max`, and require the decoded user to match either `tx.origin` or `sender`.
+         */
         uint256 encoded;
         assembly ("memory-safe") {
             encoded := calldataload(hookData.offset)
         }
-        // Reject dirty upper bits to enforce canonical ABI address encoding.
         if (encoded > type(uint160).max) return (address(0), false);
         user = address(uint160(encoded));
         if (user == address(0) || user == address(this) || (user != tx.origin && user != sender)) {
@@ -1412,6 +1615,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Absolute value of an int128 without overflowing at `type(int128).min`.
     function _absInt128(int128 value) private pure returns (uint256) {
+        /*
+         * Negate `value + 1` in `unchecked` and add 1 outside so `type(int128).min` produces its
+         * exact unsigned magnitude without signed overflow.
+         */
         // forge-lint: disable-next-line(unsafe-typecast)
         if (value >= 0) return uint256(uint128(value));
         unchecked {
@@ -1422,6 +1629,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Builds the full `PricingLib.PricingContext` including the WETH/USDC benchmark route.
     function _pricingContext() private view returns (PricingLib.PricingContext memory) {
+        /*
+         * Pass the same PoolManager, currencies, anchor key, and liquidity floor to every pricing
+         * path. Centralizing this context avoids inconsistent benchmark selection.
+         */
         return PricingLib.PricingContext({
             manager: poolManager,
             usdc: usdc,
@@ -1442,6 +1653,11 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     ///      the position's total value: the other side is ignored, so concentrated positions cannot
     ///      overstate their depth. Non-USDC pools return `max` and rely on the benchmark route guard.
     function _usdcDepth(PoolKey calldata key, uint160 sqrtPriceX96) private view returns (uint256) {
+        /*
+         * Measure only the USDC-side virtual reserve (`L / sqrtP` if USDC is currency0, `L * sqrtP`
+         * if currency1) as a conservative lower bound; non-USDC pools delegate depth gating to
+         * their configured benchmark route.
+         */
         if (sqrtPriceX96 == 0) return 0;
         uint128 liquidity = poolManager.getLiquidity(key.toId());
         if (key.currency0 == usdc) {
@@ -1466,6 +1682,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
     /// @dev Unpacks `SwapTransientData` from transient storage (bits 0..127: `startVolume`,
     ///      bit 128: `quest`, bit 129: `rewardEligible`).
     function _readSwapData(PoolId poolId) private view returns (SwapTransientData memory data) {
+        /*
+         * Unpack `startVolume` (low 128 bits), `quest` (bit 128), and `rewardEligible` (bit 129)
+         * from the single EIP-1153 word written during `beforeSwap`.
+         */
         uint256 packed = _tload(_swapDataSlot(poolId));
         // The 128-bit mask guarantees the cast is exact.
         // forge-lint: disable-next-line(unsafe-typecast)
@@ -1476,6 +1696,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Writes `value` to EIP-1153 transient storage at `slot`.
     function _tstore(bytes32 slot, uint256 value) private {
+        /*
+         * Persist per-transaction swap context in EIP-1153 transient storage to avoid SSTORE gas
+         * while surviving across the `beforeSwap -> afterSwap` callback boundary.
+         */
         assembly ("memory-safe") {
             tstore(slot, value)
         }
@@ -1483,6 +1707,10 @@ contract LootJarHook is ILootJarHook, ImmutableState, IUnlockCallback {
 
     /// @dev Reads a word from EIP-1153 transient storage at `slot`.
     function _tload(bytes32 slot) private view returns (uint256 value) {
+        /*
+         * Retrieve the transient snapshot written earlier in the same PoolManager unlock; reads
+         * zero if no `beforeSwap` populated the slot in this transaction.
+         */
         assembly ("memory-safe") {
             value := tload(slot)
         }

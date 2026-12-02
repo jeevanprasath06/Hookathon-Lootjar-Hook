@@ -55,6 +55,10 @@ contract ExchangeReleaser is IExchangeReleaser {
     /// @param _recipient Receiver of the posted resource (the hook).
     /// @param _threshold Fixed posted price per release.
     constructor(ITokenJar _tokenJar, Currency _resource, address _recipient, uint256 _threshold) {
+        /*
+         * Validate non-zero bindings and posted threshold, then attempt to discover the hook's
+         * immutable SurchargeAccounting contract while remaining backward-compatible with legacy hooks.
+         */
         if (address(_tokenJar) == address(0) || Currency.unwrap(_resource) == address(0) || _recipient == address(0)) {
             revert ZeroAddress();
         }
@@ -67,6 +71,10 @@ contract ExchangeReleaser is IExchangeReleaser {
         try ITrackedReserve(_recipient).surchargeAccounting() returns (SurchargeAccounting configured) {
             found = configured;
         } catch { }
+        /*
+         * If the recipient exposes a SurchargeAccounting ledger, verify it is bound to the exact
+         * same hook, jar, and posted-price USDC resource so budgets cannot be misattributed.
+         */
         if (address(found) != address(0)) {
             if (
                 found.hook() != _recipient || address(found.jar()) != address(_tokenJar)
@@ -78,6 +86,10 @@ contract ExchangeReleaser is IExchangeReleaser {
 
     /// @notice Reports that successful releases synchronize the hook atomically.
     function atomicSyncEnabled() external pure returns (bool) {
+        /*
+         * Advertise atomic post-sale sync support so searchers and tooling know reserve accounting
+         * is updated within the same release transaction.
+         */
         return true;
     }
 
@@ -96,12 +108,19 @@ contract ExchangeReleaser is IExchangeReleaser {
         external
         override
     {
+        /*
+         * Enforce single-entry execution and sequential release nonces so searchers cannot
+         * front-run or replay an already-cleared basket at a stale jar balance.
+         */
         if (_unlocked != 1) revert Reentrancy();
         if (_nonce != nonce) revert InvalidNonce();
         _unlocked = 2;
         nonce++;
 
-        // Earlier direct receipts are synced before measuring this release's LP funding.
+        /*
+         * Flush any prior direct USDC inflows into the hook's 70/30 accounting before opening the
+         * sale, then snapshot `curatedLpReserveUsdc` to isolate net LP funding from this release.
+         */
         IUsdcSync(resourceRecipient).syncUsdc();
         SurchargeAccounting ledger = accounting;
         uint256 saleId;
@@ -111,7 +130,10 @@ contract ExchangeReleaser is IExchangeReleaser {
             reserveBefore = ITrackedReserve(resourceRecipient).curatedLpReserveUsdc();
         }
 
-        // Step 1: Flush any accumulated USDC in TokenJar to `resourceRecipient` and seal its accounting epoch.
+        /*
+         * Step 1: Seal the resource token epoch when non-empty and sweep accumulated jar USDC into
+         * the hook, syncing immediately so flushed USDC enters the 70/30 split before buyer funds.
+         */
         Currency[] memory oneAsset = new Currency[](1);
         oneAsset[0] = resource;
         if (saleId != 0 && resource.balanceOf(address(TOKEN_JAR)) != 0) {
@@ -120,7 +142,10 @@ contract ExchangeReleaser is IExchangeReleaser {
         TOKEN_JAR.release(oneAsset, resourceRecipient);
         IUsdcSync(resourceRecipient).syncUsdc();
 
-        // Step 2: Pull the buyer's fixed USDC `threshold` payment into `resourceRecipient` and measure net LP funding.
+        /*
+         * Step 2: Pull the buyer's fixed USDC threshold into the hook, sync it, and compute the
+         * exact LP reserve increment produced by the combined jar flush and searcher payment.
+         */
         bool transferred =
             IERC20Minimal(Currency.unwrap(resource)).transferFrom(msg.sender, resourceRecipient, threshold);
         if (!transferred) revert TransferFailed();
@@ -130,7 +155,10 @@ contract ExchangeReleaser is IExchangeReleaser {
             funded = ITrackedReserve(resourceRecipient).curatedLpReserveUsdc() - reserveBefore;
         }
 
-        // Step 3: Sweep the buyer's selected non-USDC tokens from TokenJar and bind the funded USDC budget to this sale.
+        /*
+         * Step 3: Seal and sweep the buyer's chosen non-USDC basket, then bind the measured LP
+         * reserve budget to this sale in SurchargeAccounting.
+         */
         this.sweepSelected(assets, recipient, ledger, saleId);
         if (saleId != 0) ledger.fundSale(saleId, funded);
 
@@ -144,6 +172,11 @@ contract ExchangeReleaser is IExchangeReleaser {
     function sweepSelected(Currency[] calldata assets, address recipient, SurchargeAccounting ledger, uint256 saleId)
         external
     {
+        /*
+         * Restrict to self-calls from `release`, skipping the resource token (already flushed to
+         * the hook) and empty balances, and seal each token epoch just before its jar transfer so
+         * any callback during transfer records into the next generation.
+         */
         if (msg.sender != address(this)) revert OnlySelf();
         Currency[] memory oneAsset = new Currency[](1);
         for (uint256 i; i < assets.length; ++i) {

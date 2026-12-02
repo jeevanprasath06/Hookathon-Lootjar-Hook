@@ -30,6 +30,10 @@ library AntiJITLib {
         pure
         returns (bytes32)
     {
+        /*
+         * Hash the callback sender together with pool, tick range, and salt. Reusing only the NFT
+         * or pool identifier would let unrelated positions share a lock.
+         */
         return keccak256(abi.encodePacked(sender, PoolId.unwrap(poolId), tickLower, tickUpper, salt));
     }
 
@@ -38,6 +42,10 @@ library AntiJITLib {
     function recordDeposit(mapping(bytes32 => uint48) storage depositBlocks, bytes32 positionId_, uint48 blockNumber)
         internal
     {
+        /*
+         * Overwrite the position's deposit block unconditionally so topping up an older position
+         * resets the lock timer on all of its liquidity, blocking shielded flash-loan add/remove.
+         */
         depositBlocks[positionId_] = blockNumber;
     }
 
@@ -57,6 +65,10 @@ library AntiJITLib {
         uint256 blockNumber,
         uint32 lockBlocks
     ) internal view {
+        /*
+         * Compare the current block with the latest addition block under the pool policy. Same-
+         * block exits are rejected even when gas prices are negligible.
+         */
         uint48 depositBlock = depositBlocks[positionId_];
         if (depositBlock != 0 && blockNumber < uint256(depositBlock) + uint256(lockBlocks)) {
             revert AntiJIT_HardRevertSameBlock();

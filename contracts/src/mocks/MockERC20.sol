@@ -46,6 +46,10 @@ contract MockERC20 {
 
     /// @notice Transfers test tokens using an allowance, except for unlimited approvals.
     function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+        /*
+         * Preserve `type(uint256).max` infinite approvals without decrementing, matching standard
+         * ERC20 router/Permit2 expectations in tests and testnet deployments.
+         */
         uint256 allowed = allowance[from][msg.sender];
         if (allowed != type(uint256).max) {
             allowance[from][msg.sender] = allowed - amount;
